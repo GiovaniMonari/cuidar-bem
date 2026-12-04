@@ -6,18 +6,13 @@ import Link from 'next/link';
 import {
   AlertCircle,
   ArrowLeft,
-  Check,
   CheckCircle2,
-  Copy,
   CreditCard,
   ExternalLink,
   FileText,
   Loader2,
-  LockKeyhole,
-  QrCode,
   ReceiptText,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { api } from '@/services/api';
 import { useAuth } from '@/contexts/AuthContext';
@@ -51,9 +46,6 @@ function PaymentCheckoutContent() {
   const [booking, setBooking] = useState<Booking | null>(null);
   const [payment, setPayment] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [paying, setPaying] = useState(false);
-  const [generatingPix, setGeneratingPix] = useState(false);
-  const [copiedPix, setCopiedPix] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -92,7 +84,7 @@ function PaymentCheckoutContent() {
     loadPayment();
   }, [bookingId, authLoading, isAuthenticated]);
 
-  // Polling leve para detectar confirmação de pagamento PIX em tempo real
+  // Polling leve para detectar a confirmação do pagamento em tempo real
   useEffect(() => {
     if (!bookingId || !payment || ['paid', 'held', 'released'].includes(payment.status)) return;
 
@@ -127,32 +119,7 @@ function PaymentCheckoutContent() {
   const canPay = paymentStatus === 'pending';
 
   const handlePayMercadoPago = () => {
-    if (hasMpUrl) {
-      window.location.href = payment.paymentUrl;
-    } else {
-      handleGeneratePix();
-    }
-  };
-
-  const handleGeneratePix = async () => {
-    if (!bookingId) return;
-    setGeneratingPix(true);
-    setError('');
-    try {
-      const updatedPayment = await api.generatePixPayment(bookingId);
-      setPayment(updatedPayment);
-    } catch (err: any) {
-      setError(err.message || 'Não foi possível gerar a cobrança PIX no Mercado Pago.');
-    } finally {
-      setGeneratingPix(false);
-    }
-  };
-
-  const handleCopyPix = () => {
-    if (!payment?.qrCode) return;
-    navigator.clipboard.writeText(payment.qrCode);
-    setCopiedPix(true);
-    setTimeout(() => setCopiedPix(false), 3000);
+    if (hasMpUrl) window.location.href = payment.paymentUrl;
   };
 
   if (authLoading || loading) {
@@ -194,7 +161,7 @@ function PaymentCheckoutContent() {
                 </div>
                 <h1 className="text-2xl font-black tracking-tight text-gray-950 sm:text-3xl">Pagamento do atendimento</h1>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-500">
-                  Realize o pagamento de forma segura via Mercado Pago (Cartão, Débito, Boleto) ou gere o QR Code PIX instantâneo.
+                  Pague em um ambiente seguro do Mercado Pago. Lá você poderá escolher entre Pix, cartão ou boleto, conforme as opções disponíveis para sua conta.
                 </p>
               </div>
               <span className={`w-fit rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider ${statusInfo.className}`}>
@@ -210,68 +177,6 @@ function PaymentCheckoutContent() {
               {booking?.address && <InfoTile label="Local" value={booking.address} wide />}
               <InfoTile label="Código da Transação" value={payment?.transactionId || `#${bookingId.slice(-6).toUpperCase()}`} />
             </div>
-
-            {/* Seção PIX Instantâneo se já gerado */}
-            {payment?.qrCodeBase64 && canPay && (
-              <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6">
-                <div className="flex items-center justify-between border-b border-emerald-100 pb-4">
-                  <div className="flex items-center gap-2 text-emerald-900 font-extrabold text-lg">
-                    <QrCode className="h-5 w-5 text-emerald-600" />
-                    Pague com PIX Instantâneo
-                  </div>
-                  <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Aprovação em segundos
-                  </span>
-                </div>
-
-                <div className="mt-5 flex flex-col sm:flex-row items-center gap-6">
-                  <div className="flex flex-col items-center justify-center p-3 bg-white rounded-2xl border border-emerald-200 shadow-sm shrink-0">
-                    <img
-                      src={`data:image/png;base64,${payment.qrCodeBase64}`}
-                      alt="QR Code PIX Mercado Pago"
-                      className="w-44 h-44 object-contain"
-                    />
-                    <span className="mt-2 text-[11px] font-semibold text-emerald-800">Abra o app do seu banco</span>
-                  </div>
-
-                  <div className="space-y-3 flex-1 w-full">
-                    <label className="text-xs font-bold uppercase tracking-wider text-emerald-900 block">
-                      Código PIX Copia e Cola
-                    </label>
-                    <div className="relative">
-                      <textarea
-                        readOnly
-                        value={payment.qrCode || ''}
-                        className="w-full h-20 text-xs font-mono bg-white border border-emerald-200 rounded-xl p-3 pr-10 resize-none text-gray-700 focus:outline-none"
-                      />
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={handleCopyPix}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition-all hover:bg-emerald-700 active:scale-[0.99]"
-                    >
-                      {copiedPix ? (
-                        <>
-                          <Check className="h-4 w-4 text-emerald-200" />
-                          Código PIX copiado!
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-4 w-4" />
-                          Copiar Código PIX
-                        </>
-                      )}
-                    </button>
-                    <p className="text-center text-xs text-emerald-700 flex items-center justify-center gap-1.5">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      Aguardando confirmação do seu banco...
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
 
             <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-4">
               <div className="flex gap-3">
@@ -336,7 +241,7 @@ function PaymentCheckoutContent() {
               </Link>
             ) : (
               <div className="space-y-3">
-                {hasMpUrl && (
+                {hasMpUrl ? (
                   <button
                     type="button"
                     onClick={handlePayMercadoPago}
@@ -344,28 +249,15 @@ function PaymentCheckoutContent() {
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary-600/25 transition-all hover:bg-primary-700 active:scale-[0.99] disabled:opacity-60"
                   >
                     <ExternalLink className="h-4 w-4" />
-                    Pagar no Mercado Pago (Cartão/Boleto)
+                    Continuar para pagamento seguro
                   </button>
+                ) : (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-800">
+                    O checkout do Mercado Pago ainda não está disponível para esta cobrança. Atualize a página em instantes ou entre em contato com o suporte.
+                  </div>
                 )}
-
-                {!payment?.qrCodeBase64 && (
-                  <button
-                    type="button"
-                    onClick={handleGeneratePix}
-                    disabled={!canPay || generatingPix}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition-all hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-60"
-                  >
-                    {generatingPix ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <QrCode className="h-4 w-4" />
-                    )}
-                    Gerar PIX Instantâneo (QR Code)
-                  </button>
-                )}
-
                 <p className="text-center text-xs leading-5 text-gray-500 pt-1">
-                  Seu pagamento será processado em tempo real com notificação automática.
+                  Pix, cartão e boleto são selecionados diretamente no ambiente do Mercado Pago. A confirmação é atualizada automaticamente nesta página.
                 </p>
               </div>
             )}

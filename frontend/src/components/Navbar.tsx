@@ -48,12 +48,12 @@ export function Navbar() {
           {isAuthenticated ? <Link href="/perfil" aria-label="Meu perfil"><UserAvatar name={user?.name} avatar={user?.avatar} size={34} /></Link> : <Link href="/login" className="text-sm font-semibold text-primary-700">Entrar</Link>}
         </div>
 
-        <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 md:hidden" onClick={() => setMobileOpen((open) => !open)} aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={mobileOpen} aria-controls="mobile-navigation">
+        <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 lg:hidden" onClick={() => setMobileOpen((open) => !open)} aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={mobileOpen} aria-controls="mobile-navigation">
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {mobileOpen && <div id="mobile-navigation" className="border-t border-gray-100 bg-white px-4 pb-4 pt-3 shadow-lg md:hidden">
+      {mobileOpen && <div id="mobile-navigation" className="border-t border-gray-100 bg-white px-4 pb-4 pt-3 shadow-lg lg:hidden">
         <div className="mx-auto flex max-w-7xl flex-col gap-1">
           {!isCaregiver && !isAdmin && <Link href="/cuidadores" className={mobileLinkClass} onClick={closeMenu}><Search className="h-5 w-5 text-primary-600" /> Buscar cuidadores</Link>}
           {isAuthenticated && !isCaregiver && !isAdmin && <Link href="/favoritos" className={mobileLinkClass} onClick={closeMenu}><Heart className="h-5 w-5 text-primary-600" /> Cuidadores favoritos</Link>}

@@ -11,7 +11,6 @@ import {
   ExternalLink,
   FileText,
   Loader2,
-  LockKeyhole,
   ReceiptText,
   ShieldCheck,
 } from 'lucide-react';
@@ -47,7 +46,6 @@ function PaymentCheckoutContent() {
   const [booking, setBooking] = useState<Booking | null>(null);
   const [payment, setPayment] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [paying, setPaying] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {

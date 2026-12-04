@@ -38,9 +38,9 @@ export function CaregiverCard({ caregiver, isFavorited, onToggleFavorite }: Prop
 
   return (
     <Link href={`/cuidadores/${caregiverId}`}>
-      <div className="card-hover p-6 h-full flex flex-col relative">
+      <div className="card-hover flex h-full min-w-0 flex-col p-4 relative sm:p-6">
         {/* Header */}
-        <div className="flex items-start gap-4 mb-4">
+        <div className="mb-4 flex min-w-0 items-start gap-3 sm:gap-4">
           <UserAvatar
             name={user?.name}
             avatar={user?.avatar}
@@ -94,8 +94,8 @@ export function CaregiverCard({ caregiver, isFavorited, onToggleFavorite }: Prop
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-3 sm:gap-4">
             <div className="flex items-center gap-1 text-sm text-gray-500">
               <Clock className="w-3.5 h-3.5" />
               {experienceYears} anos

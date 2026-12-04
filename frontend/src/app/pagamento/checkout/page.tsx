@@ -161,7 +161,7 @@ function PaymentCheckoutContent() {
                 </div>
                 <h1 className="text-2xl font-black tracking-tight text-gray-950 sm:text-3xl">Pagamento do atendimento</h1>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-500">
-                  Pague em um ambiente seguro do Mercado Pago. Lá você poderá escolher entre Pix, cartão ou boleto, conforme as opções disponíveis para sua conta.
+                  No momento, o checkout do Cuidar Bem prioriza pagamentos com cartão de crédito. Pix, boleto e débito estão desativados. O Mercado Pago ainda pode apresentar a opção de usar saldo disponível na própria conta.
                 </p>
               </div>
               <span className={`w-fit rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider ${statusInfo.className}`}>
@@ -257,7 +257,7 @@ function PaymentCheckoutContent() {
                   </div>
                 )}
                 <p className="text-center text-xs leading-5 text-gray-500 pt-1">
-                  Pix, cartão e boleto são selecionados diretamente no ambiente do Mercado Pago. A confirmação é atualizada automaticamente nesta página.
+                  Pix, boleto e cartão de débito estão desativados no momento. A confirmação é atualizada automaticamente nesta página.
                 </p>
               </div>
             )}

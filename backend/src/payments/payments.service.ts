@@ -177,6 +177,15 @@ export class PaymentsService {
             email: clientUser?.email || '',
             name: clientUser?.name || booking.clientName || '',
           },
+          payment_methods: {
+            // Temporariamente, manter apenas cartões de crédito no Checkout Pro.
+            excluded_payment_types: [
+              { id: 'bank_transfer' }, // Pix
+              { id: 'ticket' }, // Boleto
+              { id: 'debit_card' },
+              { id: 'prepaid_card' },
+            ],
+          },
           back_urls: {
             success: `${process.env.FRONTEND_URL}/pagamento/sucesso?booking=${bookingId}`,
             failure: `${process.env.FRONTEND_URL}/pagamento/erro?booking=${bookingId}`,
@@ -340,74 +349,6 @@ export class PaymentsService {
     return payment;
   }
 
-  async generatePixPayment(bookingId: string): Promise<PaymentDocument> {
-    const payment: any = await this.findByBooking(bookingId);
-    if (!payment) throw new NotFoundException('Pagamento não encontrado');
-
-    if (payment.qrCode && payment.qrCodeBase64 && payment.status === 'pending') {
-      return payment;
-    }
-
-    const booking = await this.bookingsService.findOne(bookingId);
-    if (!booking) throw new NotFoundException('Agendamento não encontrado');
-
-    const clientUser = booking.clientId as any;
-    const clientNameParts = (clientUser?.name || booking.clientName || 'Cliente').split(' ');
-    const firstName = clientNameParts[0] || 'Cliente';
-    const lastName = clientNameParts.slice(1).join(' ') || 'CuidarBem';
-    const email = clientUser?.email || 'financeiro@cuidarbem.com';
-
-    try {
-      const notificationUrl = this.getNotificationUrl();
-      const mpPaymentApi = new MPPayment(this.mpClient);
-      const mpResponse = await mpPaymentApi.create({
-        body: {
-          transaction_amount: Number(payment.amount),
-          description: `CuidarBem - ${booking.serviceName || booking.serviceType || 'Atendimento'}`,
-          payment_method_id: 'pix',
-          payer: {
-            email,
-            first_name: firstName,
-            last_name: lastName,
-          },
-          external_reference: payment.transactionId,
-          ...(notificationUrl ? { notification_url: notificationUrl } : {}),
-        },
-      });
-
-      const qrCode = mpResponse.point_of_interaction?.transaction_data?.qr_code || '';
-      const qrCodeBase64 = mpResponse.point_of_interaction?.transaction_data?.qr_code_base64 || '';
-      const mpPaymentId = String(mpResponse.id || '');
-
-      payment.mpPaymentId = mpPaymentId;
-      payment.mpStatus = mpResponse.status || 'pending';
-      payment.qrCode = qrCode;
-      payment.qrCodeBase64 = qrCodeBase64;
-      payment.history.push({
-        status: 'pending',
-        date: new Date(),
-        description: 'Cobrança PIX gerada com sucesso via Mercado Pago',
-      });
-
-      await payment.save();
-      this.logger.log(`✅ PIX Mercado Pago criado para booking ${bookingId}: ID ${mpPaymentId}`);
-    } catch (error: any) {
-      this.logger.error(`❌ Erro ao gerar PIX no Mercado Pago: ${error.message}`);
-      let userFriendlyMessage = error.message || 'Não foi possível gerar a cobrança PIX no Mercado Pago.';
-
-      if (
-        typeof error.message === 'string' &&
-        (error.message.includes('without key enabled') || error.message.includes('Collector user'))
-      ) {
-        userFriendlyMessage =
-          'A conta do Mercado Pago cadastrada ainda não possui uma Chave PIX cadastrada. Cadastre uma chave PIX (CPF/CNPJ, e-mail ou aleatória) no painel do Mercado Pago para habilitar o PIX direto, ou clique em "Pagar no Mercado Pago (Cartão/Boleto)" acima.';
-      }
-
-      throw new BadRequestException(userFriendlyMessage);
-    }
-
-    return payment;
-  }
 
   async findByUser(userId: string, role: string) {
     const query = role === 'client' ? { clientId: userId } : { caregiverId: userId };

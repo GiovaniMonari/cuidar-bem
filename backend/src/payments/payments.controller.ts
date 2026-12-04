@@ -71,15 +71,6 @@ export class PaymentsController {
     return this.paymentsService.findByUser(req.user.userId, req.user.role);
   }
 
-  // Gerar pagamento PIX direto via Mercado Pago
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
-  @Post('pix/:bookingId')
-  @ApiOperation({ summary: 'Gerar pagamento PIX para um agendamento' })
-  @ApiParam({ name: 'bookingId', description: 'ID do agendamento' })
-  generatePix(@Param('bookingId') bookingId: string) {
-    return this.paymentsService.generatePixPayment(bookingId);
-  }
 
   // Simular pagamento (para testes)
   @UseGuards(JwtAuthGuard)

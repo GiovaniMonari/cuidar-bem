@@ -78,7 +78,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
+  viewportFit: 'cover',
   themeColor: '#2563eb',
 };
 
@@ -89,7 +89,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={cn("font-sans", inter.variable)}>
-      <body className="min-h-screen">
+      <body className="min-h-screen overflow-x-clip">
         <Providers>
           <Navbar />
           <main>{children}</main>

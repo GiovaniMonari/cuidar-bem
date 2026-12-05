@@ -1011,3 +1011,33 @@ main [role="dialog"] {
     gap: 32px;
   }
 }
+
+
+/* Legal & trust pages — dark CuidarBem visual system */
+.cb-footer{background:#151816!important;border-top:1px solid #2E312E!important}
+.cb-footer h4{color:#F2EFE8!important}
+.cb-footer a,.cb-footer p{color:#BDBAB2!important}
+.cb-footer a:hover{color:#D5F1DD!important}
+.cb-footer h4 svg,.cb-footer li svg{color:#A9C9B2!important}
+.cb-footer .brand-wordmark{color:#F2EFE8!important}
+.cb-footer .brand-wordmark span{color:#9BC5A5!important}
+.cb-footer .bg-gray-800{background:#202520!important;border:1px solid #354238!important;color:#D5F1DD!important}
+.cb-privacy-page{min-height:100vh;background:#111312!important;color:#F2EFE8!important}
+.cb-legal-hero{background:radial-gradient(ellipse at 85% 0%,rgba(47,107,71,.18),transparent 42%),linear-gradient(180deg,#1A1E1B 0%,#111312 100%)!important;border-bottom:1px solid #2E312E}
+.cb-legal-hero [class*="bg-white"]{background:#1C3527!important;border:1px solid #315A42}
+.cb-legal-hero [class*="text-primary-"]{color:#D5F1DD!important}
+.cb-legal-hero h1{color:#F2EFE8!important;font-weight:500;letter-spacing:-.035em}
+.cb-legal-hero p{color:#BDBAB2!important}
+.cb-legal-document{margin-block:0;background:#1C1E1C!important;border:1px solid #2E312E!important;border-radius:18px!important;box-shadow:none!important}
+.cb-privacy-page .cb-legal-document section{scroll-margin-top:96px}
+.cb-privacy-page .cb-legal-document h2{color:#F2EFE8!important}
+.cb-privacy-page .cb-legal-document p,.cb-privacy-page .cb-legal-document li{color:#D3D0C9!important}
+.cb-privacy-page .cb-legal-document strong{color:#F2EFE8!important}
+.cb-privacy-page .cb-legal-document a{color:#B5DCC0!important;text-underline-offset:4px}
+.cb-privacy-page .cb-legal-document svg{color:#A9C9B2!important}
+.cb-privacy-page .cb-legal-document [class*="bg-green-"],.cb-privacy-page .cb-legal-document [class*="bg-yellow-"],.cb-privacy-page .cb-legal-document [class*="bg-primary-"]{background:#202B23!important;border-color:#315A42!important;color:#D5F1DD!important}
+.cb-privacy-page .cb-legal-document [class*="text-green-"],.cb-privacy-page .cb-legal-document [class*="text-yellow-"],.cb-privacy-page .cb-legal-document [class*="text-primary-"]{color:#D5F1DD!important}
+.cb-security-page header{background:radial-gradient(ellipse at 85% 0%,rgba(47,107,71,.16),transparent 42%),#171A18!important}
+.cb-security-page main article,.cb-security-page main section.rounded-2xl{box-shadow:none}
+.cb-security-page main a{text-underline-offset:4px}
+@media(max-width:640px){.cb-legal-hero{padding-block:48px!important}.cb-legal-document{padding:22px!important;border-radius:14px!important}.cb-privacy-page .cb-legal-document section{overflow-wrap:anywhere}}

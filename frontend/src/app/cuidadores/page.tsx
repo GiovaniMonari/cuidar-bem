@@ -455,6 +455,12 @@ function CaregiverListContent() {
                 <CaregiverSkeleton key={i} />
               ))}
             </div>
+          ) : loadError ? (
+            <Card className="border border-[#2e312e] rounded-2xl p-10 text-center">
+              <h3 className="text-xl font-semibold text-gray-900">Não foi possível carregar os perfis</h3>
+              <p className="mt-2 text-gray-500">Verifique sua conexão e tente novamente.</p>
+              <Button onClick={handleSearch} className="mt-5 min-h-12">Tentar novamente</Button>
+            </Card>
           ) : caregivers.length === 0 ? (
             <Card className="border-none shadow-sm rounded-[32px] p-16 text-center bg-white/50 border-2 border-dashed border-gray-200">
               <div className="max-w-md mx-auto space-y-6">
@@ -465,7 +471,7 @@ function CaregiverListContent() {
                   Nenhum cuidador encontrado
                 </h3>
                 <p className="text-gray-500 font-medium leading-relaxed">
-                  Não encontramos cuidadores com os filtros selecionados. Tente ajustar sua busca.
+                  Nenhum perfil com esses filtros. Desmarque um deles.
                 </p>
                 {hasActiveFilters && (
                   <Button

@@ -348,7 +348,7 @@ function CaregiverDetailContent() {
   // Loading / Not found
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="caregiver-profile-page min-h-screen bg-gray-50">
         <div className="bg-gradient-to-r from-primary-600 to-primary-800 py-12 animate-pulse">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row items-start gap-6">
@@ -380,7 +380,7 @@ function CaregiverDetailContent() {
 
   if (!caregiver) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
+      <div className="caregiver-profile-page min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
         <div className="bg-white p-8 rounded-3xl shadow-sm text-center border border-gray-100 max-w-sm">
           <AlertCircle className="w-12 h-12 text-amber-500 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-900">Cuidador não encontrado</h2>

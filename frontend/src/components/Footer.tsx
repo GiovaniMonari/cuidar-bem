@@ -126,7 +126,7 @@ export function Footer() {
           {/* Segurança e Privacidade */}
           <div>
             <h4 className="text-white font-semibold mb-4 flex items-center gap-2">
-              <Shield className="w-4 h-4 text-primary-400" />
+              <Shield className="w-4 h-4 text-[#A9C9B2]" />
               Segurança & Privacidade
             </h4>
             <ul className="space-y-2.5">
@@ -141,7 +141,7 @@ export function Footer() {
                     href={link.href}
                     className="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2 group"
                   >
-                    <link.icon className="w-3.5 h-3.5 text-gray-500 group-hover:text-primary-400 transition-colors" />
+                    <link.icon className="w-3.5 h-3.5 text-gray-500 group-hover:text-[#A9C9B2] transition-colors" />
                     {link.label}
                   </Link>
                 </li>
@@ -149,11 +149,11 @@ export function Footer() {
             </ul>
 
             <div className="mt-6 flex items-center gap-3">
-              <div className="bg-gray-800 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 flex items-center gap-1.5">
+              <div className="bg-[#202520] border border-[#354238] px-3 py-1.5 rounded-lg text-xs font-medium text-[#D5F1DD] flex items-center gap-1.5">
                 <Lock className="w-3 h-3" />
                 SSL
               </div>
-              <div className="bg-gray-800 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 flex items-center gap-1.5">
+              <div className="bg-[#202520] border border-[#354238] px-3 py-1.5 rounded-lg text-xs font-medium text-[#D5F1DD] flex items-center gap-1.5">
                 <Shield className="w-3 h-3" />
                 LGPD
               </div>

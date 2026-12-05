@@ -5,9 +5,9 @@ import { Shield, Lock, Eye, Database, Users, Bell } from 'lucide-react';
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="cb-privacy-page min-h-screen">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary-600 to-primary-800 py-16">
+      <header className="cb-legal-hero py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="bg-white/10 p-2 rounded-lg">
@@ -24,11 +24,11 @@ export default function PrivacyPage() {
             Última atualização: {new Date().toLocaleDateString('pt-BR')}
           </p>
         </div>
-      </div>
+      </header>
 
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="card p-8 lg:p-12 space-y-8">
+        <div className="cb-legal-document p-6 sm:p-8 lg:p-12 space-y-8">
           {/* Introdução */}
           <section>
             <p className="text-gray-600 leading-relaxed">

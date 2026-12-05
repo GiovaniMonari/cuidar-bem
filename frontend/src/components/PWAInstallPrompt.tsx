@@ -101,7 +101,7 @@ export function PWAInstallPrompt() {
 
   return (
     <div className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-sm rounded-2xl border border-primary-100 bg-white p-4 shadow-2xl shadow-primary-900/15 md:hidden">
-      <div className="mb-3 flex items-center gap-3"><img src="/icons/cuidarbem-mark.svg" alt="" className="h-10 w-10 rounded-xl" /><p className="text-sm font-bold text-gray-900">Instale o CuidarBem</p></div>
+      <p className="mb-3 text-sm font-bold text-gray-900">Instale o CuidarBem</p>
       <p className="mt-1 text-xs leading-relaxed text-gray-600">
         {installPrompt
           ? 'Acesse mais rápido pelo ícone na tela inicial do celular.'

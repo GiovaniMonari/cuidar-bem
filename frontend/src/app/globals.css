@@ -425,3 +425,90 @@ main textarea:focus-visible {
     min-height: 48px;
   }
 }
+
+
+/* Shared hierarchy and component polish for authenticated workflows. */
+main > :not(.home-redesign) {
+  color: #F2EFE8;
+}
+main > :not(.home-redesign) h1 {
+  color: #F2EFE8;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+main > :not(.home-redesign) h2 {
+  color: #F2EFE8;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+main [data-slot="card"],
+main [data-slot="card-content"],
+main [data-slot="card-header"] {
+  color: #F2EFE8;
+}
+main [data-slot="card"] {
+  border: 1px solid #2E312E !important;
+  border-radius: 16px !important;
+  background: #1C1E1C !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,.16) !important;
+}
+main [data-slot="card-footer"] {
+  background: #171A18 !important;
+  border-color: #2E312E !important;
+}
+main label {
+  color: #D3D0C9;
+  font-size: 14px;
+  font-weight: 500;
+}
+main input,
+main textarea,
+main select,
+main [role="combobox"] {
+  border-radius: 12px !important;
+}
+main button[data-slot="button"],
+main [data-slot="button"] {
+  border-radius: 12px;
+  font-weight: 600;
+}
+main [role="tablist"] {
+  border: 1px solid #2E312E;
+  border-radius: 14px;
+  background: #171A18 !important;
+  padding: 4px;
+}
+main [role="tab"][data-state="active"] {
+  border-radius: 10px;
+  background: #2F6B47 !important;
+  color: #FFFFFF !important;
+}
+main [role="tab"] {
+  color: #D3D0C9;
+}
+main [data-slot="alert"] {
+  border-color: #454A45 !important;
+  border-radius: 14px !important;
+  background: #202320 !important;
+  color: #F2EFE8 !important;
+}
+main [data-slot="skeleton"] {
+  background: linear-gradient(90deg, #202320, #2a2e2a, #202320) !important;
+}
+main hr {
+  border-color: #2E312E;
+}
+main article,
+main section {
+  scroll-margin-top: 96px;
+}
+@media (max-width: 760px) {
+  main > :not(.home-redesign) h1 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+  main [data-slot="card"] {
+    border-radius: 14px !important;
+  }
+}

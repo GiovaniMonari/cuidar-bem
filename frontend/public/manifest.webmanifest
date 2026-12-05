@@ -1,15 +1,22 @@
 {
-  "name": "CuidarBem - Encontre Cuidadores de Confiança",
+  "name": "CuidarBem",
   "short_name": "CuidarBem",
-  "description": "Plataforma para encontrar cuidadores qualificados para idosos e pessoas com deficiência.",
+  "description": "Plataforma para conectar famílias e cuidadores.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "background_color": "#ffffff",
-  "theme_color": "#2563eb",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#111312",
+  "theme_color": "#111312",
   "orientation": "portrait-primary",
-  "categories": ["health", "lifestyle", "medical"],
+  "categories": [
+    "health",
+    "lifestyle",
+    "medical"
+  ],
   "lang": "pt-BR",
   "icons": [
     {

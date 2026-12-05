@@ -59,7 +59,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/logo_cuidadores_transparente.png"
+                src="/icons/cuidarbem-mark.svg"
                 alt="Logo CuidarBem"
                 className="w-14 h-14 object-contain flex-shrink-0"
               />
@@ -74,14 +74,13 @@ export function Footer() {
             </div>
 
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Conectamos famílias a cuidadores qualificados e verificados.
-              Cuidado com amor, segurança e profissionalismo.
+              Conectamos famílias a profissionais de cuidado. Consulte as informações disponíveis em cada perfil antes de combinar um atendimento.
             </p>
 
             <div className="space-y-2 text-sm">
-              <div className="flex items-center gap-2 text-gray-400">
-                <Mail className="w-4 h-4" />
-                contato@cuidarbem.services
+              <div className="flex items-start gap-2 text-gray-400">
+                <Mail className="w-4 h-4 mt-0.5" />
+                <div><a href="mailto:contato@cuidarbem.services" className="hover:text-white underline-offset-4 hover:underline">contato@cuidarbem.services</a><p className="mt-1 text-xs text-gray-500">Atendimento: 08h às 18h</p></div>
               </div>
             </div>
           </div>

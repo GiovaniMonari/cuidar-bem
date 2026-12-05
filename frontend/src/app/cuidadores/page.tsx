@@ -142,15 +142,18 @@ function FilterSelect({
 function CaregiverListContent() {
   const searchParams = useSearchParams();
   const initialSpecialty = searchParams.get('specialty') || '';
+  const initialCity = searchParams.get('city') || '';
   const { isFavorited, toggleFavorite } = useFavorites();
 
   const [caregivers, setCaregivers] = useState<Caregiver[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [totalPages, setTotalPages] = useState(1);
+  const [totalCaregivers, setTotalCaregivers] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
 
   const [filters, setFilters] = useState({
-    city: '',
+    city: initialCity,
     state: '',
     specialty: initialSpecialty,
     minRate: '',
@@ -163,6 +166,7 @@ function CaregiverListContent() {
 
   const fetchCaregivers = useCallback(async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       const params: Record<string, string> = {};
       Object.entries(filters).forEach(([key, val]) => {
@@ -173,21 +177,33 @@ function CaregiverListContent() {
       console.log('Fetching with params:', params); // Debug
       const response = await api.getCaregivers(params);
       setCaregivers(response.data);
+      setTotalCaregivers(response.total ?? response.data.length);
       setTotalPages(response.totalPages);
     } catch (error) {
       console.error('Erro ao buscar cuidadores:', error);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
   }, [filters]);
 
   useEffect(() => {
-    setFilters((prev) => ({ ...prev, specialty: initialSpecialty, page: '1' }));
-  }, [initialSpecialty]);
+    setFilters((prev) => ({ ...prev, city: initialCity, specialty: initialSpecialty, page: '1' }));
+  }, [initialSpecialty, initialCity]);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value && !(key === 'page' && value === '1')) params.set(key, value);
+    });
+    const query = params.toString();
+    const nextUrl = query ? `/cuidadores?${query}` : '/cuidadores';
+    window.history.replaceState(null, '', nextUrl);
+  }, [filters]);
 
   useEffect(() => {
     fetchCaregivers();
-  }, [debouncedCity, filters.state, filters.specialty, filters.minRating, filters.page]);
+  }, [debouncedCity, filters.state, filters.specialty, filters.minRating, filters.minRate, filters.maxRate, filters.page]);
 
   const handleSearch = () => {
     setFilters((prev) => ({ ...prev, page: '1' }));
@@ -225,7 +241,7 @@ function CaregiverListContent() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50/50">
+    <div className="caregiver-search-page min-h-screen flex flex-col bg-gray-50/50">
       {/* Header */}
       <div className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900 relative overflow-hidden pb-12">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl animate-pulse" />
@@ -235,17 +251,17 @@ function CaregiverListContent() {
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 mb-6">
             <span className="w-2 h-2 bg-emerald-400 rounded-full animate-ping" />
             <span className="text-white text-xs font-bold uppercase tracking-widest">
-              Apoiando famílias em todo o Brasil
+              BUSCA DE CUIDADORES
             </span>
           </div>
 
           <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight mb-4">
             {filters.specialty
               ? SPECIALTIES[filters.specialty] || filters.specialty
-              : 'Cuidados com Alma.'}
+              : 'Encontre profissionais de cuidado'}
           </h1>
           <p className="text-primary-100 text-lg md:text-xl font-medium max-w-2xl mx-auto opacity-90">
-            Encontre profissionais verificados e apaixonados pelo que fazem, pertinho de você.
+            Compare experiência, informações e avaliações disponíveis nos perfis.
           </p>
         </div>
 
@@ -455,6 +471,12 @@ function CaregiverListContent() {
                 <CaregiverSkeleton key={i} />
               ))}
             </div>
+          ) : loadError ? (
+            <Card className="border border-[#2e312e] rounded-2xl p-10 text-center">
+              <h3 className="text-xl font-semibold text-gray-900">Não foi possível carregar os perfis</h3>
+              <p className="mt-2 text-gray-500">Verifique sua conexão e tente novamente.</p>
+              <Button onClick={handleSearch} className="mt-5 min-h-12">Tentar novamente</Button>
+            </Card>
           ) : caregivers.length === 0 ? (
             <Card className="border-none shadow-sm rounded-[32px] p-16 text-center bg-white/50 border-2 border-dashed border-gray-200">
               <div className="max-w-md mx-auto space-y-6">
@@ -465,7 +487,7 @@ function CaregiverListContent() {
                   Nenhum cuidador encontrado
                 </h3>
                 <p className="text-gray-500 font-medium leading-relaxed">
-                  Não encontramos cuidadores com os filtros selecionados. Tente ajustar sua busca.
+                  Nenhum perfil com esses filtros. Desmarque um deles.
                 </p>
                 {hasActiveFilters && (
                   <Button
@@ -483,9 +505,9 @@ function CaregiverListContent() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-4">
                 <div>
                   <h2 className="text-2xl font-black text-gray-900 tracking-tight">
-                    {caregivers.length} Profissiona
-                    {caregivers.length !== 1 ? 'is' : 'l'} encontrado
-                    {caregivers.length !== 1 ? 's' : ''}
+                    {totalCaregivers} Profissiona
+                    {totalCaregivers !== 1 ? 'is' : 'l'} encontrado
+                    {totalCaregivers !== 1 ? 's' : ''}
                   </h2>
                   <p className="text-gray-400 font-bold text-xs uppercase tracking-widest mt-1">
                     Página {currentPage} de {totalPages}

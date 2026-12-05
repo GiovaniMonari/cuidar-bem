@@ -806,3 +806,208 @@ main [role="dialog"] {
 .cb-auth-shell [class*="focus-visible:ring-primary"],
 .cb-auth-shell [class*="focus:ring-primary"] { --tw-ring-color: #6B8B73 !important; }
 .cb-auth-shell [class*="shadow-primary-"] { --tw-shadow: none !important; box-shadow: none !important; }
+
+
+/* CuidarBem — refreshed caregiver discovery and footer */
+.caregiver-search-page {
+  background: #111312 !important;
+  color: #F2EFE8;
+}
+.caregiver-search-page .cb-search-hero {
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(47,107,71,.16), transparent 38%),
+    linear-gradient(180deg, #171a18 0%, #111312 100%) !important;
+  border-bottom: 1px solid #2E312E;
+  padding-top: 28px;
+}
+.caregiver-search-page .cb-search-hero > .absolute {
+  display: none;
+}
+.caregiver-search-page .cb-search-hero > div:first-of-type {
+  max-width: 1120px;
+  padding-top: 52px;
+  padding-bottom: 34px;
+  text-align: left;
+}
+.caregiver-search-page .cb-search-hero h1 {
+  max-width: 780px;
+  margin-left: 0;
+  color: #F2EFE8 !important;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+.caregiver-search-page .cb-search-hero p {
+  margin-left: 0;
+  color: #D3D0C9 !important;
+  opacity: 1;
+  font-size: 18px;
+  font-weight: 400;
+}
+.caregiver-search-page .cb-search-hero > div:first-of-type > div:first-child {
+  background: #1C3527;
+  border: 1px solid #315A42;
+  border-radius: 999px;
+  color: #D5F1DD;
+}
+.caregiver-search-page .cb-search-hero > div:first-of-type > div:first-child span {
+  color: #D5F1DD !important;
+}
+.caregiver-search-page .cb-search-hero > div:first-of-type > div:first-child span:first-child {
+  background: #9BC5A5 !important;
+}
+.caregiver-search-page .cb-search-panel {
+  margin-bottom: -36px;
+}
+.caregiver-search-page .cb-search-panel [data-slot="card"] {
+  background: #1C1E1C !important;
+  border: 1px solid #2E312E !important;
+  border-radius: 18px !important;
+  box-shadow: 0 22px 60px rgba(0,0,0,.28) !important;
+  backdrop-filter: blur(18px);
+}
+.caregiver-search-page .cb-search-panel .grid {
+  padding: 18px;
+  gap: 12px;
+}
+.caregiver-search-page .cb-search-panel input,
+.caregiver-search-page .cb-search-panel [role="combobox"] {
+  min-height: 54px;
+  border: 1px solid #6B706B !important;
+  border-radius: 12px !important;
+  background: #141715 !important;
+  color: #F2EFE8 !important;
+}
+.caregiver-search-page .cb-search-panel input::placeholder {
+  color: #AAA79F !important;
+}
+.caregiver-search-page .cb-search-panel svg {
+  color: #B8DCC2;
+}
+.caregiver-search-page .cb-search-panel label {
+  color: #D3D0C9 !important;
+}
+.caregiver-search-page .cb-search-panel button {
+  min-height: 44px;
+}
+.caregiver-search-page .cb-search-panel button[class*="text-primary-"],
+.caregiver-search-page .cb-search-panel button[class*="text-gray-500"] {
+  color: #D3D0C9 !important;
+}
+.caregiver-search-page .cb-search-panel [class*="bg-primary-50"],
+.caregiver-search-page .cb-search-panel [class*="bg-yellow-50"] {
+  background: #1C3527 !important;
+  color: #D5F1DD !important;
+  border: 1px solid #315A42;
+}
+.caregiver-search-page .cb-search-results {
+  background: #111312 !important;
+  padding-top: 76px;
+  padding-bottom: 88px;
+}
+.caregiver-search-page .cb-search-results > div {
+  max-width: 1120px;
+}
+.caregiver-search-page .cb-search-results h2,
+.caregiver-search-page .cb-search-results h3 {
+  color: #F2EFE8 !important;
+}
+.caregiver-search-page .cb-search-results p {
+  color: #D3D0C9;
+}
+.caregiver-search-page .cb-search-results [data-slot="card"] {
+  background: #1C1E1C !important;
+  border: 1px solid #2E312E !important;
+  border-radius: 16px !important;
+}
+.caregiver-search-page .cb-search-results [data-slot="skeleton"] {
+  background: linear-gradient(90deg, #202320, #2a2e2a, #202320) !important;
+}
+.caregiver-search-page .cb-search-results button[aria-current="page"],
+.caregiver-search-page .cb-search-results button[class*="bg-primary-"] {
+  background: #2F6B47 !important;
+  color: #FFFFFF !important;
+}
+.caregiver-search-page .cb-search-results button[class*="border-gray-"] {
+  border-color: #6B706B !important;
+  color: #F2EFE8 !important;
+}
+.cb-footer {
+  position: relative;
+  overflow: hidden;
+  background: #151816 !important;
+  color: #D3D0C9 !important;
+  border-top: 1px solid #2E312E;
+}
+.cb-footer > div {
+  max-width: 1120px;
+  padding-top: 64px;
+  padding-bottom: 56px;
+}
+.cb-footer h4 {
+  color: #F2EFE8 !important;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.cb-footer p,
+.cb-footer a {
+  color: #BDBAB2 !important;
+}
+.cb-footer a {
+  min-height: 36px;
+  text-decoration: none;
+  transition: color .18s ease, transform .18s ease;
+}
+.cb-footer a:hover {
+  color: #D5F1DD !important;
+}
+.cb-footer a svg {
+  color: #829B87 !important;
+}
+.cb-footer .brand-wordmark {
+  color: #F2EFE8 !important;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -.055em;
+}
+.cb-footer .brand-wordmark span {
+  color: #9BC5A5 !important;
+}
+.cb-footer [class*="bg-gray-800"] {
+  background: #202520 !important;
+  border: 1px solid #354238;
+  color: #D5F1DD !important;
+}
+@media (max-width: 760px) {
+  .caregiver-search-page .cb-search-hero {
+    padding-bottom: 28px;
+  }
+  .caregiver-search-page .cb-search-hero > div:first-of-type {
+    padding-top: 38px;
+    padding-bottom: 28px;
+    text-align: left;
+  }
+  .caregiver-search-page .cb-search-hero h1 {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+  .caregiver-search-page .cb-search-panel {
+    margin-bottom: -20px;
+  }
+  .caregiver-search-page .cb-search-panel .grid {
+    padding: 12px;
+  }
+  .caregiver-search-page .cb-search-results {
+    padding-top: 52px;
+    padding-bottom: 56px;
+  }
+  .cb-footer > div {
+    padding-top: 44px;
+    padding-bottom: 40px;
+  }
+  .cb-footer > div > div {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

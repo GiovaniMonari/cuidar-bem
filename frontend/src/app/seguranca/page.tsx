@@ -14,7 +14,7 @@ const items = [
 
 export default function SecurityPage() {
   return (
-    <div className="min-h-screen bg-[#111312] text-[#F2EFE8]">
+    <div className="cb-security-page min-h-screen bg-[#111312] text-[#F2EFE8]">
       <header className="border-b border-[#2E312E] bg-[#171A18]">
         <div className="mx-auto max-w-5xl px-5 py-14 sm:px-6">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1C3527] text-[#D5F1DD]"><Shield size={24}/></div>

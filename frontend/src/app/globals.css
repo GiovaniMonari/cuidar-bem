@@ -734,3 +734,15 @@ main [role="dialog"] {
   .home-wordmark { gap: 7px; font-size: 23px; }
   .home-wordmark img { width: 38px; height: 38px; }
 }
+
+/* Unified CuidarBem brand system */
+.brand-wordmark { color: #F2EFE8; letter-spacing: -.055em; }
+.brand-wordmark > span { color: #9BC5A5; }
+.home-wordmark { gap: 10px; }
+.home-wordmark img { width: 42px; height: 42px; object-fit: contain; flex: none; }
+.home-wordmark .brand-wordmark { font-size: 26px; font-weight: 600; line-height: 1; }
+@media (max-width: 760px) {
+  .home-wordmark { gap: 8px; }
+  .home-wordmark img { width: 36px; height: 36px; }
+  .home-wordmark .brand-wordmark { font-size: 23px; }
+}

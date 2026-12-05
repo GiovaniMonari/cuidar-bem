@@ -157,7 +157,7 @@ button[class*="bg-primary-"], a[class*="bg-primary-"], .btn-primary { background
 }
 
 /* Navegação de marketing sobre o hero */
-.home-nav { position: absolute; inset: 0 0 auto; z-index: 60; min-height: 88px; border: 0; background: transparent !important; }
+.home-nav { position: absolute; top: 48px; left: 0; right: 0; z-index: 60; min-height: 88px; border: 0; background: transparent !important; }
 .home-nav-inner { width: min(1120px, calc(100% - 48px)); min-height: 88px; margin: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
 .home-wordmark { color: #f2efe8 !important; font-size: 26px; line-height: 1; font-weight: 600; letter-spacing: -.045em; text-decoration: none; }
 .home-nav-pill { display: flex; align-items: center; gap: 4px; padding: 5px; border: 1px solid rgba(242,239,232,.16); border-radius: 14px; background: rgba(28,30,28,.82); backdrop-filter: blur(16px); }
@@ -174,7 +174,11 @@ button[class*="bg-primary-"], a[class*="bg-primary-"], .btn-primary { background
 .caregiver-search-page .bg-white\/95, .caregiver-profile-page .bg-white\/95 { background: #1c1e1c !important; }
 .caregiver-search-page .shadow-2xl, .caregiver-profile-page .shadow-2xl { box-shadow: 0 16px 48px rgba(0,0,0,.28) !important; }
 @media (max-width: 760px) {
-  .home-nav { min-height: 76px; }
+  .redesign-notice { min-height: 64px; justify-content: flex-start; padding: 10px 56px 10px 16px; font-size: 12px; }
+  .redesign-notice > div { justify-content: flex-start; gap: 8px; text-align: left; }
+  .redesign-notice > div > svg { flex: 0 0 auto; }
+  .redesign-notice button { right: 8px; width: 40px; height: 40px; }
+  .home-nav { top: 64px; min-height: 76px; }
   .home-nav-inner { width: calc(100% - 32px); min-height: 76px; grid-template-columns: 1fr auto; gap: 12px; }
   .home-nav-pill, .home-nav-actions { display: none; }
   .home-mobile-toggle { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(242,239,232,.24); border-radius: 14px; background: rgba(28,30,28,.82); color: #f2efe8; }

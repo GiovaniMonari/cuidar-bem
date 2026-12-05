@@ -746,3 +746,14 @@ main [role="dialog"] {
   .home-wordmark img { width: 36px; height: 36px; }
   .home-wordmark .brand-wordmark { font-size: 23px; }
 }
+
+/* Wordmark-only identity while the final logo is pending */
+.home-wordmark { gap: 0; }
+.home-wordmark img { display: none; }
+.home-wordmark .brand-wordmark,
+.home-wordmark > span { color: #F2EFE8; font-size: 26px; font-weight: 600; letter-spacing: -.055em; line-height: 1; }
+.brand-wordmark > span { color: #9BC5A5; }
+@media (max-width: 760px) {
+  .home-wordmark .brand-wordmark,
+  .home-wordmark > span { font-size: 23px; }
+}

@@ -247,7 +247,7 @@ function CaregiverListContent() {
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl animate-pulse" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary-400/10 rounded-full -ml-32 -mb-32 blur-3xl" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 relative z-10 text-center">
+        <div className="cb-search-intro max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 relative z-10 text-left">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 mb-6">
             <span className="w-2 h-2 bg-emerald-400 rounded-full animate-ping" />
             <span className="text-white text-xs font-bold uppercase tracking-widest">

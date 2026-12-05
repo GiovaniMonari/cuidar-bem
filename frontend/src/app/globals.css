@@ -512,3 +512,57 @@ main section {
     border-radius: 14px !important;
   }
 }
+
+
+/* Auth flows: calm, focused surfaces with clear hierarchy. */
+.cb-auth-shell {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 0%, rgba(47,107,71,.2), transparent 58%), #111312 !important;
+}
+.cb-auth-shell > div { width: min(100%, 480px); }
+.cb-auth-shell h1 { color: #F2EFE8 !important; font-weight: 500 !important; letter-spacing: -.04em !important; }
+.cb-auth-shell p { color: #D3D0C9; }
+.cb-auth-shell [data-slot="card"] {
+  border: 1px solid #2E312E !important;
+  border-radius: 20px !important;
+  background: rgba(28,30,28,.96) !important;
+  box-shadow: 0 28px 80px rgba(0,0,0,.28) !important;
+  overflow: hidden;
+}
+.cb-auth-shell [data-slot="card-content"] { padding: clamp(22px, 5vw, 34px); }
+.cb-auth-shell label { color: #D3D0C9 !important; font-weight: 500; }
+.cb-auth-shell input {
+  min-height: 50px;
+  border: 1px solid #6B706B !important;
+  border-radius: 12px !important;
+  background: #141715 !important;
+  color: #F2EFE8 !important;
+}
+.cb-auth-shell input:focus-visible {
+  border-color: #B8DCC2 !important;
+  box-shadow: 0 0 0 3px rgba(47,107,71,.28) !important;
+}
+.cb-auth-shell input::placeholder { color: #AAA79F !important; }
+.cb-auth-shell button[type="submit"] {
+  min-height: 52px;
+  border-radius: 14px !important;
+  background: #F2EFE8 !important;
+  color: #121311 !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+.cb-auth-shell a { color: #B8DCC2; text-underline-offset: 4px; }
+.cb-auth-shell a:hover { color: #F2EFE8; }
+.cb-auth-shell [role="alert"] { border-radius: 12px !important; }
+.cb-auth-shell .border-t { border-color: #2E312E !important; }
+.cb-auth-shell button[aria-pressed="true"],
+.cb-auth-shell button[aria-checked="true"] {
+  border-color: #6B8B73 !important;
+  background: #1C3527 !important;
+  color: #F2EFE8 !important;
+}
+@media (max-width: 640px) {
+  .cb-auth-shell { align-items: flex-start; padding-top: 28px; padding-bottom: 40px; }
+  .cb-auth-shell [data-slot="card-content"] { padding: 22px; }
+}

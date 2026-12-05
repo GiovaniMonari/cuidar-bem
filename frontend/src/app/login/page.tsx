@@ -81,7 +81,7 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-primary-50 via-white to-accent-50/30">
+    <div className="cb-auth-shell min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-primary-50 via-white to-accent-50/30">
       <div className="w-full max-w-[420px]">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-2">

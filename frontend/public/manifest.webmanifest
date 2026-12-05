@@ -1,7 +1,7 @@
 {
-  "name": "CuidarBem",
+  "name": "CuidarBem — cuidado de verdade, sempre por perto",
   "short_name": "CuidarBem",
-  "description": "Plataforma para conectar famílias e cuidadores.",
+  "description": "Conectamos famílias a profissionais de cuidado com mais clareza e acolhimento.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

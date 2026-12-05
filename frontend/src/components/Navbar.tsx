@@ -21,7 +21,7 @@ export function Navbar() {
     return (
       <nav className="home-nav" aria-label="Navegação principal">
         <div className="home-nav-inner">
-          <Link href="/" className="home-wordmark" aria-label="CuidarBem - página inicial"><img src="/icons/cuidarbem-mark.svg" alt="" /><span>cuidar<span className="home-wordmark-accent">bem</span></span></Link>
+          <Link href="/" className="home-wordmark" aria-label="CuidarBem - página inicial"><img src="/icons/cuidarbem-mark.svg" alt="" /><span className="brand-wordmark">cuidar<span>bem</span></span></Link>
           <div className="home-nav-pill">
             <Link href="/cuidadores">Encontrar cuidador</Link>
             <Link href="/registro?role=caregiver">Quero cuidar</Link>
@@ -50,7 +50,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" onClick={closeMenu} aria-label="CuidarBem - página inicial" className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
           <img src="/icons/cuidarbem-mark.svg" alt="" className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11" />
-          <span className="truncate text-lg font-semibold tracking-[-.04em] text-[#f2efe8] sm:text-xl">cuidar<span className="text-[#9bc5a5]">bem</span></span>
+          <span className="brand-wordmark truncate text-lg font-semibold tracking-[-.04em] sm:text-xl">cuidar<span>bem</span></span>
         </Link>
         <div className="hidden items-center gap-5 lg:flex">
           {!isCaregiver && !isAdmin && <Link href="/cuidadores" className="flex items-center gap-2 text-sm font-medium text-[#d3d0c9] hover:text-white"><Search className="h-4 w-4" /> Buscar cuidadores</Link>}

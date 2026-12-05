@@ -566,3 +566,154 @@ main section {
   .cb-auth-shell { align-items: flex-start; padding-top: 28px; padding-bottom: 40px; }
   .cb-auth-shell [data-slot="card-content"] { padding: 22px; }
 }
+
+
+/* Product-area polish: profiles, agenda, messaging and checkout. */
+main {
+  background-color: #111312;
+  color: #F2EFE8;
+}
+main .max-w-7xl,
+main .max-w-6xl,
+main .max-w-5xl,
+main .max-w-4xl,
+main .max-w-3xl {
+  width: calc(100% - 48px);
+  margin-left: auto;
+  margin-right: auto;
+}
+main .rounded-3xl,
+main .rounded-2xl,
+main .rounded-xl {
+  border-radius: 16px !important;
+}
+main .border-gray-50,
+main .border-gray-100,
+main .border-gray-200,
+main .border-slate-100,
+main .border-slate-200 {
+  border-color: #2E312E !important;
+}
+main .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+main .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2E312E !important;
+}
+main .bg-white\/80,
+main .bg-white\/90,
+main .bg-white\/95 {
+  background-color: rgba(28,30,28,.96) !important;
+}
+main .hover\:bg-gray-50:hover,
+main .hover\:bg-slate-50:hover {
+  background-color: #252925 !important;
+}
+main .hover\:border-gray-200:hover,
+main .hover\:border-slate-200:hover {
+  border-color: #6B706B !important;
+}
+main .text-primary-700,
+main .text-primary-600 {
+  color: #B8DCC2 !important;
+}
+main .bg-primary-50,
+main .bg-primary-100 {
+  background-color: #1C3527 !important;
+}
+main .border-primary-100,
+main .border-primary-200,
+main .border-primary-300 {
+  border-color: #315A42 !important;
+}
+main .bg-primary-600,
+main .bg-primary-700 {
+  background-color: #2F6B47 !important;
+  color: #FFFFFF !important;
+}
+main .hover\:bg-primary-700:hover,
+main .hover\:bg-primary-800:hover {
+  background-color: #285B3C !important;
+}
+main .text-blue-700,
+main .text-blue-600,
+main .text-blue-500 {
+  color: #C8D8CC !important;
+}
+main .bg-blue-50,
+main .bg-blue-100 {
+  background-color: #252D28 !important;
+}
+main .border-blue-100,
+main .border-blue-200 {
+  border-color: #46594B !important;
+}
+main .text-purple-700,
+main .text-purple-600 {
+  color: #D1C5E8 !important;
+}
+main .bg-purple-50,
+main .bg-purple-100 {
+  background-color: #30283A !important;
+}
+main .border-purple-100,
+main .border-purple-200 {
+  border-color: #51445F !important;
+}
+main .bg-white {
+  background-color: #1C1E1C !important;
+}
+main .bg-gray-50,
+main .bg-slate-50 {
+  background-color: #151816 !important;
+}
+main .bg-gray-100,
+main .bg-slate-100 {
+  background-color: #202320 !important;
+}
+main .text-gray-900,
+main .text-gray-800,
+main .text-slate-900,
+main .text-slate-800 {
+  color: #F2EFE8 !important;
+}
+main .text-gray-700,
+main .text-gray-600,
+main .text-slate-700,
+main .text-slate-600 {
+  color: #D3D0C9 !important;
+}
+main .text-gray-500,
+main .text-gray-400,
+main .text-slate-500,
+main .text-slate-400 {
+  color: #BDBAB2 !important;
+}
+main .shadow-xl,
+main .shadow-lg,
+main .shadow-md,
+main .shadow-sm {
+  box-shadow: 0 16px 42px rgba(0,0,0,.18) !important;
+}
+main .input-field {
+  background: #141715 !important;
+  color: #F2EFE8 !important;
+  border: 1px solid #6B706B !important;
+  border-radius: 12px !important;
+}
+main .btn-primary {
+  background: #F2EFE8 !important;
+  color: #121311 !important;
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+}
+main [role="dialog"] {
+  max-width: min(calc(100vw - 24px), 640px);
+}
+@media (max-width: 760px) {
+  main .max-w-7xl,
+  main .max-w-6xl,
+  main .max-w-5xl,
+  main .max-w-4xl,
+  main .max-w-3xl {
+    width: calc(100% - 32px);
+  }
+}

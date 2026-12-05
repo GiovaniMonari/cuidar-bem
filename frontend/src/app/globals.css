@@ -757,3 +757,52 @@ main [role="dialog"] {
   .home-wordmark .brand-wordmark,
   .home-wordmark > span { font-size: 23px; }
 }
+
+/* Authentication pages: complete migration to the dark neutral design */
+.cb-auth-shell {
+  width: 100%;
+  background: #111312 !important;
+  color: #F2EFE8 !important;
+}
+.cb-auth-shell .cb-auth-wordmark {
+  display: inline-block;
+  color: #F2EFE8;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.06em;
+  text-decoration: none;
+}
+.cb-auth-shell .cb-auth-wordmark span { color: #9BC5A5; }
+.cb-auth-shell h1, .cb-auth-shell h2, .cb-auth-shell label { color: #F2EFE8; }
+.cb-auth-shell p { color: #D3D0C9; }
+.cb-auth-shell [class*="bg-white"],
+.cb-auth-shell [class*="bg-gray-50"],
+.cb-auth-shell [class*="bg-primary-50"],
+.cb-auth-shell [class*="bg-accent-50"] {
+  background-color: #1C1E1C !important;
+}
+.cb-auth-shell [class*="border-gray-"],
+.cb-auth-shell [class*="border-primary-"] { border-color: #2E312E !important; }
+.cb-auth-shell input, .cb-auth-shell textarea, .cb-auth-shell select {
+  background: #141715 !important;
+  color: #F2EFE8 !important;
+  border-color: #6B706B !important;
+}
+.cb-auth-shell input::placeholder { color: #AAA79F !important; }
+.cb-auth-shell button[type="submit"],
+.cb-auth-shell a.btn-primary,
+.cb-auth-shell .btn-primary {
+  background: #F2EFE8 !important;
+  color: #121311 !important;
+  border-color: #F2EFE8 !important;
+  box-shadow: none !important;
+}
+.cb-auth-shell button[type="submit"]:hover,
+.cb-auth-shell a.btn-primary:hover,
+.cb-auth-shell .btn-primary:hover { background: #D3D0C9 !important; }
+.cb-auth-shell a[class*="text-primary-"],
+.cb-auth-shell a[class*="text-blue-"] { color: #9BC5A5 !important; }
+.cb-auth-shell [class*="focus-visible:ring-primary"],
+.cb-auth-shell [class*="focus:ring-primary"] { --tw-ring-color: #6B8B73 !important; }
+.cb-auth-shell [class*="shadow-primary-"] { --tw-shadow: none !important; box-shadow: none !important; }

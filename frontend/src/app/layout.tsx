@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 } },
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'CuidarBem' },
   formatDetection: { telephone: false },
-  icons: { icon: [{ url: '/icons/cuidarbem-mark.svg', type: 'image/svg+xml' }], apple: [{ url: '/icons/cuidarbem-mark.svg', type: 'image/svg+xml' }] },
+  icons: { icon: [{ url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' }, { url: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png' }], apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }] },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#111312' };

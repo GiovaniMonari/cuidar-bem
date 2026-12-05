@@ -241,9 +241,9 @@ function CaregiverListContent() {
   ];
 
   return (
-    <div className="caregiver-search-page min-h-screen flex flex-col bg-gray-50/50">
+    <div className="caregiver-search-page min-h-screen flex flex-col">
       {/* Header */}
-      <div className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900 relative overflow-hidden pb-12">
+      <section className="cb-search-hero relative overflow-hidden pb-12">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl animate-pulse" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary-400/10 rounded-full -ml-32 -mb-32 blur-3xl" />
 
@@ -266,7 +266,7 @@ function CaregiverListContent() {
         </div>
 
         {/* Search Card */}
-        <div className="max-w-6xl mx-auto px-4 relative z-10 -mb-8">
+        <div className="cb-search-panel max-w-6xl mx-auto px-4 relative z-10 -mb-8">
           <Card className="border-none shadow-2xl rounded-[32px] overflow-hidden bg-white/95 backdrop-blur-sm">
             <div className="p-2 sm:p-4 grid grid-cols-1 md:grid-cols-3 gap-2">
               {/* Cidade */}
@@ -460,10 +460,10 @@ function CaregiverListContent() {
             </div>
           </Card>
         </div>
-      </div>
+      </section>
 
       {/* Conteúdo Principal */}
-      <div className="flex-1 bg-gray-50/50">
+      <div className="cb-search-results flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

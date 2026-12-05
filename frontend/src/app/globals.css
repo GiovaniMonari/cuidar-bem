@@ -41,7 +41,7 @@ body {
   overflow-x: clip;
   background: var(--cb-bg);
   color: var(--cb-text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 button, input, textarea, select { font: inherit; }

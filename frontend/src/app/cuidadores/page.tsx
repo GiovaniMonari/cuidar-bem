@@ -147,6 +147,7 @@ function CaregiverListContent() {
 
   const [caregivers, setCaregivers] = useState<Caregiver[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [totalPages, setTotalPages] = useState(1);
   const [totalCaregivers, setTotalCaregivers] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
@@ -165,6 +166,7 @@ function CaregiverListContent() {
 
   const fetchCaregivers = useCallback(async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       const params: Record<string, string> = {};
       Object.entries(filters).forEach(([key, val]) => {
@@ -179,18 +181,19 @@ function CaregiverListContent() {
       setTotalPages(response.totalPages);
     } catch (error) {
       console.error('Erro ao buscar cuidadores:', error);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
   }, [filters]);
 
   useEffect(() => {
-    setFilters((prev) => ({ ...prev, specialty: initialSpecialty, page: '1' }));
+    setFilters((prev) => ({ ...prev, city: initialCity, specialty: initialSpecialty, page: '1' }));
   }, [initialSpecialty, initialCity]);
 
   useEffect(() => {
     fetchCaregivers();
-  }, [debouncedCity, filters.state, filters.specialty, filters.minRating, filters.page]);
+  }, [debouncedCity, filters.state, filters.specialty, filters.minRating, filters.minRate, filters.maxRate, filters.page]);
 
   const handleSearch = () => {
     setFilters((prev) => ({ ...prev, page: '1' }));

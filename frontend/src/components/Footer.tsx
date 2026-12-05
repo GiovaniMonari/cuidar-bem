@@ -74,8 +74,7 @@ export function Footer() {
             </div>
 
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Conectamos famílias a cuidadores qualificados e verificados.
-              Cuidado com amor, segurança e profissionalismo.
+              Conectamos famílias a profissionais de cuidado. Consulte as informações disponíveis em cada perfil antes de combinar um atendimento.
             </p>
 
             <div className="space-y-2 text-sm">

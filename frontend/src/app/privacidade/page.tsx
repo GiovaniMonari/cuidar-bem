@@ -195,7 +195,7 @@ export default function PrivacyPage() {
                   </div>
                   <p className="text-sm mt-3">
                     Para exercer seus direitos, entre em contato pelo e-mail:{' '}
-                    <strong>contato@cuidarbem.services</strong>
+                    <a className="font-semibold underline underline-offset-4" href="mailto:contato@cuidarbem.services?subject=Solicita%C3%A7%C3%A3o%20LGPD%20-%20CuidarBem">contato@cuidarbem.services</a>
                   </p>
                 </div>
               ),
@@ -217,7 +217,7 @@ export default function PrivacyPage() {
             </h2>
             <p className="text-gray-600 text-sm">
               Entre em contato conosco:<br />
-              <strong>E-mail:</strong> contato@cuidarbem.services<br />
+              <strong>E-mail:</strong> <a className="underline underline-offset-4" href="mailto:contato@cuidarbem.services?subject=Privacidade%20-%20CuidarBem">contato@cuidarbem.services</a><br />
             </p>
           </section>
         </div>

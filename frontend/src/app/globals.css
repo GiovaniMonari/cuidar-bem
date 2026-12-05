@@ -402,7 +402,6 @@ main [class*="rounded-xl"] {
   border-radius: 16px;
 }
 main button,
-main a,
 main input,
 main select,
 main textarea {
@@ -421,7 +420,6 @@ main textarea:focus-visible {
     margin-bottom: 0;
   }
   main button,
-  main a,
   main input,
   main select {
     min-height: 48px;

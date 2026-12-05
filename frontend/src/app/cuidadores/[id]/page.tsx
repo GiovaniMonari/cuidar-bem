@@ -457,8 +457,8 @@ function CaregiverDetailContent() {
             setShowBooking(open);
           }}
         >
-          <DialogContent className="sm:max-w-6xl w-[95vw] p-0 overflow-hidden rounded-3xl border-none shadow-2xl">
-            <form onSubmit={handleSubmit(handleBookingSubmit)} className="flex flex-col max-h-[90vh]">
+          <DialogContent className="cb-booking-dialog sm:max-w-6xl w-[95vw] p-0 overflow-hidden rounded-3xl border shadow-2xl">
+            <form onSubmit={handleSubmit(handleBookingSubmit)} className="cb-booking-form flex flex-col max-h-[90vh]">
               <DialogHeader className="p-6 border-b border-gray-100 bg-white flex-shrink-0">
                 <div className="flex items-center justify-between">
                   <div>

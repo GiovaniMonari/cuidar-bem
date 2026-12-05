@@ -148,6 +148,7 @@ function CaregiverListContent() {
   const [caregivers, setCaregivers] = useState<Caregiver[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalPages, setTotalPages] = useState(1);
+  const [totalCaregivers, setTotalCaregivers] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
 
   const [filters, setFilters] = useState({
@@ -174,6 +175,7 @@ function CaregiverListContent() {
       console.log('Fetching with params:', params); // Debug
       const response = await api.getCaregivers(params);
       setCaregivers(response.data);
+      setTotalCaregivers(response.total ?? response.data.length);
       setTotalPages(response.totalPages);
     } catch (error) {
       console.error('Erro ao buscar cuidadores:', error);
@@ -490,9 +492,9 @@ function CaregiverListContent() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-4">
                 <div>
                   <h2 className="text-2xl font-black text-gray-900 tracking-tight">
-                    {caregivers.length} Profissiona
-                    {caregivers.length !== 1 ? 'is' : 'l'} encontrado
-                    {caregivers.length !== 1 ? 's' : ''}
+                    {totalCaregivers} Profissiona
+                    {totalCaregivers !== 1 ? 'is' : 'l'} encontrado
+                    {totalCaregivers !== 1 ? 's' : ''}
                   </h2>
                   <p className="text-gray-400 font-bold text-xs uppercase tracking-widest mt-1">
                     Página {currentPage} de {totalPages}

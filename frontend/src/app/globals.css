@@ -239,3 +239,191 @@ main a,main button{transition-color:.18s ease}
     padding-top: 32px;
   }
 }
+
+
+/* Desktop header: the announcement occupies its own row above the navigation. */
+@media (min-width: 761px) {
+  body:has(.home-nav) .home-nav {
+    position: relative;
+    inset: auto;
+    top: auto;
+    min-height: 88px;
+    margin-bottom: -88px;
+    background: transparent !important;
+  }
+  body:has(.home-nav) .home-nav-inner {
+    min-height: 88px;
+  }
+  body:has(.home-nav) .home-hero-content {
+    padding-top: 176px;
+  }
+}
+
+/* Complete dark-neutral visual envelope for legacy screens. */
+main [class*="bg-gradient-to-"] {
+  background-image: none !important;
+  background-color: #111312 !important;
+}
+main [class*="bg-white"],
+main [class*="bg-gray-50"],
+main [class*="bg-gray-100"],
+main [class*="bg-slate-50"],
+main [class*="bg-slate-100"] {
+  background-color: #1C1E1C !important;
+}
+main [class*="bg-gray-200"],
+main [class*="bg-slate-200"] {
+  background-color: #252825 !important;
+}
+main [class*="text-blue-"],
+main [class*="text-indigo-"],
+main [class*="text-cyan-"] {
+  color: #C8D8CC !important;
+}
+main [class*="border-blue-"],
+main [class*="border-indigo-"],
+main [class*="border-cyan-"] {
+  border-color: #315A42 !important;
+}
+main [class*="bg-blue-"],
+main [class*="bg-indigo-"],
+main [class*="bg-cyan-"] {
+  background-color: #1C3527 !important;
+}
+main [class*="ring-blue-"],
+main [class*="ring-indigo-"] {
+  --tw-ring-color: #6B8B73 !important;
+}
+main [class*="text-gray-950"],
+main [class*="text-gray-900"],
+main [class*="text-gray-800"],
+main [class*="text-slate-950"],
+main [class*="text-slate-900"],
+main [class*="text-slate-800"],
+main [class*="text-black"] {
+  color: #F2EFE8 !important;
+}
+main [class*="text-gray-700"],
+main [class*="text-gray-600"],
+main [class*="text-slate-700"],
+main [class*="text-slate-600"] {
+  color: #D3D0C9 !important;
+}
+main [class*="text-gray-500"],
+main [class*="text-gray-400"],
+main [class*="text-slate-500"],
+main [class*="text-slate-400"] {
+  color: #BDBAB2 !important;
+}
+main [class*="border-gray-"],
+main [class*="border-slate-"] {
+  border-color: #2E312E !important;
+}
+main [class*="shadow-"] {
+  --tw-shadow: 0 12px 36px rgba(0,0,0,.18) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.18) !important;
+}
+main input,
+main textarea,
+main select,
+main [role="combobox"] {
+  color-scheme: dark;
+  background-color: #141715 !important;
+  color: #F2EFE8 !important;
+  border-color: #6B706B !important;
+}
+main input::placeholder,
+main textarea::placeholder {
+  color: #AAA79F !important;
+  opacity: 1;
+}
+main button[class*="bg-primary-"],
+main a[class*="bg-primary-"],
+main button[class*="bg-blue-"],
+main a[class*="bg-blue-"],
+main button[class*="bg-indigo-"],
+main a[class*="bg-indigo-"] {
+  background: #F2EFE8 !important;
+  color: #121311 !important;
+  border-color: #F2EFE8 !important;
+}
+main button[class*="bg-primary-"]:hover,
+main a[class*="bg-primary-"]:hover,
+main button[class*="bg-blue-"]:hover,
+main a[class*="bg-blue-"]:hover {
+  background: #D3D0C9 !important;
+}
+main [role="dialog"],
+main [data-slot="dialog-content"],
+main [data-radix-dialog-content],
+main [data-radix-popper-content-wrapper] > div {
+  background-color: #1C1E1C !important;
+  color: #F2EFE8 !important;
+  border-color: #2E312E !important;
+}
+main table {
+  color: #F2EFE8;
+  border-color: #2E312E;
+}
+main th {
+  color: #D3D0C9;
+  background: #202320;
+}
+main td {
+  border-color: #2E312E;
+}
+main [class*="bg-emerald-"],
+main [class*="bg-green-"]:not([class*="bg-green-50"]) {
+  background-color: #1C3527 !important;
+}
+main [class*="text-emerald-"],
+main [class*="text-green-"] {
+  color: #B8DCC2 !important;
+}
+main [class*="bg-amber-"],
+main [class*="bg-yellow-"] {
+  background-color: #3A2F1B !important;
+}
+main [class*="text-amber-"],
+main [class*="text-yellow-"] {
+  color: #F0D59A !important;
+}
+main [class*="bg-red-"],
+main [class*="bg-rose-"] {
+  background-color: #3A2020 !important;
+}
+main [class*="text-red-"],
+main [class*="text-rose-"] {
+  color: #F2B9B5 !important;
+}
+main [class*="rounded-3xl"],
+main [class*="rounded-2xl"],
+main [class*="rounded-xl"] {
+  border-radius: 16px;
+}
+main button,
+main a,
+main input,
+main select,
+main textarea {
+  min-height: 44px;
+}
+main button:focus-visible,
+main a:focus-visible,
+main input:focus-visible,
+main select:focus-visible,
+main textarea:focus-visible {
+  outline: 2px solid #F2EFE8 !important;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  body:has(.home-nav) .home-nav {
+    margin-bottom: 0;
+  }
+  main button,
+  main a,
+  main input,
+  main select {
+    min-height: 48px;
+  }
+}

@@ -57,18 +57,9 @@ export function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Sobre */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="/icons/cuidarbem-mark.svg"
-                alt="Logo CuidarBem"
-                className="w-14 h-14 object-contain flex-shrink-0"
-              />
-              <div>
-                <span className="brand-wordmark text-xl font-semibold block">cuidar<span>bem</span></span>
-                <span className="text-gray-500 text-xs">
-                  Cuidado de verdade, sempre por perto.
-                </span>
-              </div>
+            <div className="mb-4">
+              <span className="brand-wordmark text-2xl font-semibold block">cuidar<span>bem</span></span>
+              <span className="mt-1 block text-gray-500 text-xs">Cuidado de verdade, sempre por perto.</span>
             </div>
 
             <p className="text-gray-400 text-sm leading-relaxed mb-4">

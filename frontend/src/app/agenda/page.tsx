@@ -234,7 +234,7 @@ export default function AgendaPage() {
 
   if (authLoading || (loadingBookings && bookings.length === 0)) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 gap-4">
+      <div className="cb-agenda-page min-h-screen flex flex-col items-center justify-center gap-4">
         <Loader2 className="w-10 h-10 text-primary-600 animate-spin" />
         <div className="text-center">
           <p className="text-gray-900 font-semibold">Carregando sua Agenda</p>
@@ -263,7 +263,7 @@ export default function AgendaPage() {
   const completedCount = bookings.filter((b) => b.status === 'completed').length;
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
+    <div className="cb-agenda-page min-h-screen">
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         {/* ── Header ── */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

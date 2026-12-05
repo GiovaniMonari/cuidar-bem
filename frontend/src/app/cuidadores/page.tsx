@@ -192,6 +192,16 @@ function CaregiverListContent() {
   }, [initialSpecialty, initialCity]);
 
   useEffect(() => {
+    const params = new URLSearchParams();
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value && !(key === 'page' && value === '1')) params.set(key, value);
+    });
+    const query = params.toString();
+    const nextUrl = query ? `/cuidadores?${query}` : '/cuidadores';
+    window.history.replaceState(null, '', nextUrl);
+  }, [filters]);
+
+  useEffect(() => {
     fetchCaregivers();
   }, [debouncedCity, filters.state, filters.specialty, filters.minRating, filters.minRate, filters.maxRate, filters.page]);
 
@@ -241,17 +251,17 @@ function CaregiverListContent() {
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 mb-6">
             <span className="w-2 h-2 bg-emerald-400 rounded-full animate-ping" />
             <span className="text-white text-xs font-bold uppercase tracking-widest">
-              Apoiando famílias em todo o Brasil
+              BUSCA DE CUIDADORES
             </span>
           </div>
 
           <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight mb-4">
             {filters.specialty
               ? SPECIALTIES[filters.specialty] || filters.specialty
-              : 'Cuidados com Alma.'}
+              : 'Encontre profissionais de cuidado'}
           </h1>
           <p className="text-primary-100 text-lg md:text-xl font-medium max-w-2xl mx-auto opacity-90">
-            Encontre profissionais verificados e apaixonados pelo que fazem, pertinho de você.
+            Compare experiência, informações e avaliações disponíveis nos perfis.
           </p>
         </div>
 

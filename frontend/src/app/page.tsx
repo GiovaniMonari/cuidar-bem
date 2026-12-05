@@ -89,7 +89,7 @@ export default function HomePage() {
               <article className="feature-card">
                 <div className="feature-icon"><MessageCircle size={22} /></div>
                 <h3>Suporte</h3>
-                <p>Entre em contato com a equipe pelo e-mail <a className="underline underline-offset-4" href="mailto:contato@cuidarbem.services">contato@cuidarbem.services</a>.</p>
+                <p>Atendimento das 08h às 18h pelo e-mail <a className="underline underline-offset-4" href="mailto:contato@cuidarbem.services">contato@cuidarbem.services</a>.</p>
               </article>
             </div>
           </div>

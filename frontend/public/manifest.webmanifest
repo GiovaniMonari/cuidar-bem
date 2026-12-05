@@ -18,12 +18,5 @@
     "medical"
   ],
   "lang": "pt-BR",
-  "icons": [
-    {
-      "src": "/icons/cuidarbem-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+  "icons": []
 }

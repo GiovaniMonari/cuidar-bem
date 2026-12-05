@@ -719,21 +719,18 @@ main [role="dialog"] {
 }
 
 
-/* CuidarBem identity lockup */
-.home-wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  width: max-content;
-  font-size: 26px;
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -.055em;
+
+/* Preserve the original CuidarBem symbol across redesigned navigation. */
+.home-wordmark img {
+  width: 42px;
+  height: 42px;
+  display: block;
+  flex: none;
+  object-fit: contain;
 }
-.home-wordmark img { width: 38px; height: 38px; display: block; flex: none; }
 .home-wordmark > span { color: #F2EFE8; }
-.home-wordmark-accent { color: #9BC5A5; }
+.home-wordmark-accent { color: #F2EFE8; }
 @media (max-width: 760px) {
   .home-wordmark { gap: 7px; font-size: 23px; }
-  .home-wordmark img { width: 34px; height: 34px; }
+  .home-wordmark img { width: 38px; height: 38px; }
 }

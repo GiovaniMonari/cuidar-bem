@@ -1127,3 +1127,90 @@ main [role="dialog"] {
   .caregiver-profile-page .cb-caregiver-layout .p-8 { padding:20px!important; }
   .caregiver-profile-page .cb-caregiver-layout .sticky > div { padding:20px!important; }
 }
+
+
+/* CuidarBem — Agenda redesign */
+.cb-agenda-page { min-height:100vh; background:#111312!important; color:#F2EFE8!important; }
+.cb-agenda-page > .max-w-\\[1400px\\] { position:relative; }
+.cb-agenda-page .text-gray-900 { color:#F2EFE8!important; }
+.cb-agenda-page .text-gray-800 { color:#EAE7DF!important; }
+.cb-agenda-page .text-gray-700 { color:#D3D0C9!important; }
+.cb-agenda-page .text-gray-600,
+.cb-agenda-page .text-gray-500 { color:#AAAFA8!important; }
+.cb-agenda-page .text-gray-400 { color:#858C84!important; }
+.cb-agenda-page .text-primary-600,
+.cb-agenda-page .text-primary-700 { color:#B8D0BE!important; }
+.cb-agenda-page .bg-gray-50,
+.cb-agenda-page .bg-gray-50\\/50,
+.cb-agenda-page .bg-white { background:#1C1E1C!important; }
+.cb-agenda-page .border-gray-100,
+.cb-agenda-page .border-gray-200 { border-color:#303630!important; }
+.cb-agenda-page .bg-primary-50 { background:#1C3527!important; }
+.cb-agenda-page .border-primary-100,
+.cb-agenda-page .border-primary-200 { border-color:#42664C!important; }
+.cb-agenda-page .bg-primary-600,
+.cb-agenda-page .data-\\[active\\]\\:bg-primary-600[data-active] { background:#2F6B47!important; }
+.cb-agenda-page .text-primary-100 { color:#D5F1DD!important; }
+.cb-agenda-page .bg-primary-500\\/60 { background:rgba(47,107,71,.6)!important; }
+.cb-agenda-page .bg-primary-500\\/40 { background:rgba(47,107,71,.4)!important; }
+.cb-agenda-page .text-emerald-600,
+.cb-agenda-page .text-green-600 { color:#A9C9B2!important; }
+.cb-agenda-page .text-amber-600,
+.cb-agenda-page .text-amber-700 { color:#E4C98E!important; }
+.cb-agenda-page .text-blue-600,
+.cb-agenda-page .text-blue-700 { color:#C3D3C7!important; }
+.cb-agenda-page .bg-blue-50,
+.cb-agenda-page .bg-emerald-50,
+.cb-agenda-page .bg-green-50 { background:#202B23!important; }
+.cb-agenda-page .border-blue-200,
+.cb-agenda-page .border-emerald-200,
+.cb-agenda-page .border-green-200 { border-color:#35533D!important; }
+.cb-agenda-page .bg-amber-50 { background:#302B20!important; }
+.cb-agenda-page .border-amber-200 { border-color:#5A4A2B!important; }
+.cb-agenda-page .bg-red-50 { background:#302321!important; }
+.cb-agenda-page .border-red-200 { border-color:#69413D!important; }
+.cb-agenda-page .text-red-600,
+.cb-agenda-page .text-red-700 { color:#F0AAA2!important; }
+.cb-agenda-page [class*="shadow"] { --tw-shadow-color:rgba(0,0,0,.22); }
+.cb-agenda-page .rounded-2xl,
+.cb-agenda-page .rounded-3xl { border-radius:20px; }
+.cb-agenda-page h1 { font-size:clamp(30px,4vw,42px)!important; font-weight:650!important; letter-spacing:-.045em!important; }
+.cb-agenda-page h2 { letter-spacing:-.035em; }
+.cb-agenda-page .max-w-\\[1400px\\] { max-width:1180px; }
+.cb-agenda-page .max-w-\\[1400px\\].mx-auto { padding-top:42px!important; }
+.cb-agenda-page .grid.grid-cols-2.lg\\:grid-cols-4 { gap:14px!important; }
+.cb-agenda-page .grid.grid-cols-2.lg\\:grid-cols-4 > * { min-height:130px; border:1px solid #303630!important; background:linear-gradient(145deg,#202420,#1A1D1B)!important; border-radius:18px!important; box-shadow:0 10px 28px rgba(0,0,0,.14)!important; }
+.cb-agenda-page .grid.grid-cols-2.lg\\:grid-cols-4 > * > * { padding:20px!important; }
+.cb-agenda-page .bg-primary-600.text-white { background:linear-gradient(135deg,#2F6B47,#1D4930)!important; border:1px solid #477653!important; }
+.cb-agenda-page .bg-primary-600.text-white * { color:#F2F6F0!important; }
+.cb-agenda-page .shadow-sm,
+.cb-agenda-page .shadow-lg { box-shadow:0 12px 32px rgba(0,0,0,.16)!important; }
+.cb-agenda-page [role="tablist"] { border:1px solid #303630!important; background:#1C1E1C!important; border-radius:16px!important; }
+.cb-agenda-page [role="tab"] { color:#BDBFB8!important; }
+.cb-agenda-page [role="tab"][data-state="active"],
+.cb-agenda-page [role="tab"][data-active="true"] { background:#2F6B47!important; color:#FFFFFF!important; box-shadow:0 3px 10px rgba(0,0,0,.2)!important; }
+.cb-agenda-page button { transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease; }
+.cb-agenda-page button:focus-visible,
+.cb-agenda-page a:focus-visible { outline:2px solid #A9C9B2!important; outline-offset:3px; }
+.cb-agenda-page button[class*="outline"] { background:#202420!important; border-color:#414941!important; color:#E8E8E1!important; }
+.cb-agenda-page button[class*="outline"]:hover { border-color:#6F9477!important; color:#D5F1DD!important; }
+.cb-agenda-page .border-dashed { border-color:#465047!important; background:#171A18!important; }
+.cb-agenda-page .bg-gray-100 { background:#262A27!important; }
+.cb-agenda-page input,
+.cb-agenda-page select,
+.cb-agenda-page textarea { background:#141715!important; color:#F2EFE8!important; border-color:#4A524B!important; }
+.cb-agenda-page input::placeholder,
+.cb-agenda-page textarea::placeholder { color:#858C84!important; }
+.cb-agenda-page .text-yellow-500,
+.cb-agenda-page .text-yellow-600 { color:#D5C18B!important; }
+.cb-agenda-page .bg-yellow-50 { background:#302D22!important; }
+.cb-agenda-page .border-yellow-100 { border-color:#51472C!important; }
+@media(max-width:640px) {
+  .cb-agenda-page .max-w-\\[1400px\\].mx-auto { padding-top:28px!important; }
+  .cb-agenda-page .grid.grid-cols-2.lg\\:grid-cols-4 > * { min-height:112px; }
+  .cb-agenda-page .grid.grid-cols-2.lg\\:grid-cols-4 > * > * { padding:15px!important; }
+  .cb-agenda-page h1 { font-size:30px!important; }
+  .cb-agenda-page h2 { font-size:22px!important; }
+  .cb-agenda-page [role="tablist"] { padding:5px!important; gap:5px!important; }
+  .cb-agenda-page [role="tab"] { min-height:42px!important; padding:8px 9px!important; font-size:10px!important; }
+}

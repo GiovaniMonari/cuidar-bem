@@ -823,7 +823,7 @@ main [role="dialog"] {
 .caregiver-search-page .cb-search-hero > .absolute {
   display: none;
 }
-.caregiver-search-page .cb-search-hero > div:first-of-type {
+.caregiver-search-page .cb-search-hero > .cb-search-intro {
   max-width: 1120px;
   padding-top: 52px;
   padding-bottom: 34px;
@@ -845,16 +845,16 @@ main [role="dialog"] {
   font-size: 18px;
   font-weight: 400;
 }
-.caregiver-search-page .cb-search-hero > div:first-of-type > div:first-child {
+.caregiver-search-page .cb-search-hero > .cb-search-intro > div:first-child {
   background: #1C3527;
   border: 1px solid #315A42;
   border-radius: 999px;
   color: #D5F1DD;
 }
-.caregiver-search-page .cb-search-hero > div:first-of-type > div:first-child span {
+.caregiver-search-page .cb-search-hero > .cb-search-intro > div:first-child span {
   color: #D5F1DD !important;
 }
-.caregiver-search-page .cb-search-hero > div:first-of-type > div:first-child span:first-child {
+.caregiver-search-page .cb-search-hero > .cb-search-intro > div:first-child span:first-child {
   background: #9BC5A5 !important;
 }
 .caregiver-search-page .cb-search-panel {
@@ -984,7 +984,7 @@ main [role="dialog"] {
   .caregiver-search-page .cb-search-hero {
     padding-bottom: 28px;
   }
-  .caregiver-search-page .cb-search-hero > div:first-of-type {
+  .caregiver-search-page .cb-search-hero > .cb-search-intro {
     padding-top: 38px;
     padding-bottom: 28px;
     text-align: left;

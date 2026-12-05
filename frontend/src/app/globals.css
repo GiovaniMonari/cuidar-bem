@@ -208,30 +208,3 @@ main a,main button{transition-color:.18s ease}
 .home-nav{top:0}
 @media(max-width:760px){.redesign-notice{padding:9px 48px 9px 14px;font-size:12px}.redesign-notice>div{text-align:left}.redesign-notice button{right:6px}}
 
-
-/* Dark neutral treatment for search and caregiver profile */
-.caregiver-search-page,.caregiver-profile-page{background:#111312!important;color:#F2EFE8!important}
-.caregiver-search-page .bg-gradient-to-br,.caregiver-profile-page .bg-gradient-to-br{background:#171A18!important}
-.caregiver-search-page .bg-gray-50\\/50,.caregiver-search-page .bg-gray-50,.caregiver-profile-page .bg-gray-50,.caregiver-profile-page .bg-gray-50\\/50{background:#111312!important}
-.caregiver-search-page .bg-white\\/50,.caregiver-profile-page .bg-white\\/10,.caregiver-profile-page .bg-black\\/10{background:#1C1E1C!important}
-.caregiver-search-page .text-white,.caregiver-profile-page .text-white{color:#F2EFE8!important}
-.caregiver-search-page .text-white\\/90,.caregiver-search-page .text-white\\/80,.caregiver-profile-page .text-white\\/90,.caregiver-profile-page .text-white\\/80,.caregiver-profile-page .text-white\\/60{color:#D3D0C9!important}
-.caregiver-search-page [class*="text-primary-"],.caregiver-profile-page [class*="text-primary-"]{color:#D5F1DD!important}
-.caregiver-search-page [class*="bg-primary-"],.caregiver-profile-page [class*="bg-primary-"]{background:#26372C!important}
-.caregiver-search-page [class*="border-primary-"],.caregiver-profile-page [class*="border-primary-"]{border-color:#315A42!important}
-.caregiver-search-page [class*="bg-blue-"],.caregiver-profile-page [class*="bg-blue-"]{background:#252825!important}
-.caregiver-search-page [class*="text-blue-"],.caregiver-profile-page [class*="text-blue-"]{color:#D3D0C9!important}
-.caregiver-search-page [class*="border-blue-"],.caregiver-profile-page [class*="border-blue-"]{border-color:#2E312E!important}
-.caregiver-search-page [class*="bg-yellow-"],.caregiver-profile-page [class*="bg-yellow-"]{background:#332D20!important}
-.caregiver-search-page [class*="text-yellow-"],.caregiver-profile-page [class*="text-yellow-"]{color:#FFE5B0!important}
-.caregiver-search-page [class*="bg-emerald-"],.caregiver-profile-page [class*="bg-emerald-"]{background:#1C3527!important}
-.caregiver-search-page [class*="text-emerald-"],.caregiver-profile-page [class*="text-emerald-"]{color:#D5F1DD!important}
-.caregiver-search-page [class*="border-emerald-"],.caregiver-profile-page [class*="border-emerald-"]{border-color:#315A42!important}
-.caregiver-search-page .rounded-3xl,.caregiver-profile-page .rounded-3xl,.caregiver-search-page .rounded-\\[32px\\],.caregiver-profile-page .rounded-\\[32px\\]{border-radius:16px!important}
-.caregiver-search-page .shadow-xl,.caregiver-search-page .shadow-2xl,.caregiver-profile-page .shadow-xl,.caregiver-profile-page .shadow-2xl{box-shadow:0 16px 44px rgba(0,0,0,.28)!important}
-.caregiver-search-page input,.caregiver-search-page select,.caregiver-profile-page input,.caregiver-profile-page select,.caregiver-profile-page textarea{min-height:48px;border-radius:12px!important}
-.caregiver-profile-page .max-w-7xl{max-width:1120px}
-.caregiver-profile-page [role=tablist]{background:#1C1E1C!important;border:1px solid #2E312E!important}
-.caregiver-profile-page [role=tab]{color:#D3D0C9!important}
-.caregiver-profile-page [role=tab][data-state=active]{background:#2F6B47!important;color:#fff!important}
-@media(max-width:760px){.caregiver-search-page .max-w-7xl,.caregiver-profile-page .max-w-7xl{width:calc(100% - 32px)}.caregiver-search-page .grid.md\\:grid-cols-2.lg\\:grid-cols-3{grid-template-columns:1fr!important}.caregiver-profile-page .bg-gradient-to-br{padding-top:24px;padding-bottom:28px}.caregiver-profile-page .bg-gradient-to-br .min-w-\\[200px\\]{width:100%;min-width:0}}

@@ -21,7 +21,7 @@ export function Navbar() {
     return (
       <nav className="home-nav" aria-label="Navegação principal">
         <div className="home-nav-inner">
-          <Link href="/" className="home-wordmark" aria-label="CuidarBem - página inicial"><img src="/icons/cuidarbem-mark.svg" alt="" /><span className="brand-wordmark">cuidar<span>bem</span></span></Link>
+          <Link href="/" className="home-wordmark brand-wordmark" aria-label="CuidarBem - página inicial"><span>cuidar<span>bem</span></span></Link>
           <div className="home-nav-pill">
             <Link href="/cuidadores">Encontrar cuidador</Link>
             <Link href="/registro?role=caregiver">Quero cuidar</Link>
@@ -49,7 +49,6 @@ export function Navbar() {
     <nav className="sticky top-0 z-50 border-b border-[#2e312e] bg-[#111312]/95 backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" onClick={closeMenu} aria-label="CuidarBem - página inicial" className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-          <img src="/icons/cuidarbem-mark.svg" alt="" className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11" />
           <span className="brand-wordmark truncate text-lg font-semibold tracking-[-.04em] sm:text-xl">cuidar<span>bem</span></span>
         </Link>
         <div className="hidden items-center gap-5 lg:flex">

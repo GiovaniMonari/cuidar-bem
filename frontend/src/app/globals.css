@@ -1041,3 +1041,89 @@ main [role="dialog"] {
 .cb-security-page main article,.cb-security-page main section.rounded-2xl{box-shadow:none}
 .cb-security-page main a{text-underline-offset:4px}
 @media(max-width:640px){.cb-legal-hero{padding-block:48px!important}.cb-legal-document{padding:22px!important;border-radius:14px!important}.cb-privacy-page .cb-legal-document section{overflow-wrap:anywhere}}
+
+
+/* Caregiver detail — new editorial profile experience */
+.caregiver-profile-page { background:#111312!important; color:#F2EFE8!important; }
+.cb-caregiver-hero { position:relative; overflow:hidden; background:radial-gradient(ellipse at 82% 0%,rgba(47,107,71,.24),transparent 42%),linear-gradient(135deg,#1b211d 0%,#141715 58%,#111312 100%); border-bottom:1px solid #2E312E; }
+.cb-caregiver-hero-inner { width:min(1120px,calc(100% - 48px)); margin:0 auto; padding:28px 0 34px; }
+.cb-caregiver-back { display:inline-flex!important; align-items:center; gap:8px!important; min-height:44px!important; padding:0 12px!important; margin:0 0 30px!important; border:1px solid #343b35!important; border-radius:12px!important; color:#D3D0C9!important; background:rgba(17,19,18,.42)!important; }
+.cb-caregiver-back:hover { background:#252b26!important; color:#F2EFE8!important; }
+.cb-caregiver-intro { display:flex; align-items:center; gap:30px; }
+.cb-caregiver-avatar-wrap { flex:0 0 auto; padding:6px; border:1px solid rgba(213,241,221,.25); border-radius:28px; background:rgba(255,255,255,.035); box-shadow:0 18px 45px rgba(0,0,0,.24); }
+.cb-caregiver-avatar { width:144px!important; height:144px!important; border:0!important; border-radius:22px!important; }
+.cb-caregiver-heading { min-width:0; }
+.cb-caregiver-eyebrow { margin:0 0 10px; color:#A9C9B2; font-size:10px; font-weight:700; letter-spacing:.19em; }
+.cb-caregiver-name-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.cb-caregiver-name-row h1 { margin:0; color:#F2EFE8; font-size:clamp(32px,4.5vw,52px); line-height:1.04; letter-spacing:-.045em; font-weight:600; }
+.cb-caregiver-verified { display:inline-flex!important; align-items:center; gap:6px!important; padding:7px 11px!important; border:1px solid #42664c!important; border-radius:999px!important; background:#1C3527!important; color:#D5F1DD!important; font-size:11px!important; font-weight:600!important; }
+.cb-caregiver-location { display:flex; align-items:center; gap:8px; margin:14px 0 0; color:#D3D0C9; font-size:14px; }
+.cb-caregiver-location svg { color:#A9C9B2; }
+.cb-caregiver-stats { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.cb-caregiver-stats > span { display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:0 12px; border:1px solid #343b35; border-radius:999px; background:rgba(28,30,28,.72); color:#E3E0D8; font-size:12px; font-weight:500; }
+.cb-caregiver-stats svg { color:#A9C9B2; }
+.cb-caregiver-stats .cb-caregiver-rating svg { fill:#D5C18B; color:#D5C18B; }
+.cb-caregiver-rating small { color:#BDBAB2; font-size:11px; }
+.cb-caregiver-hero-note { display:flex; align-items:center; gap:10px; max-width:720px; margin:30px 0 0 174px; padding-top:20px; border-top:1px solid rgba(211,208,201,.12); color:#BDBAB2; font-size:12px; line-height:1.6; }
+.cb-caregiver-hero-note svg { flex:0 0 auto; color:#A9C9B2; }
+.cb-caregiver-layout { display:grid!important; grid-template-columns:minmax(0,1.75fr) minmax(290px,.85fr); align-items:start; gap:26px!important; }
+.cb-caregiver-layout > .lg\\:col-span-2 { min-width:0; gap:22px!important; }
+.cb-caregiver-layout > .space-y-6 { min-width:0; }
+.caregiver-profile-page .cb-caregiver-layout .rounded-3xl { border:1px solid #2E312E!important; border-radius:20px!important; background:#1C1E1C!important; box-shadow:0 12px 32px rgba(0,0,0,.14)!important; }
+.caregiver-profile-page .cb-caregiver-layout [class*="bg-gray-50"], .caregiver-profile-page .cb-caregiver-layout [class*="bg-primary-50"] { background:#202520!important; }
+.caregiver-profile-page .cb-caregiver-layout [class*="border-gray-"] { border-color:#303630!important; }
+.caregiver-profile-page .cb-caregiver-layout [class*="text-primary-"] { color:#B8D0BE!important; }
+.caregiver-profile-page .cb-caregiver-layout [class*="bg-primary-"] { background:#2F6B47!important; }
+.caregiver-profile-page .cb-caregiver-layout .text-yellow-700 { color:#E7D7A9!important; }
+.caregiver-profile-page .cb-caregiver-layout .bg-yellow-50 { background:#302d22!important; }
+.caregiver-profile-page .cb-caregiver-layout .border-yellow-100 { border-color:#51472c!important; }
+.caregiver-profile-page .cb-caregiver-layout .text-emerald-900,
+.caregiver-profile-page .cb-caregiver-layout .text-blue-900,
+.caregiver-profile-page .cb-caregiver-layout .text-amber-900 { color:#E5E2DA!important; }
+.caregiver-profile-page .cb-caregiver-layout .bg-emerald-50,
+.caregiver-profile-page .cb-caregiver-layout .bg-blue-50,
+.caregiver-profile-page .cb-caregiver-layout .bg-amber-50 { background:#202b23!important; }
+.caregiver-profile-page .cb-caregiver-layout .border-emerald-200,
+.caregiver-profile-page .cb-caregiver-layout .border-blue-100,
+.caregiver-profile-page .cb-caregiver-layout .border-amber-100 { border-color:#35533d!important; }
+.caregiver-profile-page .cb-caregiver-layout .text-emerald-800,
+.caregiver-profile-page .cb-caregiver-layout .text-blue-700,
+.caregiver-profile-page .cb-caregiver-layout .text-amber-600 { color:#C8D8CC!important; }
+.caregiver-profile-page .cb-caregiver-layout [class*="shadow-primary"] { box-shadow:0 10px 28px rgba(47,107,71,.22)!important; }
+.caregiver-profile-page .cb-caregiver-layout .sticky { top:24px; }
+.caregiver-profile-page .cb-caregiver-layout .sticky > div { padding:26px!important; }
+.caregiver-profile-page .cb-caregiver-layout .sticky h3 { margin-bottom:20px!important; font-size:21px!important; letter-spacing:-.025em; }
+.caregiver-profile-page .cb-caregiver-layout .sticky button:not(:disabled) { min-height:52px; }
+.caregiver-profile-page .cb-caregiver-layout .sticky .border-t { margin-top:24px!important; padding-top:22px!important; }
+.caregiver-profile-page .cb-caregiver-layout .sticky .bg-white { background:#242925!important; color:#F2EFE8!important; border-color:#3a403b!important; }
+.caregiver-profile-page .cb-caregiver-layout .sticky .border-dashed { background:#171a18!important; }
+.caregiver-profile-page .cb-caregiver-layout .sticky .text-yellow-700 { color:#E7D7A9!important; }
+.caregiver-profile-page .cb-caregiver-layout .sticky .text-yellow-500 { color:#D5C18B!important; }
+.caregiver-profile-page .cb-caregiver-layout textarea,
+.caregiver-profile-page .cb-caregiver-layout input,
+.caregiver-profile-page .cb-caregiver-layout select { background:#141715!important; color:#F2EFE8!important; border-color:#555d56!important; }
+.caregiver-profile-page .cb-caregiver-layout input[type="radio"] { accent-color:#6f9a78; }
+.caregiver-profile-page .cb-caregiver-layout .text-red-500 { color:#F2A7A0!important; }
+.caregiver-profile-page .cb-caregiver-layout .border-dashed { border-color:#465047!important; }
+.caregiver-profile-page .cb-caregiver-layout .text-gray-200 { color:#656b64!important; }
+@media(max-width:900px) {
+  .cb-caregiver-layout { grid-template-columns:1fr!important; }
+  .caregiver-profile-page .cb-caregiver-layout .sticky { position:static; }
+  .cb-caregiver-layout > .space-y-6 { grid-row:1; }
+}
+@media(max-width:640px) {
+  .cb-caregiver-hero-inner { width:calc(100% - 36px); padding:20px 0 26px; }
+  .cb-caregiver-back { margin-bottom:22px!important; }
+  .cb-caregiver-intro { align-items:flex-start; flex-direction:column; gap:18px; }
+  .cb-caregiver-avatar-wrap { padding:4px; border-radius:22px; }
+  .cb-caregiver-avatar { width:104px!important; height:104px!important; border-radius:17px!important; }
+  .cb-caregiver-name-row { align-items:flex-start; flex-direction:column; gap:10px; }
+  .cb-caregiver-name-row h1 { font-size:34px; }
+  .cb-caregiver-stats { gap:8px; margin-top:16px; }
+  .cb-caregiver-stats > span { min-height:36px; padding:0 10px; font-size:11px; }
+  .cb-caregiver-hero-note { margin:22px 0 0; padding-top:16px; font-size:11px; }
+  .cb-caregiver-layout { width:calc(100% - 36px); padding-top:24px!important; padding-bottom:48px!important; }
+  .caregiver-profile-page .cb-caregiver-layout .rounded-3xl { border-radius:17px!important; }
+  .caregiver-profile-page .cb-caregiver-layout .p-8 { padding:20px!important; }
+  .caregiver-profile-page .cb-caregiver-layout .sticky > div { padding:20px!important; }
+}

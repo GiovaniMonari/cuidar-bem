@@ -38,18 +38,12 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-primary-50 via-white to-accent-50">
+    <div className="cb-auth-shell min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-1">
-            <img
-              src="/logo_cuidadores_transparente.png"
-              alt="Logo CuidarBem"
-              className="w-32 h-32 object-contain hover:scale-105 transition-transform"
-            />
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900">Esqueceu sua senha?</h1>
-          <p className="text-gray-500 mt-1">
+          <div className="mb-3"><Link href="/" className="cb-auth-wordmark" aria-label="CuidarBem início">cuidar<span>bem</span></Link></div>
+          <h1 className="text-2xl font-semibold text-[#F2EFE8]">Esqueceu sua senha?</h1>
+          <p className="text-[#BDBAB2] mt-1">
             Digite seu e-mail cadastrado para receber um link de redefinição de senha.
           </p>
         </div>
@@ -121,7 +115,7 @@ export default function ForgotPasswordPage() {
 
               <Link
                 href="/login"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary-600 hover:underline"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#9BC5A5] hover:underline"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Voltar para login

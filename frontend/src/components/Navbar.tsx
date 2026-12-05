@@ -49,7 +49,7 @@ export function Navbar() {
     <nav className="sticky top-0 z-50 border-b border-[#2e312e] bg-[#111312]/95 backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" onClick={closeMenu} aria-label="CuidarBem - página inicial" className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-          <img src="/logo_cuidadores_transparente.png" alt="" className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11" />
+          <img src="/icons/cuidarbem-mark.svg" alt="" className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11" />
           <span className="truncate text-lg font-semibold text-[#f2efe8] sm:text-xl">CuidarBem</span>
         </Link>
         <div className="hidden items-center gap-5 lg:flex">

@@ -59,7 +59,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/logo_cuidadores_transparente.png"
+                src="/icons/cuidarbem-mark.svg"
                 alt="Logo CuidarBem"
                 className="w-14 h-14 object-contain flex-shrink-0"
               />

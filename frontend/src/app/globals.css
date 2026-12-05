@@ -183,3 +183,27 @@ button[class*="bg-primary-"], a[class*="bg-primary-"], .btn-primary { background
   .home-mobile-menu a:hover { background: #292d29; }
 }
 @media (max-width: 420px) { .home-nav-inner { width: calc(100% - 32px); } }
+
+/* Global visual envelope — CuidarBem dark identity */
+:root{color-scheme:dark}
+body{background:#111312!important;color:#F2EFE8!important}
+main{color:inherit}
+.redesign-notice{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:16px;min-height:48px;padding:8px 20px;background:#1C3527;border-bottom:1px solid #315A42;color:#D5F1DD;font-size:13px;line-height:1.45}
+.redesign-notice>div{display:flex;align-items:center;gap:10px;text-align:center}.redesign-notice strong{font-weight:600}.redesign-notice button{position:absolute;right:max(16px,calc((100vw - 1120px)/2));display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:#D5F1DD;cursor:pointer}.redesign-notice button:hover{background:#315A42}
+/* Neutralize legacy light surfaces throughout authenticated and public routes. */
+main .bg-white,main [class~="bg-white"]{background-color:#1C1E1C!important;color:#F2EFE8!important}
+main .bg-gray-50,main .bg-gray-100,main .bg-slate-50,main .bg-slate-100{background-color:#171a18!important}
+main .bg-gray-200,main .bg-slate-200{background-color:#252825!important}
+main .text-black,main .text-gray-950,main .text-gray-900,main .text-gray-800,main .text-slate-950,main .text-slate-900,main .text-slate-800{color:#F2EFE8!important}
+main .text-gray-700,main .text-gray-600,main .text-slate-700,main .text-slate-600{color:#D3D0C9!important}
+main .text-gray-500,main .text-gray-400,main .text-slate-500,main .text-slate-400{color:#BDBAB2!important}
+main .border-gray-100,main .border-gray-200,main .border-gray-300,main .border-slate-100,main .border-slate-200,main .border-slate-300{border-color:#2E312E!important}
+main .shadow,main .shadow-sm,main .shadow-md,main .shadow-lg,main .shadow-xl{box-shadow:0 12px 36px rgba(0,0,0,.16)!important}
+main input,main textarea,main select{background:#141715!important;color:#F2EFE8!important;border-color:#6B706B!important}
+main input::placeholder,main textarea::placeholder{color:#AAA79F!important}
+main [role="dialog"],main [data-slot="dialog-content"],main [data-radix-dialog-content]{background:#1C1E1C!important;color:#F2EFE8!important;border-color:#2E312E!important}
+main .rounded-3xl,main .rounded-2xl,main .rounded-xl{border-color:#2E312E}
+main button:disabled{opacity:.55}
+main a,main button{transition-color:.18s ease}
+.home-nav{top:0}
+@media(max-width:760px){.redesign-notice{padding:9px 48px 9px 14px;font-size:12px}.redesign-notice>div{text-align:left}.redesign-notice button{right:6px}}

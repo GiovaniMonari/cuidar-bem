@@ -3,6 +3,7 @@ import { Providers } from '@/components/Providers';
 import { Navbar } from '@/components/Navbar';
 import { CookieBanner } from '@/components/CookieBanner';
 import { PWAInstallPrompt } from '@/components/PWAInstallPrompt';
+import { RedesignNotice } from '@/components/RedesignNotice';
 import { Toaster } from '@/components/ui/sonner';
 import './globals.css';
 import { Inter_Tight } from 'next/font/google';
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={cn('font-sans', interTight.variable)}>
       <body className="min-h-screen overflow-x-clip">
         <Providers>
+          <RedesignNotice />
           <Navbar />
           <main>{children}</main>
           <PWAInstallPrompt />

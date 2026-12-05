@@ -64,11 +64,9 @@ export function Footer() {
                 className="w-14 h-14 object-contain flex-shrink-0"
               />
               <div>
-                <span className="text-white font-bold text-xl block">
-                  CuidarBem
-                </span>
+                <span className="brand-wordmark text-xl font-semibold block">cuidar<span>bem</span></span>
                 <span className="text-gray-500 text-xs">
-                  Cuidado com amor e segurança
+                  Cuidado de verdade, sempre por perto.
                 </span>
               </div>
             </div>

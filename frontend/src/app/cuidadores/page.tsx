@@ -142,6 +142,7 @@ function FilterSelect({
 function CaregiverListContent() {
   const searchParams = useSearchParams();
   const initialSpecialty = searchParams.get('specialty') || '';
+  const initialCity = searchParams.get('city') || '';
   const { isFavorited, toggleFavorite } = useFavorites();
 
   const [caregivers, setCaregivers] = useState<Caregiver[]>([]);
@@ -150,7 +151,7 @@ function CaregiverListContent() {
   const [showFilters, setShowFilters] = useState(false);
 
   const [filters, setFilters] = useState({
-    city: '',
+    city: initialCity,
     state: '',
     specialty: initialSpecialty,
     minRate: '',
@@ -183,7 +184,7 @@ function CaregiverListContent() {
 
   useEffect(() => {
     setFilters((prev) => ({ ...prev, specialty: initialSpecialty, page: '1' }));
-  }, [initialSpecialty]);
+  }, [initialSpecialty, initialCity]);
 
   useEffect(() => {
     fetchCaregivers();
@@ -225,7 +226,7 @@ function CaregiverListContent() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50/50">
+    <div className="caregiver-search-page min-h-screen flex flex-col bg-gray-50/50">
       {/* Header */}
       <div className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900 relative overflow-hidden pb-12">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl animate-pulse" />

@@ -396,7 +396,7 @@ function CaregiverDetailContent() {
   const caregiverUser = caregiver.userId;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="caregiver-profile-page min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900 py-12 relative overflow-hidden">
         {/* Decorative elements */}

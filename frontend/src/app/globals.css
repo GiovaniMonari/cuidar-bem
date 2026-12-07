@@ -183,3 +183,116 @@
     text-wrap: balance;
   }
 }
+
+
+/* Base responsiva e ajustes para o PWA em dispositivos móveis */
+@layer base {
+  html {
+    min-width: 320px;
+    min-height: 100%;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  main {
+    min-width: 0;
+    width: 100%;
+  }
+
+  img, video, canvas, iframe, svg {
+    max-width: 100%;
+  }
+
+  input, textarea, select, button {
+    font: inherit;
+  }
+
+  input, textarea, select {
+    min-width: 0;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a, button {
+    touch-action: manipulation;
+  }
+}
+
+@layer utilities {
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-inset {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .mobile-scroll-x {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .mobile-full-bleed {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    width: calc(100% + 2rem);
+  }
+}
+
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  /* Evita zoom automático do Safari ao focar campos de formulário. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Evita que conteúdos longos provoquem rolagem horizontal. */
+  h1, h2, h3, p, a, button, label, span {
+    overflow-wrap: anywhere;
+  }
+
+  /* Tabelas largas podem rolar sem quebrar o layout da página. */
+  table {
+    max-width: 100%;
+  }
+
+  .card, .card-hover {
+    border-radius: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

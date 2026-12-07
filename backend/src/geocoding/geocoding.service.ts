@@ -20,6 +20,36 @@ export class GeocodingService {
   ) {}
 
   // ⬇️ Aguardar rate limit
+  private async fetchNominatim(url: string): Promise<Response> {
+    const maxRetries = 2;
+
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      await this.waitForRateLimit();
+
+      const response = await fetch(url, {
+        headers: {
+          'User-Agent': 'CuidarBem/1.0 (contact@cuidarbem.com)',
+          'Accept-Language': 'pt-BR,pt',
+        },
+        signal: AbortSignal.timeout(10000),
+      });
+
+      if (response.status !== 429 || attempt === maxRetries) {
+        return response;
+      }
+
+      const retryAfter = Number(response.headers.get('retry-after'));
+      const delay = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter * 1000, 10000)
+        : 2000 * (attempt + 1);
+
+      this.logger.warn(`Nominatim limitou a requisição. Nova tentativa em ${delay}ms.`);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+
+    throw new Error('Não foi possível consultar o serviço de geolocalização');
+  }
+
   private async waitForRateLimit(): Promise<void> {
     const now = Date.now();
     const timeSinceLastRequest = now - this.lastRequestTime;
@@ -90,9 +120,6 @@ export class GeocodingService {
     }
 
     try {
-      // Aguardar rate limit
-      await this.waitForRateLimit();
-
       const params = new URLSearchParams({
         format: 'json',
         addressdetails: '1',
@@ -101,21 +128,10 @@ export class GeocodingService {
         q: query.trim(),
       });
 
-      console.log(`🌍 Nominatim request: ${query}`);
-
-      const response = await fetch(`${this.NOMINATIM_URL}/search?${params}`, {
-        headers: {
-          'User-Agent': 'CuidarBem/1.0 (contact@cuidarbem.com)',
-          'Accept-Language': 'pt-BR,pt',
-        },
-      });
+      this.logger.log(`Nominatim search: ${query}`);
+      const response = await this.fetchNominatim(`${this.NOMINATIM_URL}/search?${params}`);
 
       if (!response.ok) {
-        if (response.status === 429) {
-          console.warn('⚠️ Nominatim rate limit atingido, aguardando...');
-          await new Promise(resolve => setTimeout(resolve, 2000));
-          return this.searchAddress(query); // Retry
-        }
         throw new Error(`Nominatim API error: ${response.status}`);
       }
 
@@ -132,45 +148,71 @@ export class GeocodingService {
   }
 
   async reverseGeocode(lat: number, lon: number) {
-    const cacheKey = `cuidarbem:geocoding:reverse:${lat.toFixed(4)},${lon.toFixed(4)}`;
-    
-    // Verificar cache distribuído primeiro
-    const cached = await this.getFromRedisCache(cacheKey);
-    if (cached) {
-      return cached;
+    if (
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lon) ||
+      lat < -90 ||
+      lat > 90 ||
+      lon < -180 ||
+      lon > 180
+    ) {
+      throw new HttpException(
+        'Coordenadas inválidas',
+        HttpStatus.BAD_REQUEST,
+      );
     }
 
-    try {
-      await this.waitForRateLimit();
+    const cacheKey = `cuidarbem:geocoding:reverse:${lat.toFixed(4)},${lon.toFixed(4)}`;
+    const cached = await this.getFromRedisCache(cacheKey);
+    if (cached) return cached;
 
+    try {
       const params = new URLSearchParams({
-        format: 'json',
+        format: 'jsonv2',
         lat: lat.toString(),
         lon: lon.toString(),
         addressdetails: '1',
+        'accept-language': 'pt-BR,pt',
       });
 
-      const response = await fetch(`${this.NOMINATIM_URL}/reverse?${params}`, {
-        headers: {
-          'User-Agent': 'CuidarBem/1.0 (contact@cuidarbem.com)',
-          'Accept-Language': 'pt-BR,pt',
-        },
-      });
-
+      const response = await this.fetchNominatim(`${this.NOMINATIM_URL}/reverse?${params}`);
       if (!response.ok) {
-        if (response.status === 429) {
-          await new Promise(resolve => setTimeout(resolve, 2000));
-          return this.reverseGeocode(lat, lon);
-        }
         throw new Error(`Nominatim API error: ${response.status}`);
       }
 
       const data = await response.json();
-      await this.saveToRedisCache(cacheKey, data);
-      
-      return data;
+      if (!data || !data.address) {
+        this.logger.warn('Nominatim não encontrou um endereço para as coordenadas informadas.');
+        return null;
+      }
+
+      // O Nominatim varia o campo da cidade conforme o tipo de município.
+      // Padronizamos a resposta sem remover os campos originais.
+      const address = data.address;
+      const city =
+        address.city ||
+        address.town ||
+        address.village ||
+        address.municipality ||
+        address.city_district ||
+        address.county ||
+        '';
+      const state = address.state || address.state_district || '';
+
+      const result = {
+        ...data,
+        address: {
+          ...address,
+          city,
+          state,
+          state_code: address['ISO3166-2-lvl4']?.split('-').pop() || '',
+        },
+      };
+
+      await this.saveToRedisCache(cacheKey, result);
+      return result;
     } catch (error: any) {
-      console.error('Erro ao buscar coordenadas:', error.message);
+      this.logger.error(`Erro ao buscar coordenadas: ${error.message}`);
       return null;
     }
   }

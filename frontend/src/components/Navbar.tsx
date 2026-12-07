@@ -2,174 +2,74 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { UserAvatar } from '@/components/UserAvatar';
 import {
-  Heart,
-  Menu,
-  X,
-  Calendar,
-  LogOut,
-  Search,
-  MessageCircle,
-  Users,
-  ChevronRight,
+  Heart, Menu, X, Calendar, LogOut, Search, MessageCircle, Users, UserRound,
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 export function Navbar() {
   const { user, logout, isAuthenticated } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
-
   const isAdmin = user?.role === 'admin';
   const isCaregiver = user?.role === 'caregiver';
+  const closeMenu = () => setMobileOpen(false);
 
-  const navLink = (href: string, label: string, Icon: any, show = true) => {
-    if (!show) return null;
-    const active = pathname === href || (href !== '/' && pathname?.startsWith(href));
-    return (
-      <Link
-        href={href}
-        onClick={() => setMobileOpen(false)}
-        className={cn(
-          'flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
-          active
-            ? 'text-primary-700 bg-primary-50'
-            : 'text-muted-foreground hover:text-foreground hover:bg-sand-100'
-        )}
-      >
-        <Icon className="w-4 h-4" />
-        {label}
-      </Link>
-    );
-  };
+  const mobileLinkClass =
+    'flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-primary-50 hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500';
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#fbfaf7]/90 backdrop-blur-md border-b border-sand-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-[72px] items-center gap-4">
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <img
-              src="/logo_cuidadores_transparente.png"
-              alt="CuidarBem"
-              className="w-11 h-11 object-contain"
-            />
-            <div className="leading-none">
-              <span className="block text-[1.35rem] font-display font-semibold tracking-tight text-primary-800">
-                Cuidar<span className="text-primary-600">Bem</span>
-              </span>
-              <span className="hidden sm:block text-[10px] font-semibold tracking-[0.18em] uppercase text-muted-foreground mt-1">
-                Cuidado de confiança
-              </span>
+    <nav className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur-lg supports-[backdrop-filter]:bg-white/85">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" onClick={closeMenu} aria-label="CuidarBem - página inicial" className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
+          <img src="/logo_cuidadores_transparente.png" alt="" className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11" />
+          <span className="truncate bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-lg font-bold text-transparent sm:text-xl">CuidarBem</span>
+        </Link>
+
+        <div className="hidden items-center gap-5 lg:flex">
+          {!isCaregiver && !isAdmin && <Link href="/cuidadores" className="flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600"><Search className="h-4 w-4" /> Buscar cuidadores</Link>}
+          {isAuthenticated && !isCaregiver && !isAdmin && <Link href="/favoritos" className="flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600"><Heart className="h-4 w-4" /> Favoritos</Link>}
+          {isAuthenticated && <>
+            {!isAdmin && <Link href="/chat" className="flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600"><MessageCircle className="h-4 w-4" /> Chat</Link>}
+            <Link href={isAdmin ? '/admin' : '/agenda'} className="flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600"><Calendar className="h-4 w-4" /> {isAdmin ? 'Painel admin' : 'Agenda'}</Link>
+            {!isCaregiver && !isAdmin && <Link href="/dependentes" className="flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600"><Users className="h-4 w-4" /> Dependentes</Link>}
+            <div className="flex items-center gap-3 border-l border-gray-200 pl-4">
+              <Link href="/perfil" className="flex items-center gap-2 text-sm font-medium text-gray-700 transition-colors hover:text-primary-600">
+                <UserAvatar name={user?.name} avatar={user?.avatar} size={32} />
+                <span className="max-w-28 truncate">{user?.name?.split(' ')[0]}</span>
+              </Link>
+              <button type="button" onClick={logout} className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500" title="Sair" aria-label="Sair da conta"><LogOut className="h-4 w-4" /></button>
             </div>
-          </Link>
-
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
-            {!isCaregiver && !isAdmin && navLink('/cuidadores', 'Encontrar cuidadores', Search)}
-            {isAuthenticated && !isCaregiver && !isAdmin && navLink('/favoritos', 'Favoritos', Heart)}
-            {isAuthenticated && !isAdmin && navLink('/chat', 'Mensagens', MessageCircle)}
-            {isAuthenticated && navLink(isAdmin ? '/admin' : '/agenda', isAdmin ? 'Painel' : 'Agenda', Calendar)}
-            {isAuthenticated && !isCaregiver && !isAdmin && navLink('/dependentes', 'Dependentes', Users)}
-          </div>
-
-          <div className="hidden md:flex items-center gap-3">
-            {isAuthenticated ? (
-              <div className="flex items-center gap-2 pl-3 ml-1 border-l border-sand-200">
-                <Link
-                  href="/perfil"
-                  className="flex items-center gap-2.5 pl-1 pr-2 py-1.5 rounded-xl hover:bg-sand-100 transition-colors"
-                >
-                  <UserAvatar name={user?.name} avatar={user?.avatar} size={34} />
-                  <span className="text-sm font-semibold text-foreground max-w-[120px] truncate">
-                    {user?.name?.split(' ')[0]}
-                  </span>
-                </Link>
-                <button
-                  onClick={logout}
-                  className="p-2.5 text-muted-foreground hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                  title="Sair da conta"
-                  aria-label="Sair da conta"
-                >
-                  <LogOut className="w-4 h-4" />
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/login"
-                  className="px-4 py-2.5 text-sm font-semibold text-foreground hover:text-primary-700 transition-colors"
-                >
-                  Entrar
-                </Link>
-                <Link
-                  href="/registro"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition-colors shadow-[0_1px_2px_rgba(30,68,61,0.12)]"
-                >
-                  Criar conta
-                  <ChevronRight className="w-4 h-4" />
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Mobile Button */}
-          <button
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-foreground hover:bg-sand-100 transition-colors"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          </>}
+          {!isAuthenticated && <div className="flex items-center gap-3"><Link href="/login" className="text-sm font-semibold text-gray-600 transition-colors hover:text-primary-600">Entrar</Link><Link href="/registro" className="btn-primary !px-4 !py-2 text-sm">Cadastrar</Link></div>}
         </div>
+
+        <div className="hidden items-center gap-3 md:flex lg:hidden">
+          {isAuthenticated ? <Link href="/perfil" aria-label="Meu perfil"><UserAvatar name={user?.name} avatar={user?.avatar} size={34} /></Link> : <Link href="/login" className="text-sm font-semibold text-primary-700">Entrar</Link>}
+        </div>
+
+        <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 lg:hidden" onClick={() => setMobileOpen((open) => !open)} aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={mobileOpen} aria-controls="mobile-navigation">
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-sand-200 bg-[#fbfaf7] px-4 py-4 space-y-1 animate-fade-in">
-          {!isCaregiver && !isAdmin && navLink('/cuidadores', 'Encontrar cuidadores', Search)}
-          {isAuthenticated && !isCaregiver && !isAdmin && navLink('/favoritos', 'Favoritos', Heart)}
-          {isAuthenticated && navLink(isAdmin ? '/admin' : '/agenda', isAdmin ? 'Painel' : 'Agenda', Calendar)}
-          {isAuthenticated && !isCaregiver && !isAdmin && navLink('/dependentes', 'Dependentes', Users)}
-          {isAuthenticated && !isAdmin && navLink('/chat', 'Mensagens', MessageCircle)}
-          {isAuthenticated && navLink('/perfil', 'Meu perfil', Users)}
-
-          <div className="pt-3 mt-3 border-t border-sand-200">
-            {isAuthenticated ? (
-              <button
-                onClick={() => {
-                  logout();
-                  setMobileOpen(false);
-                }}
-                className="flex w-full items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
-              >
-                <LogOut className="w-4 h-4" />
-                Sair da conta
-              </button>
-            ) : (
-              <div className="grid grid-cols-2 gap-2">
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-border bg-card text-sm font-semibold text-foreground"
-                >
-                  Entrar
-                </Link>
-                <Link
-                  href="/registro"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-primary-600 text-white text-sm font-semibold"
-                >
-                  Criar conta
-                </Link>
-              </div>
-            )}
-          </div>
+      {mobileOpen && <div id="mobile-navigation" className="border-t border-gray-100 bg-white px-4 pb-4 pt-3 shadow-lg lg:hidden">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1">
+          {!isCaregiver && !isAdmin && <Link href="/cuidadores" className={mobileLinkClass} onClick={closeMenu}><Search className="h-5 w-5 text-primary-600" /> Buscar cuidadores</Link>}
+          {isAuthenticated && !isCaregiver && !isAdmin && <Link href="/favoritos" className={mobileLinkClass} onClick={closeMenu}><Heart className="h-5 w-5 text-primary-600" /> Cuidadores favoritos</Link>}
+          {isAuthenticated && <>
+            <Link href={isAdmin ? '/admin' : '/agenda'} className={mobileLinkClass} onClick={closeMenu}><Calendar className="h-5 w-5 text-primary-600" /> {isAdmin ? 'Painel administrativo' : 'Minha agenda'}</Link>
+            {!isCaregiver && !isAdmin && <Link href="/dependentes" className={mobileLinkClass} onClick={closeMenu}><Users className="h-5 w-5 text-primary-600" /> Dependentes</Link>}
+            {!isAdmin && <Link href="/chat" className={mobileLinkClass} onClick={closeMenu}><MessageCircle className="h-5 w-5 text-primary-600" /> Mensagens</Link>}
+            <Link href="/perfil" className={mobileLinkClass} onClick={closeMenu}><UserRound className="h-5 w-5 text-primary-600" /> Meu perfil</Link>
+            <button type="button" onClick={() => { logout(); closeMenu(); }} className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"><LogOut className="h-5 w-5" /> Sair da conta</button>
+          </>}
+          {!isAuthenticated && <>
+            <Link href="/login" className={mobileLinkClass} onClick={closeMenu}>Entrar</Link>
+            <Link href="/registro" className="flex min-h-12 items-center justify-center rounded-xl bg-primary-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-700" onClick={closeMenu}>Criar minha conta</Link>
+          </>}
         </div>
-      )}
+      </div>}
     </nav>
   );
 }

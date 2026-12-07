@@ -124,11 +124,17 @@ export class CaregiversService {
   }
 
   async findByUserId(userId: string): Promise<CaregiverDocument> {
-    const caregivers = await this.caregiverModel.find().populate('userId', 'name email phone avatar');
-    const caregiver = caregivers.find(
-      (profile) => profile.userId?.toString() === userId,
-    );
-    if (!caregiver) throw new NotFoundException('Perfil de cuidador não encontrado');
+    // Consulte pelo ObjectId armazenado na referência, sem popular todos os perfis.
+    // Após populate(), userId passa a ser um documento User e toString() não
+    // representa necessariamente o ObjectId, causando falso "perfil não encontrado".
+    const caregiver = await this.caregiverModel
+      .findOne({ userId })
+      .populate('userId', 'name email phone avatar');
+
+    if (!caregiver) {
+      throw new NotFoundException('Perfil de cuidador não encontrado');
+    }
+
     return caregiver;
   }
 

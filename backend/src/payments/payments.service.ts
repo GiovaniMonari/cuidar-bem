@@ -191,6 +191,15 @@ export class PaymentsService {
             email: clientUser?.email || '',
             name: clientUser?.name || booking.clientName || '',
           },
+          payment_methods: {
+            // Temporariamente, manter apenas cartões de crédito no Checkout Pro.
+            excluded_payment_types: [
+              { id: 'bank_transfer' }, // Pix
+              { id: 'ticket' }, // Boleto
+              { id: 'debit_card' },
+              { id: 'prepaid_card' },
+            ],
+          },
           back_urls: {
             success: `${process.env.FRONTEND_URL}/pagamento/sucesso?booking=${bookingId}`,
             failure: `${process.env.FRONTEND_URL}/pagamento/erro?booking=${bookingId}`,
@@ -374,6 +383,7 @@ export class PaymentsService {
     return payment;
   }
 
+<<<<<<< HEAD
   async findExistingByBooking(
     bookingId: string,
   ): Promise<PaymentDocument | null> {
@@ -510,6 +520,8 @@ export class PaymentsService {
 
     return payment;
   }
+=======
+>>>>>>> db5c5e72aca26033211bb04d5c59cd7bb70894b6
 
   async findByUser(userId: string, role: string) {
     const query = role === 'client' ? { clientId: userId } : { caregiverId: userId };

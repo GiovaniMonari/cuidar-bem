@@ -273,28 +273,28 @@ const toggleDate = (dateStr: string) => {
   );
 
   return (
-    <div className={`bg-card rounded-2xl border border-border ${compact ? 'p-3' : 'p-4'}`}>
+    <div className={`bg-white rounded-2xl border border-gray-200 ${compact ? 'p-3' : 'p-4'}`}>
       <div className={`flex items-center justify-between ${compact ? 'mb-3' : 'mb-4'}`}>
         <button
           type="button"
           onClick={goPrevMonth}
-          className="p-2 rounded-lg hover:bg-sand-100 transition-colors"
+          className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
         >
-          <ChevronLeft className="w-5 h-5 text-muted-foreground" />
+          <ChevronLeft className="w-5 h-5 text-gray-600" />
         </button>
 
         <div className="flex items-center gap-2">
           <CalendarDays className="w-5 h-5 text-primary-600" />
-          <h3 className="font-semibold text-foreground capitalize">
+          <h3 className="font-semibold text-gray-900 capitalize">
             {monthLabel}
           </h3>
         </div>
         <button
           type="button"
           onClick={goNextMonth}
-          className="p-2 rounded-lg hover:bg-sand-100 transition-colors"
+          className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
         >
-          <ChevronRight className="w-5 h-5 text-muted-foreground" />
+          <ChevronRight className="w-5 h-5 text-gray-600" />
         </button>
       </div>
 
@@ -302,7 +302,7 @@ const toggleDate = (dateStr: string) => {
         {weekDays.map((day) => (
           <div
             key={day}
-            className={`text-center text-xs font-medium text-muted-foreground ${compact ? 'py-1' : 'py-2'}`}
+            className={`text-center text-xs font-medium text-gray-400 ${compact ? 'py-1' : 'py-2'}`}
           >
             {day}
           </div>
@@ -343,7 +343,7 @@ const toggleDate = (dateStr: string) => {
                   : isUnavailable
                   ? 'bg-red-100 text-red-700 border-red-200'
                   : !hasAvailability
-                  ? 'bg-sand-100 text-muted-foreground border-border'
+                  ? 'bg-gray-100 text-gray-400 border-gray-200'
                   : 'bg-green-100 text-green-700 border-green-200'
               } ${isPast ? 'opacity-30 cursor-not-allowed' : ''}`}
             >
@@ -367,7 +367,7 @@ const toggleDate = (dateStr: string) => {
       </div>
 
       {!compact && (
-      <div className="flex flex-wrap gap-4 mt-4 pt-4 border-t border-sand-200 text-xs text-muted-foreground">
+      <div className="flex flex-wrap gap-4 mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500">
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded bg-green-100 border border-green-200 inline-block" />
           Disponível
@@ -379,7 +379,7 @@ const toggleDate = (dateStr: string) => {
           Dia selecionado
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded bg-sand-100 border border-border inline-block" />
+          <span className="w-3 h-3 rounded bg-gray-100 border border-gray-200 inline-block" />
           Dia sem horários livres
         </div>
         <div className="flex items-center gap-2">
@@ -390,20 +390,20 @@ const toggleDate = (dateStr: string) => {
       )}
 
       {activeEditDate && !readOnly && selectedMap.get(activeEditDate) && (
-        <div className="fixed inset-0 z-50 bg-black/50 p-4 sm:p-6 flex items-center justify-center">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-card shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-6">
+          <div className="safe-area-bottom max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-2xl">
             {(() => {
               const item = selectedMap.get(activeEditDate);
               if (!item) return null;
 
               return (
                 <>
-                  <div className="flex items-start justify-between gap-3 p-5 border-b border-sand-200">
+                  <div className="sticky top-0 flex items-start justify-between gap-3 border-b border-gray-100 bg-white p-4 sm:p-5">
                     <div>
-                      <h3 className="text-lg font-bold text-foreground">
+                      <h3 className="text-lg font-bold text-gray-900">
                         Configurar horários
                       </h3>
-                      <p className="text-sm text-muted-foreground mt-1">
+                      <p className="text-sm text-gray-500 mt-1">
                         {new Date(item.date + 'T00:00:00').toLocaleDateString(
                           'pt-BR',
                           {
@@ -418,16 +418,16 @@ const toggleDate = (dateStr: string) => {
                     <button
                       type="button"
                       onClick={() => setActiveEditDate(null)}
-                      className="p-2 rounded-lg hover:bg-sand-100 transition-colors"
+                      className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
                       aria-label="Fechar"
                     >
-                      <X className="w-4 h-4 text-muted-foreground" />
+                      <X className="w-4 h-4 text-gray-500" />
                     </button>
                   </div>
 
-                  <div className="p-5">
+                  <div className="p-4 sm:p-5">
                     <div className="flex items-center justify-between gap-3 mb-3">
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-xs text-gray-500">
                         {item.timeRanges.length} horário
                         {item.timeRanges.length > 1 ? 's' : ''} configurado
                         {item.timeRanges.length > 1 ? 's' : ''}
@@ -435,7 +435,7 @@ const toggleDate = (dateStr: string) => {
                       <button
                         type="button"
                         onClick={() => removeDateAvailability(item.date)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-card px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         Marcar indisponível
@@ -446,7 +446,7 @@ const toggleDate = (dateStr: string) => {
                       {item.timeRanges.map((range, index) => (
                         <div
                           key={`${item.date}-${index}`}
-                          className="flex flex-col gap-2 rounded-xl bg-sand-50 p-3 border border-border sm:flex-row sm:items-center"
+                          className="flex flex-col gap-2 rounded-xl bg-gray-50 p-3 border border-gray-200 sm:flex-row sm:items-center"
                         >
                           <div className="grid flex-1 grid-cols-2 gap-2">
                             <input
@@ -493,14 +493,14 @@ const toggleDate = (dateStr: string) => {
                       <button
                         type="button"
                         onClick={() => addTimeRange(item.date)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground/80 hover:border-primary-300 hover:text-primary-700"
+                        className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:border-primary-300 hover:text-primary-700"
                       >
                         + Novo horário
                       </button>
                       <button
                         type="button"
                         onClick={() => setActiveEditDate(null)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground/80 hover:bg-sand-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
                       >
                         Concluir
                       </button>

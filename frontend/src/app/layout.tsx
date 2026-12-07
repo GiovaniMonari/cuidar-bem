@@ -88,8 +88,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+<<<<<<< HEAD
   maximumScale: 1,
   themeColor: '#2a7d6a',
+=======
+  viewportFit: 'cover',
+  themeColor: '#2563eb',
+>>>>>>> db5c5e72aca26033211bb04d5c59cd7bb70894b6
 };
 
 export default function RootLayout({
@@ -98,8 +103,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
+<<<<<<< HEAD
     <html lang="pt-BR" className={cn("font-sans", jakarta.variable, fraunces.variable)}>
       <body className="min-h-screen bg-background text-foreground antialiased">
+=======
+    <html lang="pt-BR" className={cn("font-sans", inter.variable)}>
+      <body className="min-h-screen overflow-x-clip">
+>>>>>>> db5c5e72aca26033211bb04d5c59cd7bb70894b6
         <Providers>
           <Navbar />
           <main>{children}</main>

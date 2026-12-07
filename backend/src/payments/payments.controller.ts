@@ -93,6 +93,7 @@ export class PaymentsController {
     return this.paymentsService.findByUser(req.user.userId, req.user.role);
   }
 
+<<<<<<< HEAD
   // Gerar pagamento PIX direto via Mercado Pago
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
@@ -106,6 +107,8 @@ export class PaymentsController {
       req.user.role,
     );
   }
+=======
+>>>>>>> db5c5e72aca26033211bb04d5c59cd7bb70894b6
 
   // Simular pagamento (para testes)
   @UseGuards(JwtAuthGuard)

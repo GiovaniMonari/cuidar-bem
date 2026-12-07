@@ -82,17 +82,11 @@ function RegisterForm() {
   };
 
   return (
-    <div className="w-full max-w-[480px]">
+    <div className="cb-auth-shell min-h-[calc(100vh-64px)] w-full flex flex-col items-center justify-center px-4 py-12">
       <div className="text-center mb-8">
-        <div className="flex items-center justify-center mb-2">
-          <img 
-            src="/logo_cuidadores_transparente.png" 
-            alt="Logo CuidarBem" 
-            className="w-24 h-24 object-contain"
-          />
-        </div>
-        <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Criar Conta</h1>
-        <p className="text-gray-500 mt-2 font-medium">Faça parte da nossa rede de cuidado</p>
+        <div className="mb-3"><Link href="/" className="cb-auth-wordmark" aria-label="CuidarBem início">cuidar<span>bem</span></Link></div>
+        <h1 className="text-3xl font-semibold text-[#F2EFE8] tracking-tight">Criar Conta</h1>
+        <p className="text-[#BDBAB2] mt-2 font-medium">Faça parte da nossa rede de cuidado</p>
       </div>
 
       <Card className="shadow-xl shadow-primary-500/5 overflow-hidden">
@@ -116,13 +110,13 @@ function RegisterForm() {
                   className={cn(
                     "flex flex-col items-center gap-3 p-4 rounded-2xl border-2 transition-all duration-200 group",
                     role === 'client'
-                      ? "border-primary-500 bg-primary-50/50 text-primary-700"
+                      ? "border-[#6B8B73] bg-[#1C3527] text-[#D5F1DD]"
                       : "border-gray-100 hover:border-gray-200 text-gray-500 bg-gray-50/30"
                   )}
                 >
                   <div className={cn(
                     "w-12 h-12 rounded-full flex items-center justify-center transition-colors",
-                    role === 'client' ? "bg-primary-500 text-white" : "bg-white text-gray-400 border border-gray-100"
+                    role === 'client' ? "bg-[#2F6B47] text-white" : "bg-white text-gray-400 border border-gray-100"
                   )}>
                     <Users className="w-6 h-6" />
                   </div>
@@ -135,13 +129,13 @@ function RegisterForm() {
                   className={cn(
                     "flex flex-col items-center gap-3 p-4 rounded-2xl border-2 transition-all duration-200 group",
                     role === 'caregiver'
-                      ? "border-primary-500 bg-primary-50/50 text-primary-700"
+                      ? "border-[#6B8B73] bg-[#1C3527] text-[#D5F1DD]"
                       : "border-gray-100 hover:border-gray-200 text-gray-500 bg-gray-50/30"
                   )}
                 >
                   <div className={cn(
                     "w-12 h-12 rounded-full flex items-center justify-center transition-colors",
-                    role === 'caregiver' ? "bg-primary-500 text-white" : "bg-white text-gray-400 border border-gray-100"
+                    role === 'caregiver' ? "bg-[#2F6B47] text-white" : "bg-white text-gray-400 border border-gray-100"
                   )}>
                     <Stethoscope className="w-6 h-6" />
                   </div>
@@ -328,7 +322,7 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-primary-50 via-white to-accent-50/30">
+    <div className="cb-auth-shell min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-primary-50 via-white to-accent-50/30">
       <Suspense
         fallback={
           <div className="flex flex-col items-center justify-center gap-4">

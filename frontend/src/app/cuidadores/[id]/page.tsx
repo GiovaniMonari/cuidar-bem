@@ -348,7 +348,7 @@ function CaregiverDetailContent() {
   // Loading / Not found
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="caregiver-profile-page min-h-screen bg-gray-50">
         <div className="bg-gradient-to-r from-primary-600 to-primary-800 py-12 animate-pulse">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row items-start gap-6">
@@ -380,7 +380,7 @@ function CaregiverDetailContent() {
 
   if (!caregiver) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
+      <div className="caregiver-profile-page min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
         <div className="bg-white p-8 rounded-3xl shadow-sm text-center border border-gray-100 max-w-sm">
           <AlertCircle className="w-12 h-12 text-amber-500 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-900">Cuidador não encontrado</h2>
@@ -396,76 +396,59 @@ function CaregiverDetailContent() {
   const caregiverUser = caregiver.userId;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900 py-12 relative overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary-400/10 rounded-full -ml-32 -mb-32 blur-2xl" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div className="caregiver-profile-page min-h-screen bg-gray-50">
+      {/* Apresentação do cuidador */}
+      <section className="cb-caregiver-hero">
+        <div className="cb-caregiver-hero-inner">
           <Button
             variant="ghost"
             onClick={() => router.back()}
-            className="text-white hover:bg-white/10 flex items-center gap-2 mb-8 px-2 -ml-2 group"
+            className="cb-caregiver-back"
           >
-            <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <ChevronLeft className="w-4 h-4" />
             Voltar para a busca
           </Button>
 
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-            <div className="relative group">
+          <div className="cb-caregiver-intro">
+            <div className="cb-caregiver-avatar-wrap">
               <UserAvatar
                 name={caregiverUser?.name}
                 avatar={caregiverUser?.avatar}
-                size={128}
-                className="rounded-3xl border-4 border-white/20 flex-shrink-0 shadow-2xl transition-transform group-hover:scale-105"
+                size={144}
+                className="cb-caregiver-avatar"
               />
-              <div className="absolute -bottom-2 -right-2 bg-emerald-500 border-4 border-primary-700 w-8 h-8 rounded-full shadow-lg" title="Disponível agora" />
             </div>
 
-            <div className="flex-1 text-center md:text-left">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
-                <h1 className="text-4xl font-black text-white tracking-tight">{caregiverUser?.name}</h1>
+            <div className="cb-caregiver-heading">
+              <p className="cb-caregiver-eyebrow">PERFIL PROFISSIONAL</p>
+              <div className="cb-caregiver-name-row">
+                <h1>{caregiverUser?.name}</h1>
                 {caregiver.professionalVerification?.status === 'approved' && (
-                  <Badge className="bg-emerald-500/20 hover:bg-emerald-500/30 text-white border-emerald-300/40 w-fit mx-auto sm:mx-0">
+                  <Badge className="cb-caregiver-verified">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
                     Formação verificada
                   </Badge>
                 )}
               </div>
-
-              <div className="flex flex-wrap justify-center md:justify-start items-center gap-6 mt-4 text-white/90">
-                <span className="flex items-center gap-2 font-medium">
-                  <MapPin className="w-5 h-5 text-primary-300" />
-                  {caregiver.city}, {caregiver.state}
-                </span>
-                <span className="flex items-center gap-2 font-medium">
-                  <Clock className="w-5 h-5 text-primary-300" />
-                  {caregiver.experienceYears} anos de exp.
-                </span>
-                <div className="flex items-center gap-3 bg-black/10 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/5">
-                  <StarRating rating={caregiver.rating} size={18} />
-                  <span className="text-white font-black">{caregiver.rating.toFixed(1)}</span>
-                  <span className="text-white/60 text-xs font-bold uppercase">({caregiver.reviewCount})</span>
-                </div>
+              <p className="cb-caregiver-location">
+                <MapPin className="w-4 h-4" />
+                {[caregiver.city, caregiver.state].filter(Boolean).join(', ')}
+              </p>
+              <div className="cb-caregiver-stats">
+                <span><Clock className="w-4 h-4" /> {caregiver.experienceYears} anos de experiência</span>
+                <span className="cb-caregiver-rating"><Star className="w-4 h-4" /> {caregiver.rating.toFixed(1)} <small>({caregiver.reviewCount} avaliações)</small></span>
               </div>
             </div>
+          </div>
 
-            <Card className="bg-white/10 backdrop-blur-md border-white/20 text-white p-6 shadow-2xl min-w-[200px]">
-              <p className="text-sm font-bold uppercase tracking-wider text-primary-200 mb-1">Valor base</p>
-              <div className="flex items-baseline gap-1">
-                <span className="text-sm font-bold">R$</span>
-                <span className="text-4xl font-black">{caregiver.hourlyRate}</span>
-                <span className="text-lg font-medium text-white/60">/hora</span>
-              </div>
-              <p className="text-[10px] text-white/40 mt-2 uppercase font-black">Preço flexível por serviço</p>
-            </Card>
+          <div className="cb-caregiver-hero-note">
+            <Shield className="w-4 h-4" />
+            <span>Conheça a experiência e as especialidades deste profissional antes de solicitar um atendimento.</span>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
+      <div className="cb-caregiver-layout max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* Modal de Agendamento */}
         <Dialog
           open={showBooking}
@@ -474,8 +457,8 @@ function CaregiverDetailContent() {
             setShowBooking(open);
           }}
         >
-          <DialogContent className="sm:max-w-6xl w-[95vw] p-0 overflow-hidden rounded-3xl border-none shadow-2xl">
-            <form onSubmit={handleSubmit(handleBookingSubmit)} className="flex flex-col max-h-[90vh]">
+          <DialogContent className="cb-booking-dialog sm:max-w-6xl w-[95vw] p-0 overflow-hidden rounded-3xl border shadow-2xl">
+            <form onSubmit={handleSubmit(handleBookingSubmit)} className="cb-booking-form flex flex-col max-h-[90vh]">
               <DialogHeader className="p-6 border-b border-gray-100 bg-white flex-shrink-0">
                 <div className="flex items-center justify-between">
                   <div>

@@ -51,37 +51,25 @@ export function Footer() {
 
   return (
     <>
-      <footer className="bg-gray-900 text-gray-300">
+      <footer className="cb-footer bg-gray-900 text-gray-300">
       {/* Footer Principal */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Sobre */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="/logo_cuidadores_transparente.png"
-                alt="Logo CuidarBem"
-                className="w-14 h-14 object-contain flex-shrink-0"
-              />
-              <div>
-                <span className="text-white font-bold text-xl block">
-                  CuidarBem
-                </span>
-                <span className="text-gray-500 text-xs">
-                  Cuidado com amor e segurança
-                </span>
-              </div>
+            <div className="mb-4">
+              <span className="brand-wordmark text-2xl font-semibold block">cuidar<span>bem</span></span>
+              <span className="mt-1 block text-gray-500 text-xs">Cuidado de verdade, sempre por perto.</span>
             </div>
 
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Conectamos famílias a cuidadores qualificados e verificados.
-              Cuidado com amor, segurança e profissionalismo.
+              Conectamos famílias a profissionais de cuidado. Consulte as informações disponíveis em cada perfil antes de combinar um atendimento.
             </p>
 
             <div className="space-y-2 text-sm">
-              <div className="flex items-center gap-2 text-gray-400">
-                <Mail className="w-4 h-4" />
-                contato@cuidarbem.services
+              <div className="flex items-start gap-2 text-gray-400">
+                <Mail className="w-4 h-4 mt-0.5" />
+                <div><a href="mailto:contato@cuidarbem.services" className="hover:text-white underline-offset-4 hover:underline">contato@cuidarbem.services</a><p className="mt-1 text-xs text-gray-500">Atendimento: 08h às 18h</p></div>
               </div>
             </div>
           </div>
@@ -138,7 +126,7 @@ export function Footer() {
           {/* Segurança e Privacidade */}
           <div>
             <h4 className="text-white font-semibold mb-4 flex items-center gap-2">
-              <Shield className="w-4 h-4 text-primary-400" />
+              <Shield className="w-4 h-4 text-[#A9C9B2]" />
               Segurança & Privacidade
             </h4>
             <ul className="space-y-2.5">
@@ -153,7 +141,7 @@ export function Footer() {
                     href={link.href}
                     className="text-gray-400 hover:text-white text-sm transition-colors flex items-center gap-2 group"
                   >
-                    <link.icon className="w-3.5 h-3.5 text-gray-500 group-hover:text-primary-400 transition-colors" />
+                    <link.icon className="w-3.5 h-3.5 text-gray-500 group-hover:text-[#A9C9B2] transition-colors" />
                     {link.label}
                   </Link>
                 </li>
@@ -161,11 +149,11 @@ export function Footer() {
             </ul>
 
             <div className="mt-6 flex items-center gap-3">
-              <div className="bg-gray-800 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 flex items-center gap-1.5">
+              <div className="bg-[#202520] border border-[#354238] px-3 py-1.5 rounded-lg text-xs font-medium text-[#D5F1DD] flex items-center gap-1.5">
                 <Lock className="w-3 h-3" />
                 SSL
               </div>
-              <div className="bg-gray-800 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-400 flex items-center gap-1.5">
+              <div className="bg-[#202520] border border-[#354238] px-3 py-1.5 rounded-lg text-xs font-medium text-[#D5F1DD] flex items-center gap-1.5">
                 <Shield className="w-3 h-3" />
                 LGPD
               </div>

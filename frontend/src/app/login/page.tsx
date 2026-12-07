@@ -81,18 +81,12 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-primary-50 via-white to-accent-50/30">
+    <div className="cb-auth-shell min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-[420px]">
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-2">
-            <img 
-              src="/logo_cuidadores_transparente.png" 
-              alt="Logo CuidarBem" 
-              className="w-24 h-24 object-contain hover:rotate-3 transition-transform"
-            />
-          </div>
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Bem-vindo</h1>
-          <p className="text-gray-500 mt-2 font-medium">Sua conta CuidarBem te espera</p>
+          <div className="mb-3"><Link href="/" className="cb-auth-wordmark" aria-label="CuidarBem início">cuidar<span>bem</span></Link></div>
+          <h1 className="text-3xl font-semibold text-[#F2EFE8] tracking-tight">Bem-vindo</h1>
+          <p className="text-[#BDBAB2] mt-2 font-medium">Sua conta CuidarBem te espera</p>
         </div>
 
         <Card className="shadow-xl shadow-primary-500/5">
@@ -153,7 +147,7 @@ function LoginFormContent() {
                   <Label htmlFor="password">Senha</Label>
                   <Link
                     href="/recuperar-senha"
-                    className="text-xs font-bold text-primary-600 hover:text-primary-700 transition-colors"
+                    className="text-xs font-bold text-[#9BC5A5] hover:text-[#B5DCC0] transition-colors"
                   >
                     Esqueceu a senha?
                   </Link>
@@ -205,7 +199,7 @@ function LoginFormContent() {
             <div className="mt-8 text-center">
               <p className="text-sm text-gray-500">
                 Não tem uma conta?{' '}
-                <Link href="/registro" className="text-primary-600 font-bold hover:underline">
+                <Link href="/registro" className="text-[#9BC5A5] font-bold hover:underline">
                   Cadastre-se grátis
                 </Link>
               </p>

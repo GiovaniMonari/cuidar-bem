@@ -28,10 +28,10 @@ export function CookieBanner() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 p-4 animate-slide-up">
-      <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl border border-gray-200 p-6 relative">
+      <div className="max-w-5xl mx-auto bg-card rounded-2xl shadow-2xl border border-border p-6 relative">
         <button
           onClick={acceptEssential}
-          className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 p-1"
+          className="absolute top-3 right-3 text-muted-foreground hover:text-muted-foreground p-1"
           aria-label="Fechar"
         >
           <X className="w-5 h-5" />
@@ -43,11 +43,11 @@ export function CookieBanner() {
           </div>
 
           <div className="flex-1">
-            <h3 className="font-bold text-gray-900 mb-1 flex items-center gap-2">
+            <h3 className="font-bold text-foreground mb-1 flex items-center gap-2">
               <Shield className="w-4 h-4 text-primary-600" />
               Sua privacidade é importante para nós
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed mb-4">
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
               Utilizamos cookies para melhorar sua experiência, personalizar conteúdo e 
               analisar o tráfego. Você pode aceitar todos os cookies ou apenas os essenciais.{' '}
               <Link href="/cookies" className="text-primary-600 font-medium hover:underline">
@@ -64,7 +64,7 @@ export function CookieBanner() {
               </button>
               <button
                 onClick={acceptEssential}
-                className="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-gray-200 transition-colors"
+                className="bg-sand-100 text-foreground/80 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-sand-200 transition-colors"
               >
                 Apenas essenciais
               </button>

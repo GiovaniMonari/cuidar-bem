@@ -143,8 +143,8 @@ export default function CaregiverRatingsPage() {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Verificando autenticação...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Verificando autenticação...</p>
         </div>
       </div>
     );
@@ -186,7 +186,7 @@ export default function CaregiverRatingsPage() {
       <div className="mb-6">
         <button
           onClick={() => router.back()}
-          className="flex items-center text-blue-600 hover:text-blue-700 mb-4"
+          className="flex items-center text-primary-600 hover:text-primary-700 mb-4"
         >
           <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -196,18 +196,18 @@ export default function CaregiverRatingsPage() {
       </div>
 
       {/* Card de Resumo */}
-      <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+      <div className="bg-card rounded-lg shadow-md p-6 mb-6">
         <h1 className="text-3xl font-bold mb-6">Minhas Avaliações</h1>
         
         {reviews.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
             {/* Resumo de Avaliações */}
-            <div className="flex flex-col items-center justify-center p-4 bg-blue-50 rounded-lg">
-              <div className="text-5xl font-bold text-blue-600 mb-2">
+            <div className="flex flex-col items-center justify-center p-4 bg-primary-50 rounded-lg">
+              <div className="text-5xl font-bold text-primary-600 mb-2">
                 {averageRating.toFixed(1)}
               </div>
               <StarRating rating={averageRating} size={28} />
-              <p className="text-gray-600 mt-2 font-medium">{reviews.length} avaliações</p>
+              <p className="text-muted-foreground mt-2 font-medium">{reviews.length} avaliações</p>
             </div>
 
             {/* Distribuição de Avaliações */}
@@ -216,14 +216,14 @@ export default function CaregiverRatingsPage() {
               <div className="space-y-2">
                 {ratingDistribution.map(({ star, count, percentage }) => (
                   <div key={star} className="flex items-center gap-3">
-                    <span className="text-sm font-medium w-12 text-gray-700">{star} ★</span>
-                    <div className="flex-1 bg-gray-200 rounded-full h-3">
+                    <span className="text-sm font-medium w-12 text-foreground/80">{star} ★</span>
+                    <div className="flex-1 bg-sand-200 rounded-full h-3">
                       <div
                         className="bg-yellow-400 h-3 rounded-full transition-all duration-300"
                         style={{ width: `${percentage}%` }}
                       />
                     </div>
-                    <span className="text-sm text-gray-600 w-12 text-right font-medium">
+                    <span className="text-sm text-muted-foreground w-12 text-right font-medium">
                       {count}
                     </span>
                   </div>
@@ -233,28 +233,28 @@ export default function CaregiverRatingsPage() {
           </div>
         ) : (
           <div className="text-center py-8">
-            <svg className="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-16 h-16 text-muted-foreground/50 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
             </svg>
-            <p className="text-gray-500 text-lg">{emptyReviewsMessage.title}</p>
-            <p className="text-gray-400 text-sm mt-2 max-w-md mx-auto">{emptyReviewsMessage.description}</p>
+            <p className="text-muted-foreground text-lg">{emptyReviewsMessage.title}</p>
+            <p className="text-muted-foreground text-sm mt-2 max-w-md mx-auto">{emptyReviewsMessage.description}</p>
           </div>
         )}
       </div>
 
       {/* Filtros */}
       {reviews.length > 0 && (
-        <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div className="bg-card rounded-lg shadow-md p-6 mb-6">
           <h2 className="font-semibold mb-4 text-lg">Filtros</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-foreground/80 mb-2">
                 Avaliação
               </label>
               <select
                 value={filterRating}
                 onChange={(e) => setFilterRating(Number(e.target.value))}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full border border-input rounded-md px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
               >
                 <option value={0}>Todas as avaliações</option>
                 <option value={5}>5 estrelas</option>
@@ -272,18 +272,18 @@ export default function CaregiverRatingsPage() {
       {reviews.length > 0 && (
         <div className="space-y-4">
           {filteredReviews.length === 0 ? (
-            <div className="bg-white rounded-lg shadow-md p-12 text-center">
+            <div className="bg-card rounded-lg shadow-md p-12 text-center">
               <div className="flex flex-col items-center">
-                <svg className="w-16 h-16 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-16 h-16 text-muted-foreground/50 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                 </svg>
-                <p className="text-gray-500 text-lg">Nenhuma avaliação encontrada com os filtros aplicados</p>
+                <p className="text-muted-foreground text-lg">Nenhuma avaliação encontrada com os filtros aplicados</p>
                 <button
                   onClick={() => {
                     setFilterService('all');
                     setFilterRating(0);
                   }}
-                  className="mt-4 text-blue-600 hover:text-blue-700 font-medium"
+                  className="mt-4 text-primary-600 hover:text-primary-700 font-medium"
                 >
                   Limpar filtros
                 </button>
@@ -291,7 +291,7 @@ export default function CaregiverRatingsPage() {
             </div>
           ) : (
             filteredReviews.map((review) => (
-              <div key={review._id} className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+              <div key={review._id} className="bg-card rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
                 {/* Cabeçalho da Avaliação */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">
@@ -304,14 +304,14 @@ export default function CaregiverRatingsPage() {
                       <h3 className="font-semibold text-lg">
                         {review.reviewer?.name || review.booking?.contractedBy?.name || 'Cliente'}
                       </h3>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted-foreground">
                         {format(new Date(review.createdAt), "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
                       </p>
                     </div>
                   </div>
                   <div className="flex flex-col items-end">
                     <StarRating rating={review.rating} size={20} />
-                    <span className="text-sm text-gray-600 mt-1">
+                    <span className="text-sm text-muted-foreground mt-1">
                       {review.rating.toFixed(1)} estrelas
                     </span>
                   </div>
@@ -319,17 +319,17 @@ export default function CaregiverRatingsPage() {
 
                 {/* Detalhes do Serviço */}
                 {review.booking && (
-                  <div className="bg-gray-50 rounded-md p-4 mb-4">
+                  <div className="bg-sand-50 rounded-md p-4 mb-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <p className="text-sm text-gray-600 mb-1">Início do Serviço</p>
-                        <p className="font-medium text-gray-900">
+                        <p className="text-sm text-muted-foreground mb-1">Início do Serviço</p>
+                        <p className="font-medium text-foreground">
                           {format(new Date(review.booking.startDate), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
                         </p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-600 mb-1">Término do Serviço</p>
-                        <p className="font-medium text-gray-900">
+                        <p className="text-sm text-muted-foreground mb-1">Término do Serviço</p>
+                        <p className="font-medium text-foreground">
                           {format(new Date(review.booking.endDate), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
                         </p>
                       </div>
@@ -339,9 +339,9 @@ export default function CaregiverRatingsPage() {
 
                 {/* Comentário */}
                 {review.comment && (
-                  <div className="border-l-4 border-blue-500 pl-4 py-2 bg-blue-50 rounded-r">
-                    <p className="text-gray-700">
-                      <span className="font-semibold text-gray-900">Comentário:</span>
+                  <div className="border-l-4 border-primary-500 pl-4 py-2 bg-primary-50 rounded-r">
+                    <p className="text-foreground/80">
+                      <span className="font-semibold text-foreground">Comentário:</span>
                       <br />
                       <span className="italic">"{review.comment}"</span>
                     </p>
@@ -355,10 +355,10 @@ export default function CaregiverRatingsPage() {
       
       {/* Contador de Avaliações */}
       {filteredReviews.length > 0 && (
-        <div className="mt-6 p-4 bg-gray-50 rounded-lg text-center">
-          <p className="text-gray-600">
-            Mostrando <span className="font-semibold text-blue-600">{filteredReviews.length}</span> de{' '}
-            <span className="font-semibold text-blue-600">{reviews.length}</span> avaliações
+        <div className="mt-6 p-4 bg-sand-50 rounded-lg text-center">
+          <p className="text-muted-foreground">
+            Mostrando <span className="font-semibold text-primary-600">{filteredReviews.length}</span> de{' '}
+            <span className="font-semibold text-primary-600">{reviews.length}</span> avaliações
           </p>
         </div>
       )}

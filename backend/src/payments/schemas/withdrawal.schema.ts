@@ -21,6 +21,9 @@ export class Withdrawal {
     pixKey?: string;
   };
 
+  @Prop()
+  idempotencyKey?: string;
+
   @Prop({
     required: true,
     enum: ['pending', 'processing', 'completed', 'failed'],
@@ -37,3 +40,10 @@ export class Withdrawal {
 
 export const WithdrawalSchema = SchemaFactory.createForClass(Withdrawal);
 WithdrawalSchema.index({ caregiverId: 1, status: 1, createdAt: -1 });
+WithdrawalSchema.index(
+  { caregiverId: 1, idempotencyKey: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { idempotencyKey: { $exists: true } },
+  },
+);

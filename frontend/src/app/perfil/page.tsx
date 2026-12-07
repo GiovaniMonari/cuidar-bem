@@ -243,7 +243,7 @@ function ProfilePageContent() {
 
   if (authLoading || loading) {
     return (
-      <div className="min-h-screen bg-gray-50/50">
+      <div className="min-h-screen bg-background">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
           <Skeleton className="h-10 w-48 rounded-xl" />
           <Card className="border-none shadow-sm rounded-3xl">
@@ -274,20 +274,20 @@ function ProfilePageContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
+    <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
           <div>
-            <h1 className="text-4xl font-black text-gray-900 tracking-tight">Configurações</h1>
-            <p className="text-gray-500 font-medium mt-1">Gerencie suas informações pessoais e de conta.</p>
+            <h1 className="text-4xl font-black text-foreground tracking-tight">Configurações</h1>
+            <p className="text-muted-foreground font-medium mt-1">Gerencie suas informações pessoais e de conta.</p>
           </div>
           {editing && (
              <Badge className="bg-amber-100 text-amber-700 hover:bg-amber-100 border-none px-4 py-1 rounded-full font-bold">Modo Edição</Badge>
           )}
         </div>
 
-        <Card className="border-none shadow-xl shadow-gray-200/50 rounded-[32px] overflow-hidden bg-white">
-          <CardHeader className="bg-gray-50/50 border-b border-gray-100/50 px-8 py-10">
+        <Card className="border-none shadow-xl shadow-soft rounded-[32px] overflow-hidden bg-card">
+          <CardHeader className="bg-background border-b border-sand-200 px-8 py-10">
             <div className="flex flex-col sm:flex-row items-center gap-8">
               <div className="relative group">
                 <div className="relative">
@@ -316,14 +316,14 @@ function ProfilePageContent() {
 
               <div className="flex-1 text-center sm:text-left space-y-2">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-                  <h2 className="text-2xl font-black text-gray-900 tracking-tight">
+                  <h2 className="text-2xl font-black text-foreground tracking-tight">
                     {profile?.name}
                   </h2>
                   <Badge className="bg-primary-50 text-primary-700 hover:bg-primary-50 border-none font-bold px-3">
                     {profile?.role === 'caregiver' ? 'Cuidador Verificado' : 'Cliente Premium'}
                   </Badge>
                 </div>
-                <p className="text-gray-500 font-medium flex items-center justify-center sm:justify-start gap-2">
+                <p className="text-muted-foreground font-medium flex items-center justify-center sm:justify-start gap-2">
                    <Mail className="w-4 h-4" />
                    {profile?.email}
                 </p>
@@ -342,7 +342,7 @@ function ProfilePageContent() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="font-bold gap-2 rounded-xl h-9 border-gray-200"
+                    className="font-bold gap-2 rounded-xl h-9 border-border"
                   >
                      <ShieldCheck className="w-4 h-4" />
                      Conta Segura
@@ -356,17 +356,17 @@ function ProfilePageContent() {
             <form onSubmit={handleSubmit(onSave)} className="space-y-8">
               <div className="grid sm:grid-cols-2 gap-8">
                 <div className="space-y-2.5">
-                  <Label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Nome Completo</Label>
+                  <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Nome Completo</Label>
                   {editing ? (
                     <div className="space-y-1">
                       <div className="relative group">
-                        <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-primary-600 transition-colors" />
+                        <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary-600 transition-colors" />
                         <Input
                           type="text"
                           {...register('name')}
                           className={cn(
-                            "h-14 pl-12 bg-gray-50 border-transparent focus:bg-white rounded-2xl font-medium transition-all",
-                            errors.name && "border-red-500 bg-white ring-4 ring-red-50"
+                            "h-14 pl-12 bg-sand-50 border-transparent focus:bg-card rounded-2xl font-medium transition-all",
+                            errors.name && "border-red-500 bg-card ring-4 ring-red-50"
                           )}
                         />
                       </div>
@@ -375,28 +375,28 @@ function ProfilePageContent() {
                       )}
                     </div>
                   ) : (
-                    <div className="flex items-center gap-4 py-4 px-5 bg-gray-50/50 rounded-2xl border border-gray-100 group hover:bg-gray-50 transition-colors">
-                      <UserIcon className="w-5 h-5 text-gray-400" />
-                      <span className="font-bold text-gray-700">{profile?.name}</span>
+                    <div className="flex items-center gap-4 py-4 px-5 bg-background rounded-2xl border border-sand-200 group hover:bg-sand-50 transition-colors">
+                      <UserIcon className="w-5 h-5 text-muted-foreground" />
+                      <span className="font-bold text-foreground/80">{profile?.name}</span>
                     </div>
                   )}
                 </div>
 
                 <div className="space-y-2.5 opacity-60">
-                  <Label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">E-mail de Acesso</Label>
-                  <div className="flex items-center gap-4 py-4 px-5 bg-gray-50 rounded-2xl border border-gray-200/50">
-                    <Mail className="w-5 h-5 text-gray-400" />
-                    <span className="font-bold text-gray-500">{profile?.email}</span>
+                  <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">E-mail de Acesso</Label>
+                  <div className="flex items-center gap-4 py-4 px-5 bg-sand-50 rounded-2xl border border-sand-200">
+                    <Mail className="w-5 h-5 text-muted-foreground" />
+                    <span className="font-bold text-muted-foreground">{profile?.email}</span>
                   </div>
-                  <p className="text-[10px] font-bold text-gray-400 ml-1">O e-mail não pode ser alterado por segurança.</p>
+                  <p className="text-[10px] font-bold text-muted-foreground ml-1">O e-mail não pode ser alterado por segurança.</p>
                 </div>
 
                 <div className="space-y-2.5">
-                  <Label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">WhatsApp / Telefone</Label>
+                  <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">WhatsApp / Telefone</Label>
                   {editing ? (
                     <div className="space-y-1">
                       <div className="relative group">
-                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-primary-600 transition-colors" />
+                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary-600 transition-colors" />
                         <Input
                           type="tel"
                           {...register('phone', {
@@ -407,8 +407,8 @@ function ProfilePageContent() {
                           })}
                           placeholder="(11) 99999-0000"
                           className={cn(
-                            "h-14 pl-12 bg-gray-50 border-transparent focus:bg-white rounded-2xl font-medium transition-all",
-                            errors.phone && "border-red-500 bg-white ring-4 ring-red-50"
+                            "h-14 pl-12 bg-sand-50 border-transparent focus:bg-card rounded-2xl font-medium transition-all",
+                            errors.phone && "border-red-500 bg-card ring-4 ring-red-50"
                           )}
                         />
                       </div>
@@ -417,9 +417,9 @@ function ProfilePageContent() {
                       )}
                     </div>
                   ) : (
-                    <div className="flex items-center gap-4 py-4 px-5 bg-gray-50/50 rounded-2xl border border-gray-100 group hover:bg-gray-50 transition-colors">
-                      <Phone className="w-5 h-5 text-gray-400" />
-                      <span className="font-bold text-gray-700">{profile?.phone || 'Não informado'}</span>
+                    <div className="flex items-center gap-4 py-4 px-5 bg-background rounded-2xl border border-sand-200 group hover:bg-sand-50 transition-colors">
+                      <Phone className="w-5 h-5 text-muted-foreground" />
+                      <span className="font-bold text-foreground/80">{profile?.phone || 'Não informado'}</span>
                     </div>
                   )}
                 </div>
@@ -431,7 +431,7 @@ function ProfilePageContent() {
                          <Save className="w-5 h-5" />
                          Salvar Dados
                        </Button>
-                       <Button variant="outline" type="button" onClick={handleCancelEdit} className="flex-1 h-14 rounded-2xl font-bold border-gray-200">
+                       <Button variant="outline" type="button" onClick={handleCancelEdit} className="flex-1 h-14 rounded-2xl font-bold border-border">
                          Cancelar
                        </Button>
                      </div>
@@ -439,7 +439,7 @@ function ProfilePageContent() {
                      <Button
                        type="button"
                        onClick={() => setEditing(true)}
-                       className="w-full h-14 rounded-2xl font-black gap-2 bg-gray-900 hover:bg-black shadow-xl"
+                       className="w-full h-14 rounded-2xl font-black gap-2 bg-primary-700 hover:bg-primary-800 shadow-soft"
                      >
                        <Edit3 className="w-5 h-5" />
                        Editar Dados Pessoais
@@ -452,15 +452,15 @@ function ProfilePageContent() {
         </Card>
 
         {user?.role === 'client' && (
-          <Card className="mt-8 border-none shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-shadow bg-white">
+          <Card className="mt-8 border-none shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-shadow bg-card">
             <div className="flex flex-col sm:flex-row items-center justify-between p-8 gap-6">
               <div className="flex items-center gap-5 text-center sm:text-left">
                 <div className="w-14 h-14 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 shadow-inner">
                   <MapPin className="w-7 h-7" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-black text-gray-900 tracking-tight">Meus endereços</h3>
-                  <p className="text-gray-500 font-medium">
+                  <h3 className="text-xl font-black text-foreground tracking-tight">Meus endereços</h3>
+                  <p className="text-muted-foreground font-medium">
                     {savedAddressesCount > 0
                       ? `${savedAddressesCount} endereço${savedAddressesCount > 1 ? 's' : ''} salvo${savedAddressesCount > 1 ? 's' : ''} para seus atendimentos.`
                       : 'Você ainda não possui endereços salvos.'}
@@ -468,7 +468,7 @@ function ProfilePageContent() {
                 </div>
               </div>
               <Link href="/enderecos" className="w-full sm:w-auto">
-                <Button className="w-full bg-white border-2 border-gray-100 text-gray-900 hover:bg-gray-50 font-bold h-12 px-8 rounded-2xl">
+                <Button className="w-full bg-card border-2 border-sand-200 text-foreground hover:bg-sand-50 font-bold h-12 px-8 rounded-2xl">
                   {savedAddressesCount > 0 ? 'Gerenciar' : 'Adicionar primeiro endereço'}
                 </Button>
               </Link>
@@ -491,22 +491,22 @@ function ProfilePageContent() {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <Link
                     href="/perfil/cuidador"
-                    className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-white/80 p-4 transition-colors hover:border-primary-300 hover:bg-white"
+                    className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-card/80 p-4 transition-colors hover:border-primary-300 hover:bg-card"
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-sm font-black text-primary-700">1</span>
                     <span>
-                      <span className="block text-sm font-black text-gray-900">Perfil de Cuidador</span>
-                      <span className="block text-xs font-medium text-gray-500">Dados, serviços e valores</span>
+                      <span className="block text-sm font-black text-foreground">Perfil de Cuidador</span>
+                      <span className="block text-xs font-medium text-muted-foreground">Dados, serviços e valores</span>
                     </span>
                   </Link>
                   <Link
                     href="/perfil/cuidador/disponibilidade"
-                    className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-white/80 p-4 transition-colors hover:border-primary-300 hover:bg-white"
+                    className="flex items-center gap-3 rounded-2xl border border-primary-100 bg-card/80 p-4 transition-colors hover:border-primary-300 hover:bg-card"
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-sm font-black text-emerald-700">2</span>
                     <span>
-                      <span className="block text-sm font-black text-gray-900">Minha Disponibilidade</span>
-                      <span className="block text-xs font-medium text-gray-500">Dias e horários de atendimento</span>
+                      <span className="block text-sm font-black text-foreground">Minha Disponibilidade</span>
+                      <span className="block text-xs font-medium text-muted-foreground">Dias e horários de atendimento</span>
                     </span>
                   </Link>
                 </div>
@@ -514,53 +514,53 @@ function ProfilePageContent() {
               </Alert>
             )}
 
-            <Card className="border-none shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-shadow bg-white">
+            <Card className="border-none shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-shadow bg-card">
               <div className="flex flex-col sm:flex-row items-center justify-between p-8 gap-6">
                 <div className="flex items-center gap-5 text-center sm:text-left">
                   <div className="w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-500 shadow-inner">
                     <Star className="w-7 h-7 fill-yellow-400" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-black text-gray-900 tracking-tight">Minhas Avaliações</h3>
-                    <p className="text-gray-500 font-medium">Veja o que seus clientes estão dizendo sobre você.</p>
+                    <h3 className="text-xl font-black text-foreground tracking-tight">Minhas Avaliações</h3>
+                    <p className="text-muted-foreground font-medium">Veja o que seus clientes estão dizendo sobre você.</p>
                   </div>
                 </div>
                 <Link href="/perfil/cuidador/rating" className="w-full sm:w-auto">
-                  <Button className="w-full bg-white border-2 border-gray-100 text-gray-900 hover:bg-gray-50 font-bold h-12 px-8 rounded-2xl">
+                  <Button className="w-full bg-card border-2 border-sand-200 text-foreground hover:bg-sand-50 font-bold h-12 px-8 rounded-2xl">
                     Ver Detalhes
                   </Button>
                 </Link>
               </div>
             </Card>
 
-            <Card className="border-none shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-shadow bg-white">
+            <Card className="border-none shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-shadow bg-card">
               <div className="flex flex-col sm:flex-row items-center justify-between p-8 gap-6">
                 <div className="flex items-center gap-5 text-center sm:text-left">
                   <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 shadow-inner">
                     <CalendarDays className="w-7 h-7" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-black text-gray-900 tracking-tight">Minha Disponibilidade</h3>
-                    <p className="text-gray-500 font-medium">Defina os dias e horários para novos atendimentos.</p>
+                    <h3 className="text-xl font-black text-foreground tracking-tight">Minha Disponibilidade</h3>
+                    <p className="text-muted-foreground font-medium">Defina os dias e horários para novos atendimentos.</p>
                   </div>
                 </div>
                 <Link href="/perfil/cuidador/disponibilidade" className="w-full sm:w-auto">
-                  <Button className="w-full bg-white border-2 border-gray-100 text-gray-900 hover:bg-gray-50 font-bold h-12 px-8 rounded-2xl">
+                  <Button className="w-full bg-card border-2 border-sand-200 text-foreground hover:bg-sand-50 font-bold h-12 px-8 rounded-2xl">
                     Configurar
                   </Button>
                 </Link>
               </div>
             </Card>
 
-            <Card className="border-none shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-shadow bg-white border-l-8 border-l-primary-500">
+            <Card className="border-none shadow-lg rounded-3xl overflow-hidden hover:shadow-xl transition-shadow bg-card border-l-8 border-l-primary-500">
               <div className="flex flex-col sm:flex-row items-center justify-between p-8 gap-6">
                 <div className="flex items-center gap-5 text-center sm:text-left">
                   <div className="w-14 h-14 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 shadow-inner">
                     <Stethoscope className="w-7 h-7" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-black text-gray-900 tracking-tight">Perfil de Cuidador</h3>
-                    <p className="text-gray-500 font-medium">Configure especialidades, serviços e valores.</p>
+                    <h3 className="text-xl font-black text-foreground tracking-tight">Perfil de Cuidador</h3>
+                    <p className="text-muted-foreground font-medium">Configure especialidades, serviços e valores.</p>
                   </div>
                 </div>
                 <Link href="/perfil/cuidador" className="w-full sm:w-auto">
@@ -571,15 +571,15 @@ function ProfilePageContent() {
               </div>
             </Card>
 
-            <Card className="border-none shadow-lg rounded-3xl overflow-hidden bg-white">
-              <CardHeader className="bg-gray-50/50 border-b border-gray-100/50 p-8">
+            <Card className="border-none shadow-lg rounded-3xl overflow-hidden bg-card">
+              <CardHeader className="bg-background border-b border-sand-200 p-8">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 bg-primary-50 rounded-2xl flex items-center justify-center text-primary-600 shadow-inner">
                     <CreditCard className="w-7 h-7" />
                   </div>
                   <div>
-                    <CardTitle className="text-xl font-black text-gray-900 tracking-tight">Configuração de Saque</CardTitle>
-                    <CardDescription className="text-gray-500 font-medium mt-1">Escolha como receber os valores dos seus serviços.</CardDescription>
+                    <CardTitle className="text-xl font-black text-foreground tracking-tight">Configuração de Saque</CardTitle>
+                    <CardDescription className="text-muted-foreground font-medium mt-1">Escolha como receber os valores dos seus serviços.</CardDescription>
                   </div>
                 </div>
               </CardHeader>
@@ -588,18 +588,18 @@ function ProfilePageContent() {
                   <div className="flex items-start gap-4 rounded-2xl border border-primary-100 bg-primary-50/50 p-5">
                     <CreditCard className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary-600" />
                     <div>
-                      <p className="font-black text-gray-900">Pix ou conta Mercado Pago</p>
-                      <p className="mt-1 text-sm font-medium leading-relaxed text-gray-500">
+                      <p className="font-black text-foreground">Pix ou conta Mercado Pago</p>
+                      <p className="mt-1 text-sm font-medium leading-relaxed text-muted-foreground">
                         Escolha uma conta para receber os valores liberados dos seus atendimentos.
                       </p>
                     </div>
                   </div>
 
                   <div className="space-y-2.5">
-                    <Label className="ml-1 text-xs font-black uppercase tracking-widest text-gray-400">Método de saque</Label>
+                    <Label className="ml-1 text-xs font-black uppercase tracking-widest text-muted-foreground">Método de saque</Label>
                     <select
                       {...registerPayout('payoutMethod')}
-                      className="h-14 w-full rounded-2xl border-transparent bg-gray-50 px-4 font-bold text-gray-700 outline-none transition-all focus:bg-white focus:ring-2 focus:ring-primary-200"
+                      className="h-14 w-full rounded-2xl border-transparent bg-sand-50 px-4 font-bold text-foreground/80 outline-none transition-all focus:bg-card focus:ring-2 focus:ring-primary-200"
                     >
                       <option value="pix">Pix</option>
                       <option value="mercado_pago">Conta Mercado Pago</option>
@@ -613,10 +613,10 @@ function ProfilePageContent() {
                   {payoutMethod === 'pix' && (
                     <div className="grid gap-6 sm:grid-cols-2">
                       <div className="space-y-2.5">
-                      <Label className="ml-1 text-xs font-black uppercase tracking-widest text-gray-400">Tipo de chave Pix</Label>
+                      <Label className="ml-1 text-xs font-black uppercase tracking-widest text-muted-foreground">Tipo de chave Pix</Label>
                       <select
                         {...registerPayout('pixKeyType')}
-                        className="h-14 w-full rounded-2xl border-transparent bg-gray-50 px-4 font-bold text-gray-700 outline-none transition-all focus:bg-white focus:ring-2 focus:ring-primary-200"
+                        className="h-14 w-full rounded-2xl border-transparent bg-sand-50 px-4 font-bold text-foreground/80 outline-none transition-all focus:bg-card focus:ring-2 focus:ring-primary-200"
                       >
                         <option value="cpf">CPF</option>
                         <option value="cnpj">CNPJ</option>
@@ -626,18 +626,18 @@ function ProfilePageContent() {
                       </select>
                       </div>
                       <div className="space-y-2.5">
-                      <Label className="ml-1 text-xs font-black uppercase tracking-widest text-gray-400">Chave Pix</Label>
+                      <Label className="ml-1 text-xs font-black uppercase tracking-widest text-muted-foreground">Chave Pix</Label>
                       <Input
                         type="text"
                         {...registerPayout('pixKey')}
-                        className="h-14 rounded-2xl border-transparent bg-gray-50 font-medium transition-all focus:bg-white"
+                        className="h-14 rounded-2xl border-transparent bg-sand-50 font-medium transition-all focus:bg-card"
                         placeholder="Informe sua chave Pix"
                       />
                       </div>
                     </div>
                   )}
 
-                  <div className="flex items-center gap-2 border-t border-gray-100 pt-5 text-xs font-bold text-gray-400">
+                  <div className="flex items-center gap-2 border-t border-sand-200 pt-5 text-xs font-bold text-muted-foreground">
                     <LockKeyhole className="h-4 w-4 text-emerald-500" />
                     Os dados são usados somente para encaminhar o saque ao destino escolhido.
                   </div>
@@ -647,11 +647,11 @@ function ProfilePageContent() {
                     {payoutSaving ? 'Salvando...' : 'Salvar configuração de saque'}
                   </Button>
 
-                  <div className="border-t border-gray-100 pt-6">
+                  <div className="border-t border-sand-200 pt-6">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <p className="font-black text-gray-900">Conta Mercado Pago</p>
-                        <p className="mt-1 text-sm font-medium text-gray-500">
+                        <p className="font-black text-foreground">Conta Mercado Pago</p>
+                        <p className="mt-1 text-sm font-medium text-muted-foreground">
                           {caregiverProfile?.mercadoPago?.userId
                             ? 'Conta conectada e pronta para receber repasses.'
                             : 'Conecte sua conta para usar esse método de saque.'}
@@ -683,7 +683,7 @@ export default function ProfilePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-gray-50/50">
+        <div className="min-h-screen bg-background">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
             <Skeleton className="h-10 w-48 rounded-xl" />
             <Card className="border-none shadow-sm rounded-3xl">

@@ -117,10 +117,10 @@ export default function CareReportsHistoryContent() {
 
   if (authLoading || loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-sand-50 flex items-center justify-center p-4">
         <div className="text-center">
-          <Loader2 className="w-8 h-8 text-blue-600 animate-spin mx-auto" />
-          <p className="text-sm text-gray-500 mt-2">Carregando relatórios...</p>
+          <Loader2 className="w-8 h-8 text-primary-600 animate-spin mx-auto" />
+          <p className="text-sm text-muted-foreground mt-2">Carregando relatórios...</p>
         </div>
       </div>
     );
@@ -128,11 +128,11 @@ export default function CareReportsHistoryContent() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-sand-50">
         <div className="max-w-lg mx-auto px-3 py-4">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-1 text-blue-600 text-sm mb-4"
+            className="flex items-center gap-1 text-primary-600 text-sm mb-4"
           >
             <ChevronLeft className="w-5 h-5" />
             Voltar
@@ -149,23 +149,23 @@ export default function CareReportsHistoryContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-sand-50">
       <div className="max-w-lg mx-auto px-3 py-4">
         {/* Header */}
-        <div className="sticky top-0 z-10 bg-gray-50 pb-3">
+        <div className="sticky top-0 z-10 bg-sand-50 pb-3">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-1 text-blue-600 text-sm mb-3"
+            className="flex items-center gap-1 text-primary-600 text-sm mb-3"
           >
             <ChevronLeft className="w-5 h-5" />
             Voltar
           </button>
 
           <div className="flex items-center justify-between mb-3">
-            <h1 className="text-lg font-bold text-gray-900">
+            <h1 className="text-lg font-bold text-foreground">
               {bookingIdFilter ? 'Relatórios do Serviço' : 'Meus Relatórios'}
             </h1>
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-muted-foreground">
               {filteredReports.length}{' '}
               {filteredReports.length === 1 ? 'relatório' : 'relatórios'}
             </span>
@@ -174,13 +174,13 @@ export default function CareReportsHistoryContent() {
           {/* Busca */}
           {!bookingIdFilter && reports.length > 3 && (
             <div className="relative">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar relatórios..."
-                className="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-300"
               />
             </div>
           )}
@@ -188,9 +188,9 @@ export default function CareReportsHistoryContent() {
 
         {/* Lista */}
         {filteredReports.length === 0 ? (
-          <div className="bg-white rounded-xl border border-gray-200 p-6 text-center">
-            <FileText className="w-10 h-10 text-gray-300 mx-auto mb-2" />
-            <p className="text-gray-600 text-sm">
+          <div className="bg-card rounded-xl border border-border p-6 text-center">
+            <FileText className="w-10 h-10 text-muted-foreground/50 mx-auto mb-2" />
+            <p className="text-muted-foreground text-sm">
               {searchTerm
                 ? 'Nenhum relatório encontrado.'
                 : 'Você ainda não enviou nenhum relatório.'}
@@ -208,16 +208,16 @@ export default function CareReportsHistoryContent() {
               ([bookingId, { booking, reports: bookingReports }]) => (
                 <div
                   key={bookingId}
-                  className="bg-white rounded-xl border border-gray-200 overflow-hidden"
+                  className="bg-card rounded-xl border border-border overflow-hidden"
                 >
                   {/* Header do Booking */}
-                  <div className="bg-gray-50 px-3 py-2 border-b border-gray-100">
+                  <div className="bg-sand-50 px-3 py-2 border-b border-sand-200">
                     <div className="flex items-center justify-between">
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium text-gray-900 text-sm truncate">
+                        <p className="font-medium text-foreground text-sm truncate">
                           {booking?.serviceName || 'Serviço'}
                         </p>
-                        <div className="flex items-center gap-2 text-xs text-gray-500 mt-0.5">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
                           <Calendar className="w-3 h-3" />
                           <span>
                             {booking?.startDate
@@ -237,7 +237,7 @@ export default function CareReportsHistoryContent() {
                           )}
                         </div>
                       </div>
-                      <span className="text-xs text-blue-600 font-medium bg-blue-50 px-2 py-0.5 rounded-full">
+                      <span className="text-xs text-primary-600 font-medium bg-primary-50 px-2 py-0.5 rounded-full">
                         {bookingReports.length}{' '}
                         {bookingReports.length === 1
                           ? 'relatório'
@@ -246,7 +246,7 @@ export default function CareReportsHistoryContent() {
                     </div>
                   </div>
 
-                  <div className="divide-y divide-gray-100">
+                  <div className="divide-y divide-border/60">
                     {bookingReports.slice(0, 2).map((report) => (
                       <ReportCardCompact key={report._id} report={report} />
                     ))}
@@ -259,7 +259,7 @@ export default function CareReportsHistoryContent() {
                           `/agenda/care-reports/history?booking=${bookingId}`
                         )
                       }
-                      className="w-full py-2 text-center text-xs text-blue-600 hover:bg-blue-50 transition"
+                      className="w-full py-2 text-center text-xs text-primary-600 hover:bg-primary-50 transition"
                     >
                       Ver todos ({bookingReports.length})
                     </button>
@@ -300,8 +300,8 @@ function ReportCard({
     : '';
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-      <div className="px-3 py-2 bg-gradient-to-r from-blue-600 to-blue-700">
+    <div className="bg-card rounded-xl border border-border overflow-hidden">
+      <div className="px-3 py-2 bg-gradient-to-r from-primary-700 to-primary-800">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-white text-xs">
             <Clock className="w-3.5 h-3.5" />
@@ -332,8 +332,8 @@ function ReportCard({
 
       <div className="p-3 space-y-2">
         {showBookingInfo && report.bookingId && (
-          <div className="text-xs text-gray-500 pb-2 border-b border-gray-100">
-            <span className="font-medium text-gray-700">
+          <div className="text-xs text-muted-foreground pb-2 border-b border-sand-200">
+            <span className="font-medium text-foreground/80">
               {(report.bookingId as any)?.serviceName}
             </span>
             {(report.bookingId as any)?.clientName && (
@@ -348,7 +348,7 @@ function ReportCard({
               <MoodIcon className="w-5 h-5" />
             </div>
           )}
-          <p className="text-sm text-gray-700 leading-relaxed line-clamp-3">
+          <p className="text-sm text-foreground/80 leading-relaxed line-clamp-3">
             {report.content}
           </p>
         </div>
@@ -365,7 +365,7 @@ function ReportCard({
               </span>
             ))}
             {report.careActivities.length > 3 && (
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-muted-foreground">
                 +{report.careActivities.length - 3}
               </span>
             )}
@@ -383,7 +383,7 @@ function ReportCard({
                     : 'text-red-500'
               }`}
             />
-            <span className="text-gray-600">Dor: {report.painLevel}/10</span>
+            <span className="text-muted-foreground">Dor: {report.painLevel}/10</span>
           </div>
         )}
 
@@ -419,11 +419,11 @@ function ReportCardCompact({ report }: { report: CareReport }) {
       <div className="flex items-start gap-2">
         <div className="flex-shrink-0 text-center min-w-[40px]">
           {report.dayNumber ? (
-            <span className="inline-block px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full font-medium">
+            <span className="inline-block px-2 py-0.5 bg-primary-100 text-primary-700 text-xs rounded-full font-medium">
               Dia {report.dayNumber}
             </span>
           ) : (
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-muted-foreground">
               {new Date(report.createdAt).toLocaleDateString('pt-BR', {
                 day: '2-digit',
                 month: 'short',
@@ -433,8 +433,8 @@ function ReportCardCompact({ report }: { report: CareReport }) {
         </div>
 
         <div className="flex-1 min-w-0">
-          <p className="text-sm text-gray-700 line-clamp-2">{report.content}</p>
-          <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
+          <p className="text-sm text-foreground/80 line-clamp-2">{report.content}</p>
+          <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
             <Clock className="w-3 h-3" />
             <span>
               {new Date(report.createdAt).toLocaleTimeString('pt-BR', {

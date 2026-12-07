@@ -118,8 +118,8 @@ function ResetPasswordContent() {
               className="w-32 h-32 object-contain hover:scale-105 transition-transform"
             />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Nova senha</h1>
-          <p className="text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-foreground">Nova senha</h1>
+          <p className="text-muted-foreground mt-1">
             Crie uma nova senha para voltar a acessar sua conta com segurança.
           </p>
         </div>
@@ -189,11 +189,11 @@ function ResetPasswordContent() {
 
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label className="block text-sm font-medium text-foreground/80 mb-1.5">
                     Nova senha
                   </label>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                     <input
                       type="password"
                       {...register('password')}
@@ -208,11 +208,11 @@ function ResetPasswordContent() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label className="block text-sm font-medium text-foreground/80 mb-1.5">
                     Confirmar nova senha
                   </label>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                     <input
                       type="password"
                       {...register('confirmPassword')}
@@ -226,7 +226,7 @@ function ResetPasswordContent() {
                   )}
                 </div>
 
-                <div className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-600">
+                <div className="rounded-2xl border border-border bg-sand-50 px-4 py-3 text-sm text-muted-foreground">
                   Use pelo menos 8 caracteres. Misturar letras, números e símbolos deixa a senha mais segura.
                 </div>
 

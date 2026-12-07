@@ -182,8 +182,8 @@ export default function AdminPage() {
 
   if (authLoading || initialLoading || !user || user.role !== 'admin') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f6f7f4]">
-        <div className="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-600 shadow-sm">
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="flex items-center gap-3 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium text-muted-foreground shadow-sm">
           <Loader2 className="h-4 w-4 animate-spin text-primary-600" />
           Carregando central administrativa...
         </div>
@@ -299,9 +299,9 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f7f4] text-slate-900">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-8 overflow-hidden rounded-[32px] border border-slate-200 bg-[radial-gradient(circle_at_top_left,_rgba(33,150,243,0.18),_transparent_38%),linear-gradient(135deg,#0f172a_0%,#16253f_45%,#1f6aa5_100%)] p-6 text-white shadow-xl shadow-slate-900/10">
+        <div className="mb-8 overflow-hidden rounded-[32px] border border-border bg-[radial-gradient(circle_at_top_left,_rgba(93,183,159,0.22),_transparent_38%),linear-gradient(135deg,#173a34_0%,#1f4f46_45%,#2a7d6a_100%)] p-6 text-white shadow-xl shadow-soft">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em]">
@@ -309,7 +309,7 @@ export default function AdminPage() {
                 Gestão, segurança e monitoramento
               </div>
               <h1 className="mt-4 text-3xl font-semibold tracking-tight">Painel Administrativo</h1>
-              <p className="mt-2 max-w-2xl text-sm text-slate-200">
+              <p className="mt-2 max-w-2xl text-sm text-primary-100/85">
                 Monitore a plataforma em tempo quase real, revise reportagens, acompanhe contas sensíveis e mantenha a operação sob controle.
               </p>
             </div>
@@ -329,8 +329,8 @@ export default function AdminPage() {
               type="button"
               onClick={() => startTransition(() => setTab(key))}
               className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-all ${tab === key
-                  ? 'bg-slate-950 text-white shadow-lg shadow-slate-900/10'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                  ? 'bg-primary-800 text-primary-foreground shadow-lift'
+                  : 'border border-border bg-card text-muted-foreground hover:border-input'
                 }`}
             >
               <Icon className="h-4 w-4" />
@@ -340,7 +340,7 @@ export default function AdminPage() {
         </div>
 
         {notice && (
-          <div className="mb-6 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm">
+          <div className="mb-6 rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground/80 shadow-sm">
             {notice}
           </div>
         )}
@@ -357,21 +357,21 @@ export default function AdminPage() {
 
             <div className="grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
               <PanelCard title="Crescimento da plataforma" subtitle="Usuários, serviços e reportagens dos últimos 7 dias.">
-                <ChartBlock label="Usuários" data={dashboard.growth.users} color="#0f766e" />
-                <ChartBlock label="Serviços" data={dashboard.growth.services} color="#2563eb" />
-                <ChartBlock label="Reportagens" data={dashboard.growth.reports} color="#dc2626" />
+                <ChartBlock label="Usuários" data={dashboard.growth.users} color="#2a7d6a" />
+                <ChartBlock label="Serviços" data={dashboard.growth.services} color="#5db79f" />
+                <ChartBlock label="Reportagens" data={dashboard.growth.reports} color="#e97545" />
               </PanelCard>
 
               <PanelCard title="Alertas e notificações" subtitle="Sinais operacionais que merecem atenção.">
                 <div className="space-y-3">
                   {dashboard.notifications.length === 0 && <EmptyState text="Nenhum alerta ativo neste momento." />}
                   {dashboard.notifications.map((notification, index) => (
-                    <div key={`${notification.title}-${index}`} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                    <div key={`${notification.title}-${index}`} className="rounded-2xl border border-border bg-sand-50 p-4">
                       <div className="flex items-start gap-3">
                         <BellRing className="mt-0.5 h-4 w-4 text-amber-500" />
                         <div>
-                          <p className="font-semibold text-slate-900">{notification.title}</p>
-                          <p className="mt-1 text-sm text-slate-600">{notification.description}</p>
+                          <p className="font-semibold text-foreground">{notification.title}</p>
+                          <p className="mt-1 text-sm text-muted-foreground">{notification.description}</p>
                         </div>
                       </div>
                     </div>
@@ -384,9 +384,9 @@ export default function AdminPage() {
               <PanelCard title="Motivos mais reportados" subtitle="Últimos 7 dias">
                 <div className="space-y-3">
                   {dashboard.topReasons.map((reason) => (
-                    <div key={reason.key} className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3">
-                      <span className="text-sm font-medium text-slate-700">{reason.label}</span>
-                      <span className="rounded-full bg-slate-950 px-3 py-1 text-xs font-semibold text-white">{reason.total}</span>
+                    <div key={reason.key} className="flex items-center justify-between rounded-2xl border border-border bg-card px-4 py-3">
+                      <span className="text-sm font-medium text-foreground/80">{reason.label}</span>
+                      <span className="rounded-full bg-primary-700 px-3 py-1 text-xs font-semibold text-primary-foreground">{reason.total}</span>
                     </div>
                   ))}
                 </div>
@@ -402,10 +402,10 @@ export default function AdminPage() {
                         startTransition(() => setTab('users'));
                         setSelectedUserId(flagged._id || flagged.id);
                       }}
-                      className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-slate-300"
+                      className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-left transition-colors hover:border-input"
                     >
-                      <p className="font-semibold text-slate-900">{flagged.name}</p>
-                      <p className="mt-1 text-sm text-slate-500">{flagged.email}</p>
+                      <p className="font-semibold text-foreground">{flagged.name}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{flagged.email}</p>
                       <div className="mt-3">
                         <StatusBadge status={flagged.moderationStatus || 'active'} />
                       </div>
@@ -417,9 +417,9 @@ export default function AdminPage() {
               <PanelCard title="Ações recentes" subtitle="Últimos eventos administrativos">
                 <div className="space-y-3">
                   {dashboard.logs.map((log) => (
-                    <div key={log._id} className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
-                      <p className="text-sm font-semibold text-slate-900">{log.description}</p>
-                      <p className="mt-1 text-xs text-slate-500">{formatDateTime(log.createdAt)}</p>
+                    <div key={log._id} className="rounded-2xl border border-border bg-card px-4 py-3">
+                      <p className="text-sm font-semibold text-foreground">{log.description}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{formatDateTime(log.createdAt)}</p>
                     </div>
                   ))}
                 </div>
@@ -432,15 +432,15 @@ export default function AdminPage() {
           <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
             <PanelCard title="Gestão de usuários" subtitle="Busca, filtros, status e sinalização de risco.">
               <div className="mb-4 grid gap-3 md:grid-cols-3">
-                <input value={userSearch} onChange={(e) => setUserSearch(e.target.value)} placeholder="Buscar por nome, email ou telefone" className="rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100 md:col-span-2" />
+                <input value={userSearch} onChange={(e) => setUserSearch(e.target.value)} placeholder="Buscar por nome, email ou telefone" className="rounded-2xl border border-border px-4 py-3 text-sm outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100 md:col-span-2" />
                 <div className="grid grid-cols-2 gap-3">
-                  <select value={userRoleFilter} onChange={(e) => setUserRoleFilter(e.target.value)} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm">
+                  <select value={userRoleFilter} onChange={(e) => setUserRoleFilter(e.target.value)} className="rounded-2xl border border-border px-3 py-3 text-sm">
                     <option value="all">Todos papéis</option>
                     <option value="client">Clientes</option>
                     <option value="caregiver">Cuidadores</option>
                     <option value="admin">Admins</option>
                   </select>
-                  <select value={userStatusFilter} onChange={(e) => setUserStatusFilter(e.target.value)} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm">
+                  <select value={userStatusFilter} onChange={(e) => setUserStatusFilter(e.target.value)} className="rounded-2xl border border-border px-3 py-3 text-sm">
                     <option value="all">Todos status</option>
                     <option value="active">Ativo</option>
                     <option value="watchlist">Observação</option>
@@ -450,11 +450,11 @@ export default function AdminPage() {
               </div>
               <div className="space-y-3">
                 {users.map((entry) => (
-                  <button key={entry._id || entry.id} type="button" onClick={() => setSelectedUserId(entry._id || entry.id)} className={`w-full rounded-2xl border px-4 py-4 text-left transition-all ${selectedUserId === (entry._id || entry.id) ? 'border-slate-900 bg-slate-950 text-white' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
+                  <button key={entry._id || entry.id} type="button" onClick={() => setSelectedUserId(entry._id || entry.id)} className={`w-full rounded-2xl border px-4 py-4 text-left transition-all ${selectedUserId === (entry._id || entry.id) ? 'border-primary-800 bg-primary-800 text-primary-foreground' : 'border-border bg-card hover:border-input'}`}>
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="font-semibold">{entry.name}</p>
-                        <p className={`mt-1 text-sm ${selectedUserId === (entry._id || entry.id) ? 'text-slate-300' : 'text-slate-500'}`}>{entry.email}</p>
+                        <p className={`mt-1 text-sm ${selectedUserId === (entry._id || entry.id) ? 'text-muted-foreground/60' : 'text-muted-foreground'}`}>{entry.email}</p>
                         <div className="mt-3 flex flex-wrap gap-2 text-xs">
                           <StatusBadge status={entry.moderationStatus || 'active'} />
                           <InlinePill label={entry.role} />
@@ -463,8 +463,8 @@ export default function AdminPage() {
                         </div>
                       </div>
                       <div className="text-right text-xs">
-                        <p className={selectedUserId === (entry._id || entry.id) ? 'text-slate-200' : 'text-slate-500'}>{entry.activeServices} ativos</p>
-                        <p className={selectedUserId === (entry._id || entry.id) ? 'text-slate-300' : 'text-slate-400'}>{entry.completedServices} concluídos</p>
+                        <p className={selectedUserId === (entry._id || entry.id) ? 'text-primary-100' : 'text-muted-foreground'}>{entry.activeServices} ativos</p>
+                        <p className={selectedUserId === (entry._id || entry.id) ? 'text-muted-foreground/60' : 'text-muted-foreground'}>{entry.completedServices} concluídos</p>
                       </div>
                     </div>
                   </button>
@@ -476,9 +476,9 @@ export default function AdminPage() {
               {!selectedUserDetail && <EmptyState text="Selecione um usuário para visualizar detalhes." />}
               {selectedUserDetail && (
                 <div className="space-y-5">
-                  <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5">
-                    <p className="text-xl font-semibold text-slate-900">{selectedUserDetail.user.name}</p>
-                    <p className="mt-1 text-sm text-slate-500">{selectedUserDetail.user.email}</p>
+                  <div className="rounded-3xl border border-border bg-sand-50 p-5">
+                    <p className="text-xl font-semibold text-foreground">{selectedUserDetail.user.name}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{selectedUserDetail.user.email}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <StatusBadge status={selectedUserDetail.user.moderationStatus || 'active'} />
                       <InlinePill label={selectedUserDetail.user.role} />
@@ -492,13 +492,13 @@ export default function AdminPage() {
                   </div>
 
                   {selectedUserDetail.user.role === 'caregiver' && selectedUserDetail.caregiverProfile && (
-                    <div className="rounded-3xl border border-blue-200 bg-blue-50 p-5">
-                      <div className="mb-5 border-b border-blue-200 pb-5">
-                        <p className="font-semibold text-blue-950">Certificações declaradas</p>
+                    <div className="rounded-3xl border border-primary-200 bg-primary-50 p-5">
+                      <div className="mb-5 border-b border-primary-200 pb-5">
+                        <p className="font-semibold text-primary-950">Certificações declaradas</p>
                         {selectedUserDetail.caregiverProfile.certifications?.length ? (
                           <div className="mt-3 flex flex-wrap gap-2">
                             {selectedUserDetail.caregiverProfile.certifications.map((certification) => (
-                              <span key={certification} className="rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-900">
+                              <span key={certification} className="rounded-full border border-primary-200 bg-card px-3 py-1.5 text-xs font-semibold text-primary-900">
                                 {certification}
                               </span>
                             ))}
@@ -508,10 +508,10 @@ export default function AdminPage() {
                             Nenhuma certificação foi declarada.
                           </p>
                         )}
-                        <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-blue-700">Serviços oferecidos para conferência</p>
+                        <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary-700">Serviços oferecidos para conferência</p>
                         <div className="mt-2 flex flex-wrap gap-2">
                           {selectedUserDetail.caregiverProfile.servicePrices?.filter((service) => service.isAvailable).map((service) => (
-                            <span key={service.serviceKey} className="rounded-full bg-blue-100 px-3 py-1.5 text-xs font-medium text-blue-900">
+                            <span key={service.serviceKey} className="rounded-full bg-primary-100 px-3 py-1.5 text-xs font-medium text-primary-900">
                               {service.serviceKey.replaceAll('_', ' ')}
                             </span>
                           ))}
@@ -519,8 +519,8 @@ export default function AdminPage() {
                       </div>
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-blue-950">Verificação profissional</p>
-                          <p className="mt-1 text-sm text-blue-800">
+                          <p className="font-semibold text-primary-950">Verificação profissional</p>
+                          <p className="mt-1 text-sm text-primary-800">
                             Status: {verificationStatusLabel[selectedUserDetail.caregiverProfile.professionalVerification?.status || 'none']}
                           </p>
                         </div>
@@ -529,7 +529,7 @@ export default function AdminPage() {
                             href={selectedUserDetail.caregiverProfile.professionalVerification.documentUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-sm font-semibold text-blue-700 underline"
+                            className="text-sm font-semibold text-primary-700 underline"
                           >
                             Abrir documento
                           </a>
@@ -542,7 +542,7 @@ export default function AdminPage() {
                             value={verificationNotes}
                             onChange={(event) => setVerificationNotes(event.target.value)}
                             placeholder="Observação da análise (opcional)"
-                            className="mt-4 min-h-[80px] w-full rounded-2xl border border-blue-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+                            className="mt-4 min-h-[80px] w-full rounded-2xl border border-primary-200 bg-card px-4 py-3 text-sm outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100"
                           />
                           <div className="mt-3 flex flex-wrap gap-3">
                             <ActionButton onClick={() => handleVerificationAction('approved')} busy={busyAction} label="Aprovar formação" tone="emerald" icon={ShieldCheck} />
@@ -562,7 +562,7 @@ export default function AdminPage() {
                     </div>
                   )}
 
-                  <textarea value={moderationReason} onChange={(e) => setModerationReason(e.target.value)} placeholder="Motivo da ação administrativa" className="min-h-[100px] w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100" />
+                  <textarea value={moderationReason} onChange={(e) => setModerationReason(e.target.value)} placeholder="Motivo da ação administrativa" className="min-h-[100px] w-full rounded-2xl border border-border px-4 py-3 text-sm outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100" />
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     <ActionButton onClick={() => handleUserAction('watchlist')} busy={busyAction} label="Colocar em observação" tone="amber" icon={Eye} />
                     <ActionButton onClick={() => handleUserAction('ban')} busy={busyAction} label="Banir conta" tone="rose" icon={Ban} />
@@ -572,20 +572,20 @@ export default function AdminPage() {
 
                   <div className="grid gap-5 xl:grid-cols-2">
                     <div>
-                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">Histórico de atividades</h3>
+                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Histórico de atividades</h3>
                       <div className="space-y-3">
                         {selectedUserDetail.activity.map((item) => (
-                          <div key={`${item.kind}-${item.id}`} className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
-                            <p className="font-semibold text-slate-900">{item.title}</p>
-                            <p className="mt-1 text-sm text-slate-600">{item.description}</p>
-                            <p className="mt-2 text-xs text-slate-400">{formatDateTime(item.timestamp)}</p>
+                          <div key={`${item.kind}-${item.id}`} className="rounded-2xl border border-border bg-card px-4 py-3">
+                            <p className="font-semibold text-foreground">{item.title}</p>
+                            <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
+                            <p className="mt-2 text-xs text-muted-foreground">{formatDateTime(item.timestamp)}</p>
                           </div>
                         ))}
                       </div>
                     </div>
 
                     <div>
-                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">Histórico de reportagens</h3>
+                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Histórico de reportagens</h3>
                       <div className="space-y-3">
                         {selectedUserDetail.reportsReceived.map((report) => (
                           <button
@@ -595,10 +595,10 @@ export default function AdminPage() {
                               startTransition(() => setTab('reports'));
                               setSelectedReportId(report._id);
                             }}
-                            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-slate-300"
+                            className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-left transition-colors hover:border-input"
                           >
-                            <p className="font-semibold text-slate-900">{REPORT_REASON_LABELS[report.reason] || report.reason}</p>
-                            <p className="mt-1 text-sm text-slate-600">{report.source === 'chat' ? 'Originado no chat' : 'Originado no pós-serviço'}</p>
+                            <p className="font-semibold text-foreground">{REPORT_REASON_LABELS[report.reason] || report.reason}</p>
+                            <p className="mt-1 text-sm text-muted-foreground">{report.source === 'chat' ? 'Originado no chat' : 'Originado no pós-serviço'}</p>
                             <div className="mt-3 flex flex-wrap gap-2">
                               <StatusBadge status={report.status} />
                               <InlinePill label={`auto: ${report.autoAction}`} />
@@ -626,12 +626,12 @@ export default function AdminPage() {
                     key={entry._id || entry.id}
                     type="button"
                     onClick={() => selectCertificationCaregiver(entry._id || entry.id)}
-                    className={`w-full rounded-2xl border px-4 py-4 text-left transition-all ${selectedUserId === (entry._id || entry.id) ? 'border-slate-900 bg-slate-950 text-white' : 'border-slate-200 bg-white hover:border-slate-300'}`}
+                    className={`w-full rounded-2xl border px-4 py-4 text-left transition-all ${selectedUserId === (entry._id || entry.id) ? 'border-primary-800 bg-primary-800 text-primary-foreground' : 'border-border bg-card hover:border-input'}`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="font-semibold">{entry.name}</p>
-                        <p className={`mt-1 text-sm ${selectedUserId === (entry._id || entry.id) ? 'text-slate-300' : 'text-slate-500'}`}>{entry.email}</p>
+                        <p className={`mt-1 text-sm ${selectedUserId === (entry._id || entry.id) ? 'text-muted-foreground/60' : 'text-muted-foreground'}`}>{entry.email}</p>
                       </div>
                       <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
                         Avaliar
@@ -650,20 +650,20 @@ export default function AdminPage() {
                 <div className="space-y-5">
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-xl font-semibold text-slate-900">{selectedUserDetail.user.name}</p>
-                      <p className="mt-1 text-sm text-slate-500">{selectedUserDetail.user.email}</p>
+                      <p className="text-xl font-semibold text-foreground">{selectedUserDetail.user.name}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{selectedUserDetail.user.email}</p>
                     </div>
-                    <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold uppercase text-slate-600">
+                    <span className="rounded-full bg-sand-100 px-3 py-1.5 text-xs font-bold uppercase text-muted-foreground">
                       {verificationStatusLabel[selectedUserDetail.caregiverProfile.professionalVerification?.status || 'none']}
                     </span>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-sm font-semibold text-slate-700">Certificações declaradas</p>
+                  <div className="rounded-2xl border border-border bg-sand-50 p-4">
+                    <p className="text-sm font-semibold text-foreground/80">Certificações declaradas</p>
                     {selectedUserDetail.caregiverProfile.certifications?.length ? (
                       <div className="mt-3 flex flex-wrap gap-2">
                         {selectedUserDetail.caregiverProfile.certifications.map((certification) => (
-                          <span key={certification} className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
+                          <span key={certification} className="rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-foreground/80 ring-1 ring-border">
                             {certification}
                           </span>
                         ))}
@@ -671,10 +671,10 @@ export default function AdminPage() {
                     ) : (
                       <p className="mt-2 text-sm text-amber-700">Nenhuma certificação declarada.</p>
                     )}
-                    <p className="mt-4 text-sm font-semibold text-slate-700">Serviços oferecidos</p>
+                    <p className="mt-4 text-sm font-semibold text-foreground/80">Serviços oferecidos</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {selectedUserDetail.caregiverProfile.servicePrices?.filter((service) => service.isAvailable).map((service) => (
-                        <span key={service.serviceKey} className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-800">
+                        <span key={service.serviceKey} className="rounded-full bg-primary-50 px-3 py-1.5 text-xs font-medium text-primary-800">
                           {service.serviceKey.replaceAll('_', ' ')}
                         </span>
                       ))}
@@ -682,13 +682,13 @@ export default function AdminPage() {
                   </div>
 
                   {selectedUserDetail.caregiverProfile.professionalVerification?.documentUrl ? (
-                    <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
+                    <div className="rounded-2xl border border-primary-200 bg-primary-50 p-4">
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-blue-950">Documento profissional</p>
-                          <p className="mt-1 text-sm text-blue-800">Confira o diploma ou registro enviado.</p>
+                          <p className="font-semibold text-primary-950">Documento profissional</p>
+                          <p className="mt-1 text-sm text-primary-800">Confira o diploma ou registro enviado.</p>
                         </div>
-                        <a href={selectedUserDetail.caregiverProfile.professionalVerification.documentUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold text-blue-700 underline">
+                        <a href={selectedUserDetail.caregiverProfile.professionalVerification.documentUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary-700 underline">
                           Abrir documento
                         </a>
                       </div>
@@ -698,7 +698,7 @@ export default function AdminPage() {
                             value={verificationNotes}
                             onChange={(event) => setVerificationNotes(event.target.value)}
                             placeholder="Observação da avaliação (opcional)"
-                            className="mt-4 min-h-[80px] w-full rounded-2xl border border-blue-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+                            className="mt-4 min-h-[80px] w-full rounded-2xl border border-primary-200 bg-card px-4 py-3 text-sm outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100"
                           />
                           <div className="mt-3 flex flex-wrap gap-3">
                             <ActionButton onClick={() => handleVerificationAction('approved')} busy={busyAction} label="Aprovar certificação" tone="emerald" icon={ShieldCheck} />
@@ -722,14 +722,14 @@ export default function AdminPage() {
           <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
             <PanelCard title="Fila de reportagens" subtitle="Reports do chat e do fluxo pós-serviço.">
               <div className="mb-4 grid grid-cols-2 gap-3">
-                <select value={reportStatusFilter} onChange={(e) => setReportStatusFilter(e.target.value)} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm">
+                <select value={reportStatusFilter} onChange={(e) => setReportStatusFilter(e.target.value)} className="rounded-2xl border border-border px-3 py-3 text-sm">
                   <option value="all">Todos status</option>
                   <option value="pending">Pendentes</option>
                   <option value="under_review">Em revisão</option>
                   <option value="resolved">Resolvidos</option>
                   <option value="dismissed">Descartados</option>
                 </select>
-                <select value={reportSourceFilter} onChange={(e) => setReportSourceFilter(e.target.value)} className="rounded-2xl border border-slate-200 px-3 py-3 text-sm">
+                <select value={reportSourceFilter} onChange={(e) => setReportSourceFilter(e.target.value)} className="rounded-2xl border border-border px-3 py-3 text-sm">
                   <option value="all">Todas origens</option>
                   <option value="chat">Chat</option>
                   <option value="service">Pós-serviço</option>
@@ -737,11 +737,11 @@ export default function AdminPage() {
               </div>
               <div className="space-y-3">
                 {reports.map((report) => (
-                  <button key={report._id} type="button" onClick={() => setSelectedReportId(report._id)} className={`w-full rounded-2xl border px-4 py-4 text-left transition-all ${selectedReportId === report._id ? 'border-slate-900 bg-slate-950 text-white' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
+                  <button key={report._id} type="button" onClick={() => setSelectedReportId(report._id)} className={`w-full rounded-2xl border px-4 py-4 text-left transition-all ${selectedReportId === report._id ? 'border-primary-800 bg-primary-800 text-primary-foreground' : 'border-border bg-card hover:border-input'}`}>
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="font-semibold">{REPORT_REASON_LABELS[report.reason] || report.reason}</p>
-                        <p className={`mt-1 text-sm ${selectedReportId === report._id ? 'text-slate-300' : 'text-slate-500'}`}>{(report.reporterId as any)?.name} reportou {(report.reportedUserId as any)?.name}</p>
+                        <p className={`mt-1 text-sm ${selectedReportId === report._id ? 'text-muted-foreground/60' : 'text-muted-foreground'}`}>{(report.reporterId as any)?.name} reportou {(report.reportedUserId as any)?.name}</p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           <StatusBadge status={report.status} />
                           <InlinePill label={report.source === 'chat' ? 'chat' : 'pós-serviço'} />
@@ -758,21 +758,21 @@ export default function AdminPage() {
               {!selectedReportDetail && <EmptyState text="Selecione uma reportagem para revisar." />}
               {selectedReportDetail && (
                 <div className="space-y-5">
-                  <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5">
-                    <p className="text-xl font-semibold text-slate-900">{REPORT_REASON_LABELS[selectedReportDetail.report.reason] || selectedReportDetail.report.reason}</p>
-                    <p className="mt-1 text-sm text-slate-500">{(selectedReportDetail.report.reporterId as any)?.name} reportou {(selectedReportDetail.report.reportedUserId as any)?.name}</p>
+                  <div className="rounded-3xl border border-border bg-sand-50 p-5">
+                    <p className="text-xl font-semibold text-foreground">{REPORT_REASON_LABELS[selectedReportDetail.report.reason] || selectedReportDetail.report.reason}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{(selectedReportDetail.report.reporterId as any)?.name} reportou {(selectedReportDetail.report.reportedUserId as any)?.name}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <StatusBadge status={selectedReportDetail.report.status} />
                       <InlinePill label={`auto: ${selectedReportDetail.report.autoAction}`} />
                       <InlinePill label={`score ${selectedReportDetail.report.severityScore?.toFixed?.(1) || selectedReportDetail.report.severityScore || 0}`} />
                     </div>
                     {selectedReportDetail.report.description && (
-                      <div className="mt-4 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+                      <div className="mt-4 rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground/80">
                         {selectedReportDetail.report.description}
                       </div>
                     )}
                   </div>
-                  <textarea value={reviewNotes} onChange={(e) => setReviewNotes(e.target.value)} placeholder="Notas da revisão manual" className="min-h-[100px] w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100" />
+                  <textarea value={reviewNotes} onChange={(e) => setReviewNotes(e.target.value)} placeholder="Notas da revisão manual" className="min-h-[100px] w-full rounded-2xl border border-border px-4 py-3 text-sm outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100" />
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     <ActionButton onClick={() => handleReviewAction('watchlist')} busy={busyAction} label="Colocar em observação" tone="amber" icon={Eye} />
                     <ActionButton onClick={() => handleReviewAction('ban')} busy={busyAction} label="Banir conta" tone="rose" icon={Ban} />
@@ -782,21 +782,21 @@ export default function AdminPage() {
 
                   <div className="grid gap-5 xl:grid-cols-2">
                     <div>
-                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">Evidências do chat</h3>
+                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Evidências do chat</h3>
                       <div className="space-y-3">
                         {selectedReportDetail.evidence.messages.length === 0 && <EmptyState text="Sem mensagens anexadas para esta reportagem." />}
                         {selectedReportDetail.evidence.messages.map((message) => (
-                          <div key={message._id} className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
-                            <p className="font-semibold text-slate-900">{message.senderId?.name || 'Usuário'}</p>
-                            <p className="mt-1 text-sm text-slate-600">{message.content}</p>
-                            <p className="mt-2 text-xs text-slate-400">{formatDateTime(message.createdAt)}</p>
+                          <div key={message._id} className="rounded-2xl border border-border bg-card px-4 py-3">
+                            <p className="font-semibold text-foreground">{message.senderId?.name || 'Usuário'}</p>
+                            <p className="mt-1 text-sm text-muted-foreground">{message.content}</p>
+                            <p className="mt-2 text-xs text-muted-foreground">{formatDateTime(message.createdAt)}</p>
                           </div>
                         ))}
                       </div>
                     </div>
 
                     <div>
-                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">Histórico relacionado</h3>
+                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Histórico relacionado</h3>
                       <div className="space-y-3">
                         {selectedReportDetail.evidence.feedbacks.map((feedback) => (
                           <div key={feedback._id} className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
@@ -806,9 +806,9 @@ export default function AdminPage() {
                           </div>
                         ))}
                         {selectedReportDetail.previousReports.map((report) => (
-                          <div key={report._id} className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
-                            <p className="font-semibold text-slate-900">{REPORT_REASON_LABELS[report.reason] || report.reason}</p>
-                            <p className="mt-1 text-sm text-slate-600">{formatDateTime(report.createdAt)}</p>
+                          <div key={report._id} className="rounded-2xl border border-border bg-card px-4 py-3">
+                            <p className="font-semibold text-foreground">{REPORT_REASON_LABELS[report.reason] || report.reason}</p>
+                            <p className="mt-1 text-sm text-muted-foreground">{formatDateTime(report.createdAt)}</p>
                             <div className="mt-3 flex flex-wrap gap-2">
                               <StatusBadge status={report.status} />
                               <InlinePill label={report.source} />
@@ -828,13 +828,13 @@ export default function AdminPage() {
           <PanelCard title="Logs administrativos" subtitle="Rastro de auditoria das ações do sistema e dos admins.">
             <div className="space-y-3">
               {logs.map((log) => (
-                <div key={log._id} className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
+                <div key={log._id} className="rounded-2xl border border-border bg-card px-4 py-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-slate-900">{log.description}</p>
-                      <p className="mt-1 text-sm text-slate-500">{log.actorId?.name || log.actorType}</p>
+                      <p className="font-semibold text-foreground">{log.description}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{log.actorId?.name || log.actorType}</p>
                     </div>
-                    <div className="text-right text-xs text-slate-400">
+                    <div className="text-right text-xs text-muted-foreground">
                       <p>{formatDateTime(log.createdAt)}</p>
                       <p className="mt-1 uppercase tracking-[0.12em]">{log.action}</p>
                     </div>
@@ -859,10 +859,10 @@ function PanelCard({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/60">
+    <section className="rounded-[28px] border border-border bg-card p-5 shadow-sm shadow-soft">
       <div className="mb-5">
-        <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-        {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+        <h2 className="text-lg font-semibold text-foreground">{title}</h2>
+        {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
       </div>
       {children}
     </section>
@@ -881,19 +881,19 @@ function MetricCard({
   tone: 'blue' | 'emerald' | 'amber' | 'slate';
 }) {
   const tones = {
-    blue: 'bg-blue-50 text-blue-700 border-blue-200',
+    blue: 'bg-primary-50 text-primary-700 border-primary-200',
     emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     amber: 'bg-amber-50 text-amber-700 border-amber-200',
-    slate: 'bg-slate-100 text-slate-700 border-slate-200',
+    slate: 'bg-sand-100 text-foreground/80 border-border',
   } as const;
 
   return (
-    <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/50">
+    <div className="rounded-[28px] border border-border bg-card p-5 shadow-sm shadow-soft">
       <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border ${tones[tone]}`}>
         <Icon className="h-5 w-5" />
       </div>
-      <p className="text-3xl font-semibold text-slate-900">{value}</p>
-      <p className="mt-1 text-sm text-slate-500">{title}</p>
+      <p className="text-3xl font-semibold text-foreground">{value}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{title}</p>
     </div>
   );
 }
@@ -918,13 +918,13 @@ function ChartBlock({
   return (
     <div className="mb-5 last:mb-0">
       <div className="mb-2 flex items-center justify-between">
-        <p className="text-sm font-semibold text-slate-700">{label}</p>
-        <div className="inline-flex items-center gap-2 text-xs text-slate-400">
+        <p className="text-sm font-semibold text-foreground/80">{label}</p>
+        <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
           <BarChart3 className="h-3.5 w-3.5" />
           7 dias
         </div>
       </div>
-      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+      <div className="rounded-2xl border border-border bg-sand-50 p-4">
         <svg viewBox="0 0 100 100" className="h-28 w-full overflow-visible">
           <polyline
             fill="none"
@@ -935,7 +935,7 @@ function ChartBlock({
             strokeLinejoin="round"
           />
         </svg>
-        <div className="mt-2 grid grid-cols-7 gap-1 text-center text-[11px] text-slate-400">
+        <div className="mt-2 grid grid-cols-7 gap-1 text-center text-[11px] text-muted-foreground">
           {data.map((item) => (
             <span key={item.label}>{item.label}</span>
           ))}
@@ -947,7 +947,7 @@ function ChartBlock({
 
 function InlinePill({ label }: { label: string }) {
   return (
-    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+    <span className="rounded-full bg-sand-100 px-3 py-1 text-xs font-semibold text-muted-foreground">
       {label}
     </span>
   );
@@ -959,9 +959,9 @@ function StatusBadge({ status }: { status: string }) {
     watchlist: 'border-amber-200 bg-amber-50 text-amber-700',
     banned: 'border-rose-200 bg-rose-50 text-rose-700',
     pending: 'border-amber-200 bg-amber-50 text-amber-700',
-    under_review: 'border-blue-200 bg-blue-50 text-blue-700',
+    under_review: 'border-primary-200 bg-primary-50 text-primary-700',
     resolved: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-    dismissed: 'border-slate-200 bg-slate-100 text-slate-600',
+    dismissed: 'border-border bg-sand-100 text-muted-foreground',
   };
 
   return (
@@ -984,7 +984,7 @@ function MiniKpi({
     emerald: 'bg-emerald-400/15 text-emerald-100 border-emerald-300/15',
     amber: 'bg-amber-400/15 text-amber-100 border-amber-300/15',
     rose: 'bg-rose-400/15 text-rose-100 border-rose-300/15',
-    blue: 'bg-blue-400/15 text-blue-100 border-blue-300/15',
+    blue: 'bg-primary-400/15 text-primary-100 border-primary-300/20',
   } as const;
 
   return (
@@ -1012,7 +1012,7 @@ function ActionButton({
     amber: 'bg-amber-500 hover:bg-amber-600 text-white',
     rose: 'bg-rose-600 hover:bg-rose-700 text-white',
     emerald: 'bg-emerald-600 hover:bg-emerald-700 text-white',
-    slate: 'bg-slate-900 hover:bg-slate-800 text-white',
+    slate: 'bg-primary-700 hover:bg-primary-800 text-primary-foreground',
   } as const;
 
   return (
@@ -1030,8 +1030,8 @@ function ActionButton({
 
 function EmptyState({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
-      <MessagesSquare className="mx-auto mb-3 h-5 w-5 text-slate-300" />
+    <div className="rounded-2xl border border-dashed border-border bg-sand-50 px-4 py-8 text-center text-sm text-muted-foreground">
+      <MessagesSquare className="mx-auto mb-3 h-5 w-5 text-muted-foreground/60" />
       {text}
     </div>
   );

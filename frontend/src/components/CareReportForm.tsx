@@ -232,7 +232,7 @@ export function CareReportForm({
             <Textarea
               {...register('content')}
               placeholder="Como foi o dia? Estado do paciente, observações gerais..."
-              className={`h-24 bg-gray-50/50 ${errors.content ? 'border-red-400 focus-visible:ring-red-100' : ''}`}
+              className={`h-24 bg-background ${errors.content ? 'border-red-400 focus-visible:ring-red-100' : ''}`}
             />
             {errors.content && (
               <p className="mt-1 text-xs text-red-500 font-medium">{errors.content.message}</p>
@@ -240,7 +240,7 @@ export function CareReportForm({
           </div>
 
           {/* Sections */}
-          <div className="space-y-6 divide-y divide-gray-100">
+          <div className="space-y-6 divide-y divide-border/60">
             <ChecklistSection
               title={checklistConfig.title}
               fields={checklistConfig.fields}

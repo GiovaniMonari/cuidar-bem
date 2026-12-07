@@ -100,9 +100,9 @@ export function PWAInstallPrompt() {
   }
 
   return (
-    <div className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-sm rounded-2xl border border-primary-100 bg-white p-4 shadow-2xl shadow-primary-900/15 md:hidden">
-      <p className="text-sm font-bold text-gray-900">Instale o CuidarBem</p>
-      <p className="mt-1 text-xs leading-relaxed text-gray-600">
+    <div className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-sm rounded-2xl border border-primary-100 bg-card p-4 shadow-2xl shadow-primary-900/15 md:hidden">
+      <p className="text-sm font-bold text-foreground">Instale o CuidarBem</p>
+      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
         {installPrompt
           ? 'Acesse mais rápido pelo ícone na tela inicial do celular.'
           : 'No iPhone, toque em compartilhar e depois em “Adicionar à Tela de Início”.'}

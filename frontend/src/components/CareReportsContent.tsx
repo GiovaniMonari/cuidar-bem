@@ -193,11 +193,11 @@ export default function CareReportsContent() {
 
   if (!bookingId) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-sand-50">
         <div className="max-w-2xl mx-auto px-4 py-8">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6 text-sm"
+            className="flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6 text-sm"
           >
             <ChevronLeft className="w-4 h-4" />
             Voltar
@@ -210,19 +210,19 @@ export default function CareReportsContent() {
 
   if (authLoading || loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
+      <div className="min-h-screen bg-sand-50 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-primary-600 animate-spin" />
       </div>
     );
   }
 
   if (error || !booking) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-sand-50">
         <div className="max-w-2xl mx-auto px-4 py-8">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6 text-sm"
+            className="flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6 text-sm"
           >
             <ChevronLeft className="w-4 h-4" />
             Voltar
@@ -235,11 +235,11 @@ export default function CareReportsContent() {
 
   if (!permissions.isCaregiverOfBooking && !permissions.isClientOfBooking) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-sand-50">
         <div className="max-w-2xl mx-auto px-4 py-8">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6 text-sm"
+            className="flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6 text-sm"
           >
             <ChevronLeft className="w-4 h-4" />
             Voltar
@@ -263,12 +263,12 @@ export default function CareReportsContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-sand-50">
       <div className="max-w-2xl mx-auto px-4 py-6">
         <div className="flex items-center justify-between mb-4">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-1 text-blue-600 hover:text-blue-700 text-sm"
+            className="flex items-center gap-1 text-primary-600 hover:text-primary-700 text-sm"
           >
             <ChevronLeft className="w-4 h-4" />
             Voltar
@@ -285,13 +285,13 @@ export default function CareReportsContent() {
           )}
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200 p-4 mb-4">
+        <div className="bg-card rounded-xl border border-border p-4 mb-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <h1 className="font-semibold text-gray-900 truncate">
+              <h1 className="font-semibold text-foreground truncate">
                 {booking.serviceName}
               </h1>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-gray-500">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
                   {new Date(booking.startDate).toLocaleDateString('pt-BR')} -{' '}
@@ -332,9 +332,9 @@ export default function CareReportsContent() {
             )}
 
             {!serviceInfo?.canSendReport && (
-              <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 text-center">
-                <FileText className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p className="text-sm text-gray-600">
+              <div className="bg-sand-50 border border-border rounded-xl p-4 text-center">
+                <FileText className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
+                <p className="text-sm text-muted-foreground">
                   {booking.status === 'pending' &&
                     'Aguardando confirmação do serviço.'}
                   {booking.status === 'confirmed' &&
@@ -351,14 +351,14 @@ export default function CareReportsContent() {
         {permissions.isClientOfBooking && (
           <div className="space-y-4">
             {reports.length === 0 && (
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+              <div className="bg-primary-50 border border-primary-200 rounded-xl p-4">
                 <div className="flex items-start gap-3">
-                  <Calendar className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                  <Calendar className="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-blue-900 font-medium text-sm">
+                    <p className="text-primary-900 font-medium text-sm">
                       Aguardando relatórios
                     </p>
-                    <p className="text-blue-700 text-xs mt-1">
+                    <p className="text-primary-700 text-xs mt-1">
                       O cuidador enviará relatórios sobre os cuidados
                       prestados. Você será notificado quando um novo relatório
                       for enviado.
@@ -413,7 +413,7 @@ function ErrorCard({ message }: { message: string }) {
 function StatusBadge({ status }: { status: string }) {
   const config: Record<string, { bg: string; text: string; label: string }> = {
     pending: { bg: 'bg-yellow-100', text: 'text-yellow-700', label: 'Pendente' },
-    confirmed: { bg: 'bg-blue-100', text: 'text-blue-700', label: 'Confirmado' },
+    confirmed: { bg: 'bg-primary-100', text: 'text-primary-700', label: 'Confirmado' },
     in_progress: { bg: 'bg-emerald-100', text: 'text-emerald-700', label: 'Em andamento' },
     completed: { bg: 'bg-green-100', text: 'text-green-700', label: 'Concluído' },
     cancelled: { bg: 'bg-red-100', text: 'text-red-700', label: 'Cancelado' },

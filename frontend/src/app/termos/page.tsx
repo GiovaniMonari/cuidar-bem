@@ -5,7 +5,7 @@ import { FileText, Shield, AlertTriangle, CheckCircle2 } from 'lucide-react';
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-sand-50">
       <div className="bg-gradient-to-r from-primary-600 to-primary-800 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-4">
@@ -22,7 +22,7 @@ export default function TermsPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="card p-8 lg:p-12 space-y-8">
           <section>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed">
               Bem-vindo à <strong>CuidarBem</strong>. Ao acessar e utilizar nossa plataforma, 
               você concorda com estes Termos de Uso. Leia-os atentamente antes de utilizar nossos serviços.
             </p>
@@ -32,7 +32,7 @@ export default function TermsPage() {
             {
               title: '1. Descrição do Serviço',
               content: (
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   A CuidarBem é uma plataforma digital que conecta clientes que necessitam de 
                   cuidados domiciliares (idosos, PcD, pós-operatório) a cuidadores e profissionais 
                   de saúde autônomos. A plataforma atua como intermediária, facilitando a busca, 
@@ -43,7 +43,7 @@ export default function TermsPage() {
             {
               title: '2. Cadastro e Conta',
               content: (
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-green-600 mt-1 flex-shrink-0" />
                     <span>É necessário ter 18 anos ou mais para criar uma conta.</span>
@@ -66,7 +66,7 @@ export default function TermsPage() {
             {
               title: '3. Responsabilidades do Cuidador',
               content: (
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="text-primary-600 mt-1">•</span>
                     <span>Manter suas certificações e informações profissionais atualizadas.</span>
@@ -89,7 +89,7 @@ export default function TermsPage() {
             {
               title: '4. Responsabilidades do Cliente',
               content: (
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="text-primary-600 mt-1">•</span>
                     <span>Fornecer informações precisas sobre as necessidades do paciente.</span>
@@ -112,22 +112,22 @@ export default function TermsPage() {
             {
               title: '5. Pagamentos e Mediador de Transação',
               content: (
-                <div className="space-y-3 text-gray-600">
+                <div className="space-y-3 text-muted-foreground">
                   <p>
                     Os pagamentos são processados através do <strong>Mercado Pago</strong>. 
                     A CuidarBem atua como mediador de transação:
                   </p>
-                  <div className="bg-blue-50 rounded-xl p-4 space-y-2">
+                  <div className="bg-primary-50 rounded-xl p-4 space-y-2">
                     <div className="flex items-center gap-2 text-sm">
-                      <span className="bg-blue-200 text-blue-800 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">1</span>
+                      <span className="bg-primary-200 text-primary-800 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">1</span>
                       <span>O cliente realiza o pagamento após a confirmação do agendamento.</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm">
-                      <span className="bg-blue-200 text-blue-800 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">2</span>
+                      <span className="bg-primary-200 text-primary-800 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">2</span>
                       <span>O valor fica retido na plataforma (escrow) até a conclusão do serviço.</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm">
-                      <span className="bg-blue-200 text-blue-800 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">3</span>
+                      <span className="bg-primary-200 text-primary-800 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">3</span>
                       <span>Após a conclusão, o valor é liberado ao cuidador, descontada a taxa da plataforma.</span>
                     </div>
                   </div>
@@ -143,7 +143,7 @@ export default function TermsPage() {
             {
               title: '6. Cancelamento e Reembolso',
               content: (
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="text-primary-600 mt-1">•</span>
                     <span>Cancelamentos antes da confirmação: sem cobrança.</span>
@@ -163,7 +163,7 @@ export default function TermsPage() {
               title: '7. Limitação de Responsabilidade',
               icon: AlertTriangle,
               content: (
-                <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-gray-700 space-y-2">
+                <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-foreground/80 space-y-2">
                   <p className="font-semibold text-yellow-800">⚠️ Importante</p>
                   <p className="text-sm">
                     A CuidarBem atua como plataforma de conexão e mediadora de pagamentos. 
@@ -180,7 +180,7 @@ export default function TermsPage() {
             {
               title: '8. Modificações nos Termos',
               content: (
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   Reservamo-nos o direito de modificar estes Termos a qualquer momento. 
                   As alterações serão comunicadas por e-mail ou notificação na plataforma. 
                   O uso continuado após a notificação constitui aceitação dos novos termos.
@@ -189,7 +189,7 @@ export default function TermsPage() {
             },
           ].map((section, i) => (
             <section key={i}>
-              <h2 className="flex items-center gap-2 text-xl font-bold text-gray-900 mb-4">
+              <h2 className="flex items-center gap-2 text-xl font-bold text-foreground mb-4">
                 {section.icon ? (
                   <section.icon className="w-5 h-5 text-primary-600" />
                 ) : (
@@ -202,8 +202,8 @@ export default function TermsPage() {
           ))}
 
           <section className="bg-primary-50 rounded-xl p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-2">Dúvidas?</h2>
-            <p className="text-gray-600 text-sm">
+            <h2 className="text-lg font-bold text-foreground mb-2">Dúvidas?</h2>
+            <p className="text-muted-foreground text-sm">
               Entre em contato conosco pelo e-mail da plataforma:<br />
               <strong>E-mail:</strong> contato@cuidarbem.services
             </p>

@@ -280,7 +280,7 @@ export default function CaregiverProfilePage() {
 
   if (authLoading || loading) {
     return (
-      <div className="min-h-screen bg-gray-50/50">
+      <div className="min-h-screen bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
           <div className="space-y-4">
             <Skeleton className="h-10 w-64 rounded-xl" />
@@ -297,22 +297,22 @@ export default function CaregiverProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
+    <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12">
           <div className="space-y-1">
-            <h1 className="text-4xl font-black text-gray-900 tracking-tight flex items-center gap-3">
+            <h1 className="text-4xl font-black text-foreground tracking-tight flex items-center gap-3">
               <ShieldCheck className="w-10 h-10 text-primary-600" />
               {existingId ? 'Configurações de Perfil' : 'Criar Perfil Profissional'}
             </h1>
-            <p className="text-gray-500 font-medium text-lg">
+            <p className="text-muted-foreground font-medium text-lg">
               Mostre seu melhor lado e conquiste novos clientes na plataforma.
             </p>
           </div>
           <Button 
             variant="outline" 
             onClick={() => router.push('/perfil')}
-            className="rounded-2xl font-bold gap-2 border-gray-200"
+            className="rounded-2xl font-bold gap-2 border-border"
           >
             Voltar ao Perfil
           </Button>
@@ -320,26 +320,26 @@ export default function CaregiverProfilePage() {
 
         <form onSubmit={handleSubmit(onSubmit, onValidationError)} className="space-y-10">
           {/* Bio Section */}
-          <Card className="border-none shadow-xl shadow-gray-200/40 rounded-[32px] overflow-hidden">
-            <CardHeader className="bg-gray-50/50 border-b border-gray-100/50 p-8 sm:p-10">
+          <Card className="border-none shadow-soft rounded-[32px] overflow-hidden">
+            <CardHeader className="bg-background border-b border-sand-200 p-8 sm:p-10">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary-600 shadow-sm">
+                <div className="w-12 h-12 bg-card rounded-2xl flex items-center justify-center text-primary-600 shadow-sm">
                   <Edit3 className="w-6 h-6" />
                 </div>
                 <div>
-                  <CardTitle className="text-2xl font-black text-gray-900 tracking-tight">Sobre Você</CardTitle>
-                  <CardDescription className="text-gray-500 font-medium mt-1">Sua biografia é a primeira coisa que os clientes leem.</CardDescription>
+                  <CardTitle className="text-2xl font-black text-foreground tracking-tight">Sobre Você</CardTitle>
+                  <CardDescription className="text-muted-foreground font-medium mt-1">Sua biografia é a primeira coisa que os clientes leem.</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <CardContent className="p-8 sm:p-10 space-y-6">
               <div className="space-y-2">
-                <Label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Sua Biografia Profissional</Label>
+                <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Sua Biografia Profissional</Label>
                 <Textarea
                   {...register('bio')}
                   className={cn(
-                    "min-h-[160px] bg-gray-50 border-transparent focus:bg-white rounded-2xl font-medium transition-all text-lg leading-relaxed resize-none",
-                    errors.bio && "border-red-500 bg-white ring-4 ring-red-50"
+                    "min-h-[160px] bg-sand-50 border-transparent focus:bg-card rounded-2xl font-medium transition-all text-lg leading-relaxed resize-none",
+                    errors.bio && "border-red-500 bg-card ring-4 ring-red-50"
                   )}
                   placeholder="Ex: Sou cuidadora há 10 anos, especializada em idosos com Alzheimer. Amo o que faço e busco sempre o bem-estar dos meus pacientes..."
                 />
@@ -357,22 +357,22 @@ export default function CaregiverProfilePage() {
           </Card>
 
           {/* Location & Pricing Section */}
-          <Card className="border-none shadow-xl shadow-gray-200/40 rounded-[32px] overflow-hidden">
-            <CardHeader className="bg-gray-50/50 border-b border-gray-100/50 p-8 sm:p-10">
+          <Card className="border-none shadow-soft rounded-[32px] overflow-hidden">
+            <CardHeader className="bg-background border-b border-sand-200 p-8 sm:p-10">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary-600 shadow-sm">
+                <div className="w-12 h-12 bg-card rounded-2xl flex items-center justify-center text-primary-600 shadow-sm">
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
-                  <CardTitle className="text-2xl font-black text-gray-900 tracking-tight">Localização e Preço Base</CardTitle>
-                  <CardDescription className="text-gray-500 font-medium mt-1">Defina onde você atende e sua taxa base por hora.</CardDescription>
+                  <CardTitle className="text-2xl font-black text-foreground tracking-tight">Localização e Preço Base</CardTitle>
+                  <CardDescription className="text-muted-foreground font-medium mt-1">Defina onde você atende e sua taxa base por hora.</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <CardContent className="p-8 sm:p-10">
               <div className="grid sm:grid-cols-2 gap-8">
                 <div className="space-y-2.5">
-                  <Label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Cidade de Atendimento</Label>
+                  <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Cidade de Atendimento</Label>
                   <CityAutocomplete
                     value={formValues.city || ''}
                     onChange={({ city, state }) => {
@@ -386,26 +386,26 @@ export default function CaregiverProfilePage() {
                 </div>
 
                 <div className="space-y-2.5 opacity-60">
-                  <Label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Estado (UF)</Label>
+                  <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Estado (UF)</Label>
                   <Input
                     type="text"
                     value={formValues.state || ''}
                     readOnly
-                    className="h-14 bg-gray-100 border-transparent rounded-2xl font-bold cursor-not-allowed"
+                    className="h-14 bg-sand-100 border-transparent rounded-2xl font-bold cursor-not-allowed"
                     placeholder="Automático"
                   />
                 </div>
 
                 <div className="space-y-2.5">
-                  <Label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Valor Base (R$ / hora)</Label>
+                  <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Valor Base (R$ / hora)</Label>
                   <div className="relative group">
                     <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-emerald-500 group-focus-within:text-emerald-600 transition-colors" />
                     <Input
                       type="number"
                       {...register('hourlyRate')}
                       className={cn(
-                        "h-14 pl-12 bg-gray-50 border-transparent focus:bg-white rounded-2xl font-black transition-all",
-                        errors.hourlyRate && "border-red-500 bg-white ring-4 ring-red-50"
+                        "h-14 pl-12 bg-sand-50 border-transparent focus:bg-card rounded-2xl font-black transition-all",
+                        errors.hourlyRate && "border-red-500 bg-card ring-4 ring-red-50"
                       )}
                       min={0}
                     />
@@ -416,15 +416,15 @@ export default function CaregiverProfilePage() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <Label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Anos de Experiência</Label>
+                  <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Anos de Experiência</Label>
                   <div className="relative group">
                     <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary-400 group-focus-within:text-primary-600 transition-colors" />
                     <Input
                       type="number"
                       {...register('experienceYears')}
                       className={cn(
-                        "h-14 pl-12 bg-gray-50 border-transparent focus:bg-white rounded-2xl font-bold transition-all",
-                        errors.experienceYears && "border-red-500 bg-white ring-4 ring-red-50"
+                        "h-14 pl-12 bg-sand-50 border-transparent focus:bg-card rounded-2xl font-bold transition-all",
+                        errors.experienceYears && "border-red-500 bg-card ring-4 ring-red-50"
                       )}
                       min={0}
                     />
@@ -438,25 +438,25 @@ export default function CaregiverProfilePage() {
           </Card>
 
           {/* Services Section */}
-          <Card className="border-none shadow-xl shadow-gray-200/40 rounded-[32px] overflow-hidden">
-            <CardHeader className="bg-gray-50/50 border-b border-gray-100/50 p-8 sm:p-10">
+          <Card className="border-none shadow-soft rounded-[32px] overflow-hidden">
+            <CardHeader className="bg-background border-b border-sand-200 p-8 sm:p-10">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary-600 shadow-sm">
+                <div className="w-12 h-12 bg-card rounded-2xl flex items-center justify-center text-primary-600 shadow-sm">
                   <StethoscopeIcon className="w-6 h-6" />
                 </div>
                 <div>
-                  <CardTitle className="text-2xl font-black text-gray-900 tracking-tight">Serviços e Especialidades</CardTitle>
-                  <CardDescription className="text-gray-500 font-medium mt-1">Marque os serviços que você oferece e defina seus preços.</CardDescription>
+                  <CardTitle className="text-2xl font-black text-foreground tracking-tight">Serviços e Especialidades</CardTitle>
+                  <CardDescription className="text-muted-foreground font-medium mt-1">Marque os serviços que você oferece e defina seus preços.</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <CardContent className="p-8 sm:p-10 space-y-12">
                {/* Specialties Auto-Display */}
                <div className="space-y-4">
-                  <Label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Suas Especialidades (Gerado Automaticamente)</Label>
+                  <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest ml-1">Suas Especialidades (Gerado Automaticamente)</Label>
                   {specialties.length === 0 ? (
-                    <div className="p-8 text-center bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200">
-                      <p className="text-gray-400 font-medium">Selecione ao menos um serviço abaixo para identificar suas especialidades.</p>
+                    <div className="p-8 text-center bg-sand-50 rounded-3xl border-2 border-dashed border-border">
+                      <p className="text-muted-foreground font-medium">Selecione ao menos um serviço abaixo para identificar suas especialidades.</p>
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-3">
@@ -479,11 +479,11 @@ export default function CaregiverProfilePage() {
                   {Object.entries(groupedServices).map(([category, services]) => (
                     <div key={category} className="space-y-6">
                       <div className="flex items-center gap-4">
-                        <div className="h-0.5 flex-1 bg-gray-100" />
+                        <div className="h-0.5 flex-1 bg-sand-100" />
                         <h3 className="text-xs font-black text-primary-600 uppercase tracking-[0.2em] whitespace-nowrap">
                           {categoryLabels[category] || category}
                         </h3>
-                        <div className="h-0.5 flex-1 bg-gray-100" />
+                        <div className="h-0.5 flex-1 bg-sand-100" />
                       </div>
 
                       <div className="grid gap-4">
@@ -501,7 +501,7 @@ export default function CaregiverProfilePage() {
                                 "group border-2 rounded-3xl p-6 transition-all duration-300",
                                 isSelected 
                                   ? "border-primary-200 bg-primary-50/20 shadow-lg shadow-primary-500/5" 
-                                  : "border-gray-100 bg-white hover:border-gray-200"
+                                  : "border-sand-200 bg-card hover:border-border"
                               )}
                             >
                               <div className="flex flex-col lg:flex-row lg:items-center gap-8">
@@ -528,21 +528,21 @@ export default function CaregiverProfilePage() {
                                         setValue('servicePrices', newPrices, { shouldValidate: true });
                                       }
                                     }}
-                                    className="h-7 w-7 rounded-lg border-gray-200 data-[state=checked]:bg-primary-600 data-[state=checked]:border-primary-600 mt-1"
+                                    className="h-7 w-7 rounded-lg border-border data-[state=checked]:bg-primary-600 data-[state=checked]:border-primary-600 mt-1"
                                   />
 
                                   <div className="space-y-2">
-                                    <Label htmlFor={service.key} className="text-lg font-black text-gray-900 cursor-pointer block">
+                                    <Label htmlFor={service.key} className="text-lg font-black text-foreground cursor-pointer block">
                                       {service.name}
                                     </Label>
-                                    <p className="text-sm text-gray-500 font-medium leading-relaxed">
+                                    <p className="text-sm text-muted-foreground font-medium leading-relaxed">
                                       {service.description}
                                     </p>
                                     <div className="flex flex-wrap gap-4 pt-2">
                                        <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg">
                                          Sugestão: R$ {service.suggestedPrice}/h
                                        </span>
-                                       <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 bg-gray-50 px-2.5 py-1 rounded-lg">
+                                       <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground bg-sand-50 px-2.5 py-1 rounded-lg">
                                          Faixa: R$ {service.basePriceMin} - {service.basePriceMax}/h
                                        </span>
                                     </div>
@@ -550,11 +550,11 @@ export default function CaregiverProfilePage() {
                                 </div>
 
                                 <div className="w-full lg:w-56 space-y-2.5">
-                                  <Label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Preço do Serviço</Label>
+                                  <Label className="text-[10px] font-black text-muted-foreground uppercase tracking-widest ml-1">Preço do Serviço</Label>
                                   <div className="relative">
                                     <DollarSign className={cn(
                                       "absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 transition-colors",
-                                      isSelected ? "text-emerald-500" : "text-gray-300"
+                                      isSelected ? "text-emerald-500" : "text-muted-foreground/50"
                                     )} />
                                     <Input
                                       type="number"
@@ -573,7 +573,7 @@ export default function CaregiverProfilePage() {
                                       }}
                                       className={cn(
                                         "h-12 pl-12 rounded-xl font-black transition-all",
-                                        isSelected ? "bg-white border-primary-200" : "bg-gray-50 border-transparent opacity-50"
+                                        isSelected ? "bg-card border-primary-200" : "bg-sand-50 border-transparent opacity-50"
                                       )}
                                       placeholder={service.suggestedPrice.toString()}
                                     />
@@ -582,8 +582,8 @@ export default function CaregiverProfilePage() {
                               </div>
 
                               {service.requirements?.length > 0 && (
-                                <div className="mt-6 pt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Requisitos:</span>
+                                <div className="mt-6 pt-6 border-t border-sand-200 flex flex-wrap items-center gap-3">
+                                  <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Requisitos:</span>
                                   {service.requirements.map((req, idx) => (
                                     <Badge key={idx} variant="outline" className="text-[10px] font-bold text-amber-600 border-amber-200 bg-amber-50 rounded-lg">
                                       {req}
@@ -612,21 +612,21 @@ export default function CaregiverProfilePage() {
           </Card>
 
           {/* Certifications Section */}
-          <Card className="border-none shadow-xl shadow-gray-200/40 rounded-[32px] overflow-hidden">
-            <CardHeader className="bg-gray-50/50 border-b border-gray-100/50 p-8 sm:p-10">
+          <Card className="border-none shadow-soft rounded-[32px] overflow-hidden">
+            <CardHeader className="bg-background border-b border-sand-200 p-8 sm:p-10">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary-600 shadow-sm">
+                <div className="w-12 h-12 bg-card rounded-2xl flex items-center justify-center text-primary-600 shadow-sm">
                   <Award className="w-6 h-6" />
                 </div>
                 <div>
-                  <CardTitle className="text-2xl font-black text-gray-900 tracking-tight">Formação e Certificações</CardTitle>
-                  <CardDescription className="text-gray-500 font-medium mt-1">Adicione seus cursos, especializações e números de registro profissional.</CardDescription>
+                  <CardTitle className="text-2xl font-black text-foreground tracking-tight">Formação e Certificações</CardTitle>
+                  <CardDescription className="text-muted-foreground font-medium mt-1">Adicione seus cursos, especializações e números de registro profissional.</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <CardContent className="p-8 sm:p-10 space-y-8">
               <div>
-                <p className="mb-3 text-sm font-semibold text-gray-700">Selecione suas formações e certificações</p>
+                <p className="mb-3 text-sm font-semibold text-foreground/80">Selecione suas formações e certificações</p>
                 <div className="flex flex-wrap gap-2.5">
                   {certificationSuggestions.map((certification) => {
                     const selected = certifications.includes(certification);
@@ -640,7 +640,7 @@ export default function CaregiverProfilePage() {
                           'rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors',
                           selected
                             ? 'border-primary-600 bg-primary-600 text-white shadow-sm'
-                            : 'border-gray-200 bg-white text-gray-700 hover:border-primary-300 hover:bg-primary-50',
+                            : 'border-border bg-card text-foreground/80 hover:border-primary-300 hover:bg-primary-50',
                         )}
                       >
                         {certification}
@@ -653,8 +653,8 @@ export default function CaregiverProfilePage() {
                     className={cn(
                       'rounded-xl border border-dashed px-4 py-2.5 text-sm font-semibold transition-colors',
                       showOtherCertification
-                        ? 'border-gray-700 bg-gray-900 text-white'
-                        : 'border-gray-300 bg-gray-50 text-gray-700 hover:border-gray-500 hover:bg-white',
+                        ? 'border-primary-700 bg-primary-700 text-primary-foreground'
+                        : 'border-input bg-sand-50 text-foreground/80 hover:border-primary-300 hover:bg-card',
                     )}
                   >
                     <Plus className="mr-1.5 inline-block h-4 w-4" />
@@ -667,7 +667,7 @@ export default function CaregiverProfilePage() {
                       type="text"
                       value={newCert}
                       onChange={(event) => setNewCert(event.target.value)}
-                      className="h-12 rounded-xl bg-gray-50 font-medium"
+                      className="h-12 rounded-xl bg-sand-50 font-medium"
                       placeholder="Digite outra formação ou certificação"
                       onKeyDown={(event) => {
                         if (event.key === 'Enter') {
@@ -689,7 +689,7 @@ export default function CaregiverProfilePage() {
                     <Badge
                       key={i}
                       variant="secondary"
-                      className="bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl text-sm font-bold border-none transition-colors group flex items-center gap-2"
+                      className="bg-sand-100 text-foreground/80 hover:bg-sand-200 px-4 py-2 rounded-xl text-sm font-bold border-none transition-colors group flex items-center gap-2"
                     >
                       {cert}
                       <Button
@@ -712,16 +712,16 @@ export default function CaregiverProfilePage() {
                   ? 'border-emerald-200 bg-emerald-50'
                   : verificationStatus === 'rejected'
                     ? 'border-red-200 bg-red-50'
-                    : 'border-blue-100 bg-blue-50',
+                    : 'border-primary-100 bg-primary-50',
               )}>
                 <div className="flex items-start gap-3">
                   <ShieldCheck className={cn(
                     'mt-0.5 h-5 w-5 shrink-0',
-                    verificationStatus === 'approved' ? 'text-emerald-700' : verificationStatus === 'rejected' ? 'text-red-700' : 'text-blue-700',
+                    verificationStatus === 'approved' ? 'text-emerald-700' : verificationStatus === 'rejected' ? 'text-red-700' : 'text-primary-700',
                   )} />
                   <div>
-                    <p className="font-bold text-gray-950">Verificação da formação</p>
-                    <p className="mt-1 text-sm leading-relaxed text-gray-700">
+                    <p className="font-bold text-foreground">Verificação da formação</p>
+                    <p className="mt-1 text-sm leading-relaxed text-foreground/80">
                       {verificationStatus === 'approved'
                         ? 'Sua formação foi aprovada. O selo de formação verificada está liberado no seu perfil público.'
                         : verificationStatus === 'rejected'
@@ -730,18 +730,18 @@ export default function CaregiverProfilePage() {
                             ? 'Seu documento foi enviado e está pendente de análise pela equipe.'
                             : 'Envie um diploma, certificado ou registro profissional para iniciar a análise.'}
                     </p>
-                    <p className="mt-2 text-xs font-bold uppercase tracking-wider text-gray-700">
+                    <p className="mt-2 text-xs font-bold uppercase tracking-wider text-foreground/80">
                       Status: {verificationStatus === 'approved' ? 'Aprovado' : verificationStatus === 'pending' ? 'Em análise' : verificationStatus === 'rejected' ? 'Reprovado' : 'Não enviado'}
                     </p>
                     {verificationReviewNotes && (
-                      <div className="mt-3 rounded-xl border border-white/80 bg-white/70 px-3 py-2 text-sm text-gray-700">
+                      <div className="mt-3 rounded-xl border border-white/80 bg-card/70 px-3 py-2 text-sm text-foreground/80">
                         <span className="font-semibold">Observação da equipe:</span> {verificationReviewNotes}
                       </div>
                     )}
                   </div>
                 </div>
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-blue-100 bg-white px-3 py-2">
+                  <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-primary-100 bg-card px-3 py-2">
                     <input
                       id="professional-verification-file"
                       type="file"
@@ -751,12 +751,12 @@ export default function CaregiverProfilePage() {
                     />
                     <label
                       htmlFor="professional-verification-file"
-                      className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-slate-900 px-3 text-sm font-semibold text-white transition-colors hover:bg-slate-700"
+                      className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-primary-700 px-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-800"
                     >
                       <Upload className="h-4 w-4" />
                       Escolher arquivo
                     </label>
-                    <span className="min-w-0 truncate text-sm text-slate-500">
+                    <span className="min-w-0 truncate text-sm text-muted-foreground">
                       {verificationFile?.name || 'Nenhum arquivo selecionado'}
                     </span>
                   </div>
@@ -769,7 +769,7 @@ export default function CaregiverProfilePage() {
                     {uploadingVerification ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Enviar para análise'}
                   </Button>
                 </div>
-                {!existingId && <p className="mt-2 text-xs text-blue-800">Salve o perfil antes de enviar o documento.</p>}
+                {!existingId && <p className="mt-2 text-xs text-primary-800">Salve o perfil antes de enviar o documento.</p>}
               </div>
             </CardContent>
           </Card>
@@ -791,7 +791,7 @@ export default function CaregiverProfilePage() {
                 {saving ? 'Salvando Alterações...' : 'Salvar Perfil Profissional'}
               </div>
             </Button>
-            <p className="text-center text-gray-400 text-xs font-bold uppercase tracking-widest mt-6 flex items-center justify-center gap-2">
+            <p className="text-center text-muted-foreground text-xs font-bold uppercase tracking-widest mt-6 flex items-center justify-center gap-2">
               <ShieldCheck className="w-4 h-4" />
               Seus dados estão protegidos por criptografia de ponta a ponta.
             </p>

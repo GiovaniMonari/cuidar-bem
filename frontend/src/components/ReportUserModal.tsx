@@ -111,25 +111,25 @@ export function ReportUserModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/55 px-4 backdrop-blur-sm">
-      <div className="w-full max-w-2xl max-h-[90vh] overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl flex flex-col">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 bg-slate-950 px-6 py-5 text-white">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-primary-950/45 px-4 backdrop-blur-sm">
+      <div className="w-full max-w-2xl max-h-[90vh] overflow-hidden rounded-[28px] border border-border bg-card shadow-2xl flex flex-col">
+        <div className="flex items-start justify-between gap-4 border-b border-primary-900/40 bg-primary-900 px-6 py-5 text-primary-foreground">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-slate-100">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground">
               <ShieldAlert className="h-3.5 w-3.5" />
               Segurança
             </div>
             <h3 className="mt-3 text-xl font-semibold">
               Reportar {reportedUserName}
             </h3>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-muted-foreground/60">
               Contexto: {contextLabel}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-white/10 p-2 text-slate-200 transition-colors hover:bg-white/10"
+            className="rounded-full border border-white/10 p-2 text-primary-foreground/80 transition-colors hover:bg-white/10"
           >
             <X className="h-5 w-5" />
           </button>
@@ -150,19 +150,19 @@ export function ReportUserModal({
                   className={`w-full rounded-2xl border px-4 py-3 text-left transition-all ${
                     reason === item.value
                       ? 'border-rose-300 bg-rose-50 shadow-sm'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      : 'border-border bg-card hover:border-input'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-slate-900">{item.label}</p>
-                      <p className="mt-1 text-sm text-slate-500">{item.helper}</p>
+                      <p className="font-semibold text-foreground">{item.label}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{item.helper}</p>
                     </div>
                     <div
                       className={`h-4 w-4 rounded-full border ${
                         reason === item.value
                           ? 'border-rose-500 bg-rose-500'
-                          : 'border-slate-300'
+                          : 'border-input'
                       }`}
                     />
                   </div>
@@ -171,13 +171,13 @@ export function ReportUserModal({
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
+              <label className="mb-2 block text-sm font-medium text-foreground/80">
                 Descrição complementar {requiresDescription ? '(obrigatória)' : '(opcional)'}
               </label>
               <textarea
                 {...register('description')}
                 placeholder="Descreva com objetividade o que aconteceu, incluindo horário, contexto e qualquer detalhe relevante."
-                className={`min-h-[132px] w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm text-slate-700 outline-none transition-all focus:border-primary-400 focus:ring-4 focus:ring-primary-100 ${
+                className={`min-h-[132px] w-full rounded-2xl border border-border px-4 py-3 text-sm text-foreground/80 outline-none transition-all focus:border-primary-400 focus:ring-4 focus:ring-primary-100 ${
                   errors.description ? '!border-red-400 !ring-red-100' : ''
                 }`}
               />
@@ -187,7 +187,7 @@ export function ReportUserModal({
             </div>
 
             {feedback && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+              <div className="rounded-2xl border border-border bg-sand-50 px-4 py-3 text-sm text-foreground/80">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-500" />
                   <span>{feedback}</span>
@@ -196,11 +196,11 @@ export function ReportUserModal({
             )}
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50 px-6 py-5 sm:flex-row sm:items-center sm:justify-end">
+          <div className="flex flex-col gap-3 border-t border-sand-200 bg-sand-50 px-6 py-5 sm:flex-row sm:items-center sm:justify-end">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-2xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-white"
+              className="rounded-2xl border border-border px-4 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:bg-card"
             >
               Cancelar
             </button>

@@ -5,7 +5,7 @@ import { Shield, Lock, Eye, Database, Users, Bell } from 'lucide-react';
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-sand-50">
       {/* Header */}
       <div className="bg-gradient-to-r from-primary-600 to-primary-800 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         <div className="card p-8 lg:p-12 space-y-8">
           {/* Introdução */}
           <section>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed">
               A <strong>CuidarBem</strong> ("nós", "nosso" ou "plataforma") está comprometida com a 
               proteção da privacidade e dos dados pessoais de seus usuários. Esta Política de 
               Privacidade descreve como coletamos, usamos, armazenamos e protegemos suas informações, 
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
               icon: Database,
               title: '1. Dados que Coletamos',
               content: (
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="text-primary-600 mt-1">•</span>
                     <span><strong>Dados de cadastro:</strong> nome, e-mail, telefone, CPF, endereço.</span>
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
               icon: Eye,
               title: '2. Como Usamos Seus Dados',
               content: (
-                <ul className="space-y-2 text-gray-600">
+                <ul className="space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <span className="text-primary-600 mt-1">•</span>
                     <span>Prestar e melhorar nossos serviços de conexão entre clientes e cuidadores.</span>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
               icon: Lock,
               title: '3. Como Protegemos Seus Dados',
               content: (
-                <div className="space-y-3 text-gray-600">
+                <div className="space-y-3 text-muted-foreground">
                   <p>Implementamos medidas técnicas e organizacionais para proteger seus dados:</p>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {[
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
               icon: Users,
               title: '4. Compartilhamento de Dados',
               content: (
-                <div className="text-gray-600 space-y-3">
+                <div className="text-muted-foreground space-y-3">
                   <p>Não vendemos seus dados pessoais. Compartilhamos informações apenas com:</p>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2">
@@ -148,7 +148,7 @@ export default function PrivacyPage() {
               icon: Database,
               title: '5. Retenção de Dados',
               content: (
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   Mantemos seus dados pelo tempo necessário para prestar nossos serviços ou conforme 
                   exigido por lei. Você pode solicitar a exclusão da sua conta a qualquer momento, 
                   sujeito a obrigações legais de retenção (como dados fiscais e contratuais, mantidos 
@@ -160,7 +160,7 @@ export default function PrivacyPage() {
               icon: Shield,
               title: '6. Dados Sensíveis (Saúde)',
               content: (
-                <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-gray-700">
+                <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-foreground/80">
                   <p className="font-semibold text-yellow-800 mb-2">⚠️ Atenção para dados de saúde</p>
                   <p className="text-sm">
                     Alguns dados fornecidos (como tipo de cuidado necessário) podem ser considerados 
@@ -174,7 +174,7 @@ export default function PrivacyPage() {
               icon: Bell,
               title: '7. Seus Direitos (LGPD)',
               content: (
-                <div className="text-gray-600 space-y-3">
+                <div className="text-muted-foreground space-y-3">
                   <p>Como titular dos dados, você tem direito a:</p>
                   <div className="grid sm:grid-cols-2 gap-2">
                     {[
@@ -202,7 +202,7 @@ export default function PrivacyPage() {
             },
           ].map((section, i) => (
             <section key={i}>
-              <h2 className="flex items-center gap-2 text-xl font-bold text-gray-900 mb-4">
+              <h2 className="flex items-center gap-2 text-xl font-bold text-foreground mb-4">
                 <section.icon className="w-5 h-5 text-primary-600" />
                 {section.title}
               </h2>
@@ -212,10 +212,10 @@ export default function PrivacyPage() {
 
           {/* Contato */}
           <section className="bg-primary-50 rounded-xl p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-2">
+            <h2 className="text-lg font-bold text-foreground mb-2">
               Dúvidas sobre privacidade?
             </h2>
-            <p className="text-gray-600 text-sm">
+            <p className="text-muted-foreground text-sm">
               Entre em contato conosco:<br />
               <strong>E-mail:</strong> contato@cuidarbem.services<br />
             </p>

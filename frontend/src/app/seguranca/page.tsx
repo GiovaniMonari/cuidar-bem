@@ -47,7 +47,7 @@ const SECURITY_FEATURES = [
 
 export default function SecurityPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-sand-50">
       <div className="bg-gradient-to-r from-primary-600 to-primary-800 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="bg-white/10 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -70,15 +70,15 @@ export default function SecurityPage() {
               <div className="bg-primary-100 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
                 <feature.icon className="w-6 h-6 text-primary-600" />
               </div>
-              <h3 className="font-bold text-gray-900 mb-2">{feature.title}</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">{feature.desc}</p>
+              <h3 className="font-bold text-foreground mb-2">{feature.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{feature.desc}</p>
             </div>
           ))}
         </div>
 
         {/* Fluxo de proteção de pagamento */}
         <div className="card p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+          <h2 className="text-2xl font-bold text-foreground mb-6 text-center">
             Como Protegemos Seu Dinheiro
           </h2>
           <div className="grid md:grid-cols-4 gap-4">
@@ -87,7 +87,7 @@ export default function SecurityPage() {
                 step: '1',
                 title: 'Agendamento',
                 desc: 'Você agenda o serviço com o cuidador',
-                color: 'bg-blue-500',
+                color: 'bg-primary-500',
               },
               {
                 step: '2',
@@ -114,10 +114,10 @@ export default function SecurityPage() {
                 >
                   {item.step}
                 </div>
-                <h4 className="font-semibold text-gray-900 text-sm mb-1">{item.title}</h4>
-                <p className="text-gray-500 text-xs">{item.desc}</p>
+                <h4 className="font-semibold text-foreground text-sm mb-1">{item.title}</h4>
+                <p className="text-muted-foreground text-xs">{item.desc}</p>
                 {i < 3 && (
-                  <ArrowRight className="w-5 h-5 text-gray-300 mx-auto mt-3 hidden md:block" />
+                  <ArrowRight className="w-5 h-5 text-muted-foreground/50 mx-auto mt-3 hidden md:block" />
                 )}
               </div>
             ))}
@@ -126,7 +126,7 @@ export default function SecurityPage() {
 
         {/* Boas práticas */}
         <div className="card p-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">
+          <h2 className="text-xl font-bold text-foreground mb-4">
             Dicas para Sua Segurança
           </h2>
           <div className="grid md:grid-cols-2 gap-3">
@@ -140,7 +140,7 @@ export default function SecurityPage() {
               'Ative a verificação em duas etapas quando disponível',
               'Mantenha seu navegador e sistema operacional atualizados',
             ].map((tip, i) => (
-              <div key={i} className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+              <div key={i} className="flex items-center gap-2 text-sm text-muted-foreground bg-sand-50 p-3 rounded-lg">
                 <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
                 {tip}
               </div>

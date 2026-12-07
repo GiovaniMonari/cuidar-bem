@@ -8,17 +8,14 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useAuth } from '@/contexts/AuthContext';
 import { registerSchema, type RegisterFormData } from '@/validations/schemas';
 import { maskPhone } from '@/utils/masks';
-import { 
-  User, Mail, Lock, Phone, AlertCircle, Users, 
-  Stethoscope, Loader2, FileText, Shield, 
-  CheckCircle2, ArrowRight,
-  Eye,
-  EyeOff
+import {
+  User, Mail, Lock, Phone, AlertCircle, Users,
+  Stethoscope, Loader2, Shield, ArrowRight, Eye, EyeOff, HeartHandshake
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
@@ -50,7 +47,7 @@ function RegisterForm() {
       phone: '',
       role: defaultRole,
       acceptedTerms: false,
-    }
+    },
   });
 
   const role = watch('role');
@@ -82,70 +79,67 @@ function RegisterForm() {
   };
 
   return (
-    <div className="w-full max-w-[480px]">
-      <div className="text-center mb-8">
-        <div className="flex items-center justify-center mb-2">
-          <img 
-            src="/logo_cuidadores_transparente.png" 
-            alt="Logo CuidarBem" 
-            className="w-24 h-24 object-contain"
-          />
-        </div>
-        <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Criar Conta</h1>
-        <p className="text-gray-500 mt-2 font-medium">Faça parte da nossa rede de cuidado</p>
+    <div className="w-full max-w-[560px]">
+      <div className="text-center lg:text-left mb-8">
+        <Link href="/" className="inline-flex items-center gap-2 mb-6 lg:hidden">
+          <img src="/logo_cuidadores_transparente.png" alt="CuidarBem" className="w-10 h-10 object-contain" />
+          <span className="font-display text-2xl font-semibold text-primary-800">Cuidar<span className="text-primary-600">Bem</span></span>
+        </Link>
+        <p className="text-sm font-semibold text-primary-700 mb-2">Crie sua conta</p>
+        <h1 className="font-display text-3xl sm:text-4xl font-semibold text-foreground tracking-tight">Comece com cuidado</h1>
+        <p className="text-muted-foreground mt-2">Leva poucos minutos para encontrar ou oferecer apoio de qualidade.</p>
       </div>
 
-      <Card className="shadow-xl shadow-primary-500/5 overflow-hidden">
-        <CardContent className="p-8">
+      <Card className="border-sand-200 shadow-soft">
+        <CardContent className="p-6 sm:p-8">
           {serverError && (
             <Alert variant="destructive" className="mb-6 bg-red-50 text-red-900 border-red-100">
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Erro no cadastro</AlertTitle>
+              <AlertTitle>Não foi possível criar a conta</AlertTitle>
               <AlertDescription>{serverError}</AlertDescription>
             </Alert>
           )}
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            {/* Role Selection */}
             <div className="space-y-3">
-              <Label>Eu sou</Label>
-              <div className="grid grid-cols-2 gap-4">
+              <Label className="text-foreground">Como você quer usar o CuidarBem?</Label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setValue('role', 'client', { shouldValidate: true })}
                   className={cn(
-                    "flex flex-col items-center gap-3 p-4 rounded-2xl border-2 transition-all duration-200 group",
+                    'flex items-start gap-3 p-4 rounded-2xl border text-left transition-all',
                     role === 'client'
-                      ? "border-primary-500 bg-primary-50/50 text-primary-700"
-                      : "border-gray-100 hover:border-gray-200 text-gray-500 bg-gray-50/30"
+                      ? 'border-primary-300 bg-primary-50/70 ring-2 ring-primary-100'
+                      : 'border-sand-200 bg-white hover:border-primary-200 hover:bg-sand-50'
                   )}
                 >
-                  <div className={cn(
-                    "w-12 h-12 rounded-full flex items-center justify-center transition-colors",
-                    role === 'client' ? "bg-primary-500 text-white" : "bg-white text-gray-400 border border-gray-100"
-                  )}>
-                    <Users className="w-6 h-6" />
+                  <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center shrink-0', role === 'client' ? 'bg-primary-600 text-white' : 'bg-sand-100 text-muted-foreground')}>
+                    <Users className="w-5 h-5" />
                   </div>
-                  <span className="text-sm font-bold">Busco Cuidador</span>
+                  <div>
+                    <span className="block text-sm font-semibold text-foreground">Busco um cuidador</span>
+                    <span className="block text-xs text-muted-foreground mt-0.5 leading-relaxed">Para mim ou para alguém da família</span>
+                  </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setValue('role', 'caregiver', { shouldValidate: true })}
                   className={cn(
-                    "flex flex-col items-center gap-3 p-4 rounded-2xl border-2 transition-all duration-200 group",
+                    'flex items-start gap-3 p-4 rounded-2xl border text-left transition-all',
                     role === 'caregiver'
-                      ? "border-primary-500 bg-primary-50/50 text-primary-700"
-                      : "border-gray-100 hover:border-gray-200 text-gray-500 bg-gray-50/30"
+                      ? 'border-primary-300 bg-primary-50/70 ring-2 ring-primary-100'
+                      : 'border-sand-200 bg-white hover:border-primary-200 hover:bg-sand-50'
                   )}
                 >
-                  <div className={cn(
-                    "w-12 h-12 rounded-full flex items-center justify-center transition-colors",
-                    role === 'caregiver' ? "bg-primary-500 text-white" : "bg-white text-gray-400 border border-gray-100"
-                  )}>
-                    <Stethoscope className="w-6 h-6" />
+                  <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center shrink-0', role === 'caregiver' ? 'bg-primary-600 text-white' : 'bg-sand-100 text-muted-foreground')}>
+                    <Stethoscope className="w-5 h-5" />
                   </div>
-                  <span className="text-sm font-bold">Sou Cuidador</span>
+                  <div>
+                    <span className="block text-sm font-semibold text-foreground">Sou cuidador(a)</span>
+                    <span className="block text-xs text-muted-foreground mt-0.5 leading-relaxed">Quero oferecer meus serviços</span>
+                  </div>
                 </button>
               </div>
             </div>
@@ -154,172 +148,104 @@ function RegisterForm() {
               <div className="space-y-2">
                 <Label htmlFor="name">Nome completo</Label>
                 <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 z-10" />
-                  <Input
-                    id="name"
-                    {...register('name')}
-                    className={cn("pl-10 h-11", errors.name && "border-red-500 focus-visible:ring-red-100")}
-                    placeholder="Como podemos te chamar?"
-                  />
+                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                  <Input id="name" autoComplete="name" {...register('name')} className={cn('pl-10 h-12', errors.name && 'border-red-400 focus-visible:ring-red-100')} placeholder="Como você gostaria de ser chamado(a)?" />
                 </div>
-                {errors.name && (
-                  <p className="text-xs font-medium text-red-500">{errors.name.message}</p>
-                )}
+                {errors.name && <p className="text-xs font-medium text-red-600">{errors.name.message}</p>}
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 z-10" />
-                  <Input
-                    id="email"
-                    type="email"
-                    {...register('email')}
-                    className={cn("pl-10 h-11", errors.email && "border-red-500 focus-visible:ring-red-100")}
-                    placeholder="seu@email.com"
-                  />
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email">E-mail</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                    <Input id="email" type="email" autoComplete="email" {...register('email')} className={cn('pl-10 h-12', errors.email && 'border-red-400 focus-visible:ring-red-100')} placeholder="seu@email.com" />
+                  </div>
+                  {errors.email && <p className="text-xs font-medium text-red-600">{errors.email.message}</p>}
                 </div>
-                {errors.email && (
-                  <p className="text-xs font-medium text-red-500">{errors.email.message}</p>
-                )}
+
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Telefone</Label>
+                  <div className="relative">
+                    <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                    <Input
+                      id="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      {...register('phone', {
+                        onChange: (e) => {
+                          const masked = maskPhone(e.target.value);
+                          setValue('phone', masked, { shouldValidate: true });
+                        },
+                      })}
+                      className={cn('pl-10 h-12', errors.phone && 'border-red-400 focus-visible:ring-red-100')}
+                      placeholder="(11) 99999-0000"
+                    />
+                  </div>
+                  {errors.phone && <p className="text-xs font-medium text-red-600">{errors.phone.message}</p>}
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="phone">Telefone</Label>
-                <div className="relative">
-                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 z-10" />
-                  <Input
-                    id="phone"
-                    type="tel"
-                    {...register('phone', {
-                      onChange: (e) => {
-                        const masked = maskPhone(e.target.value);
-                        setValue('phone', masked, { shouldValidate: true });
-                      },
-                    })}
-                    className={cn("pl-10 h-11", errors.phone && "border-red-500 focus-visible:ring-red-100")}
-                    placeholder="(11) 99999-0000"
-                  />
-                </div>
-                {errors.phone && (
-                  <p className="text-xs font-medium text-red-500">{errors.phone.message}</p>
-                )}
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="password">Senha</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 z-10" />
-                    <Input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      {...register('password')}
-                      className={cn("pl-10 h-11", errors.password && "border-red-500 focus-visible:ring-red-100")}
-                      placeholder="••••••"
-                    />
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="absolute right-0 top-1/2 -translate-y-1/2 h-8 w-8 p-0"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      {showPassword ? (
-                        <EyeOff className="h-4 w-4" />
-                      ) : (
-                        <Eye className="h-4 w-4" />
-                      )}
-                    </Button>
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                    <Input id="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" {...register('password')} className={cn('pl-10 pr-11 h-12', errors.password && 'border-red-400 focus-visible:ring-red-100')} placeholder="Crie uma senha" />
+                    <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-sand-100" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}>
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
                   </div>
+                  {errors.password && <p className="text-xs font-medium text-red-600">{errors.password.message}</p>}
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="confirmPassword">Confirmar</Label>
+                  <Label htmlFor="confirmPassword">Confirmar senha</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 z-10" />
-                    <Input
-                      id="confirmPassword"
-                      type={showPassword ? 'text' : 'password'}
-                      {...register('confirmPassword')}
-                      className={cn("pl-10 h-11", errors.confirmPassword && "border-red-500 focus-visible:ring-red-100")}
-                      placeholder="••••••"
-                    />
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="absolute right-0 top-1/2 -translate-y-1/2 h-8 w-8 p-0"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      {showPassword ? (
-                        <EyeOff className="h-4 w-4" />
-                      ) : (
-                        <Eye className="h-4 w-4" />
-                      )}
-                    </Button>
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                    <Input id="confirmPassword" type={showPassword ? 'text' : 'password'} autoComplete="new-password" {...register('confirmPassword')} className={cn('pl-10 h-12', errors.confirmPassword && 'border-red-400 focus-visible:ring-red-100')} placeholder="Repita a senha" />
                   </div>
+                  {errors.confirmPassword && <p className="text-xs font-medium text-red-600">{errors.confirmPassword.message}</p>}
                 </div>
-                {(errors.password || errors.confirmPassword) && (
-                  <p className="text-xs font-medium text-red-500 col-span-2">
-                    {errors.password?.message || errors.confirmPassword?.message}
-                  </p>
-                )}
               </div>
             </div>
 
-            <div className="space-y-4 pt-2">
-              <div className="flex items-start gap-3 bg-gray-50/50 p-4 rounded-2xl border border-gray-100">
+            <div className="space-y-4 pt-1">
+              <div className="flex items-start gap-3 rounded-2xl border border-sand-200 bg-sand-50/70 p-4">
                 <Checkbox
                   id="terms"
                   checked={acceptedTerms}
                   onCheckedChange={(checked) => setValue('acceptedTerms', checked as boolean, { shouldValidate: true })}
-                  className="mt-1"
+                  className="mt-0.5"
                 />
-                <div className="grid gap-1.5 leading-none">
-                  <label htmlFor="terms" className="text-sm font-medium text-gray-600 leading-relaxed cursor-pointer">
+                <div className="space-y-2">
+                  <label htmlFor="terms" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
                     Li e aceito os{' '}
-                    <Link href="/termos" target="_blank" className="text-primary-600 font-bold hover:underline">Termos de Uso</Link>
+                    <Link href="/termos" target="_blank" className="text-primary-700 font-semibold hover:underline">Termos de Uso</Link>
                     {' '}e a{' '}
-                    <Link href="/privacidade" target="_blank" className="text-primary-600 font-bold hover:underline">Política de Privacidade</Link>.
+                    <Link href="/privacidade" target="_blank" className="text-primary-700 font-semibold hover:underline">Política de Privacidade</Link>.
                   </label>
-                  {errors.acceptedTerms && (
-                    <p className="text-xs font-medium text-red-500">{errors.acceptedTerms.message}</p>
-                  )}
-                  <div className="flex items-center gap-2 mt-2 text-[10px] uppercase tracking-wider font-bold text-gray-400">
-                    <Shield className="w-3 h-3" />
-                    Seus dados estão seguros (LGPD)
+                  {errors.acceptedTerms && <p className="text-xs font-medium text-red-600">{errors.acceptedTerms.message}</p>}
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Shield className="w-3.5 h-3.5 text-primary-600" />
+                    <span>Seus dados são tratados com segurança e conforme a LGPD.</span>
                   </div>
                 </div>
               </div>
 
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full h-12 text-base font-bold shadow-lg shadow-primary-500/10 group"
-              >
+              <Button type="submit" disabled={loading} className="w-full h-12 text-[15px] font-semibold">
                 {loading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Processando...
-                  </>
+                  <><Loader2 className="h-4 w-4 animate-spin" /> Criando sua conta...</>
                 ) : (
-                  <>
-                    Criar Minha Conta
-                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </>
+                  <>Criar minha conta <ArrowRight className="w-4 h-4" /></>
                 )}
               </Button>
             </div>
           </form>
 
-          <div className="mt-8 text-center pt-6 border-t border-gray-50">
-            <p className="text-sm text-gray-500">
-              Já possui uma conta?{' '}
-              <Link href="/login" className="text-primary-600 font-bold hover:underline">
-                Faça login aqui
-              </Link>
-            </p>
-          </div>
+          <p className="mt-7 text-center text-sm text-muted-foreground">
+            Já tem uma conta?{' '}
+            <Link href="/login" className="text-primary-700 font-semibold hover:underline">Entrar</Link>
+          </p>
         </CardContent>
       </Card>
     </div>
@@ -328,17 +254,43 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-primary-50 via-white to-accent-50/30">
-      <Suspense
-        fallback={
-          <div className="flex flex-col items-center justify-center gap-4">
-            <Loader2 className="w-10 h-10 text-primary-600 animate-spin" />
-            <p className="text-gray-500 font-medium animate-pulse">Carregando formulário...</p>
+    <div className="min-h-[calc(100vh-72px)] bg-background px-4 py-10 sm:py-14">
+      <div className="mx-auto w-full max-w-6xl grid lg:grid-cols-2 gap-10 items-start">
+        <div className="hidden lg:block px-6 pt-8 sticky top-28">
+          <span className="section-eyebrow bg-white text-primary-700 border border-primary-100 mb-6">
+            <HeartHandshake className="w-3.5 h-3.5" /> Comunidade de cuidado
+          </span>
+          <h2 className="font-display text-4xl xl:text-5xl font-semibold text-foreground tracking-tight leading-[1.1] text-balance">
+            Cuidado de confiança começa por uma <span className="text-primary-600">boa conexão</span>.
+          </h2>
+          <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-lg">
+            Seja para encontrar apoio para quem você ama ou para oferecer seu trabalho como cuidador, o CuidarBem foi feito para aproximar pessoas com respeito e segurança.
+          </p>
+          <div className="mt-10 grid gap-4 max-w-md">
+            {[
+              { title: 'Para famílias', desc: 'Encontre profissionais com transparência e avaliações reais.' },
+              { title: 'Para cuidadores', desc: 'Mostre seu trabalho e receba oportunidades com mais visibilidade.' },
+            ].map((item) => (
+              <div key={item.title} className="bg-white/70 border border-sand-200 rounded-2xl p-5">
+                <p className="font-semibold text-foreground">{item.title}</p>
+                <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
-        }
-      >
-        <RegisterForm />
-      </Suspense>
+        </div>
+        <div className="flex justify-center lg:justify-end">
+          <Suspense
+            fallback={
+              <div className="flex flex-col items-center justify-center gap-4 py-24">
+                <Loader2 className="w-8 h-8 text-primary-600 animate-spin" />
+                <p className="text-muted-foreground font-medium">Carregando formulário...</p>
+              </div>
+            }
+          >
+            <RegisterForm />
+          </Suspense>
+        </div>
+      </div>
     </div>
   );
 }

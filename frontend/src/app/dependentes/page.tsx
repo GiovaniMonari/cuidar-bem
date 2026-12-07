@@ -26,15 +26,15 @@ const blankForm: DependentForm = { name: '', age: '', conditions: [], notes: '' 
 
 function ConditionCheckboxes({ values, onChange }: { values: string[]; onChange: (values: string[]) => void }) {
   return (
-    <div className="space-y-2 rounded-lg border border-gray-200 bg-white p-3">
-      <p className="text-sm font-medium text-gray-700">Condições ou transtornos</p>
+    <div className="space-y-2 rounded-lg border border-border bg-card p-3">
+      <p className="text-sm font-medium text-foreground/80">Condições ou transtornos</p>
       {conditionOptions.map((option) => (
-        <label key={option.value} className="flex items-center gap-2 text-sm text-gray-700">
+        <label key={option.value} className="flex items-center gap-2 text-sm text-foreground/80">
           <input
             type="checkbox"
             checked={values.includes(option.value)}
             onChange={(event) => onChange(event.target.checked ? [...values, option.value] : values.filter((value) => value !== option.value))}
-            className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+            className="h-4 w-4 rounded border-input text-primary-600 focus:ring-primary-500"
           />
           {option.label}
         </label>
@@ -169,16 +169,16 @@ export default function DependentsPage() {
   };
 
   if (authLoading || loading) {
-    return <main className="min-h-screen bg-gray-50 px-4 py-12"><div className="max-w-5xl mx-auto h-40 animate-pulse rounded-2xl bg-white" /></main>;
+    return <main className="min-h-screen bg-sand-50 px-4 py-12"><div className="max-w-5xl mx-auto h-40 animate-pulse rounded-2xl bg-card" /></main>;
   }
 
   return (
-    <main className="min-h-screen bg-gray-50/70 px-4 py-10 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-sand-50/70 px-4 py-10 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-8">
         <header>
           <div className="flex items-center gap-3 text-primary-700 mb-2"><Users className="w-6 h-6" /><span className="text-sm font-semibold uppercase tracking-wide">Minha família</span></div>
-          <h1 className="text-3xl font-bold text-gray-900">Dependentes</h1>
-          <p className="text-gray-600 mt-2">Cadastre as pessoas que recebem atendimento para agilizar suas próximas solicitações.</p>
+          <h1 className="text-3xl font-bold text-foreground">Dependentes</h1>
+          <p className="text-muted-foreground mt-2">Cadastre as pessoas que recebem atendimento para agilizar suas próximas solicitações.</p>
         </header>
 
         <Card className="shadow-sm bg-primary-50/40">
@@ -187,13 +187,13 @@ export default function DependentsPage() {
               <UserRound className="w-5 h-5 text-primary-600" />
               Meu perfil de paciente
             </CardTitle>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               Configure seus dados para solicitar atendimento para você com mais rapidez.
             </p>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleProfileSubmit} className="grid gap-4 md:grid-cols-2">
-              <div><Label htmlFor="profile-name">Nome</Label><Input id="profile-name" value={user?.name || profileForm.name} readOnly className="bg-gray-100" /><p className="mt-1 text-xs text-gray-500">Usamos o nome da sua conta para identificar seu perfil de paciente.</p></div>
+              <div><Label htmlFor="profile-name">Nome</Label><Input id="profile-name" value={user?.name || profileForm.name} readOnly className="bg-sand-100" /><p className="mt-1 text-xs text-muted-foreground">Usamos o nome da sua conta para identificar seu perfil de paciente.</p></div>
               <div><Label htmlFor="profile-age">Idade</Label><Input id="profile-age" type="number" min="0" max="130" value={profileForm.age} onChange={(event) => updateProfileField('age', event.target.value)} placeholder="Sua idade" /></div>
               <ConditionCheckboxes values={profileForm.conditions} onChange={(conditions) => setProfileForm((current) => ({ ...current, conditions }))} />
               <div><Label htmlFor="profile-notes">Informações importantes</Label><Textarea id="profile-notes" rows={2} value={profileForm.notes} onChange={(event) => updateProfileField('notes', event.target.value)} placeholder="Rotina, necessidades e observações" /></div>
@@ -207,13 +207,13 @@ export default function DependentsPage() {
             <CardHeader><CardTitle className="flex items-center gap-2"><UserRound className="w-5 h-5 text-primary-600" />Pessoas cadastradas</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               {dependents.length === 0 ? (
-                <div className="border border-dashed border-gray-300 rounded-xl p-8 text-center text-gray-500">Nenhum dependente cadastrado ainda.</div>
+                <div className="border border-dashed border-input rounded-xl p-8 text-center text-muted-foreground">Nenhum dependente cadastrado ainda.</div>
               ) : dependents.map((dependent) => (
-                <div key={dependent._id} className="flex items-start justify-between gap-4 rounded-xl border border-gray-200 p-4">
+                <div key={dependent._id} className="flex items-start justify-between gap-4 rounded-xl border border-border p-4">
                   <div>
-                    <p className="font-semibold text-gray-900">{dependent.name}</p>
-                    <p className="text-sm text-gray-600">{dependent.age} anos{(dependent.conditions?.join(', ') || dependent.disorder) ? ` • ${dependent.conditions?.join(', ') || dependent.disorder}` : ''}</p>
-                    {dependent.notes && <p className="text-sm text-gray-500 mt-1">{dependent.notes}</p>}
+                    <p className="font-semibold text-foreground">{dependent.name}</p>
+                    <p className="text-sm text-muted-foreground">{dependent.age} anos{(dependent.conditions?.join(', ') || dependent.disorder) ? ` • ${dependent.conditions?.join(', ') || dependent.disorder}` : ''}</p>
+                    {dependent.notes && <p className="text-sm text-muted-foreground mt-1">{dependent.notes}</p>}
                   </div>
                   <div className="flex gap-1">
                     <Button type="button" variant="ghost" size="icon" title="Editar dependente" onClick={() => editDependent(dependent)}><Pencil /></Button>

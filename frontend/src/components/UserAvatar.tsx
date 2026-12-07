@@ -8,14 +8,16 @@ interface Props {
 }
 
 export function UserAvatar({ name, avatar, size = 40, className = '' }: Props) {
+  const initial = name?.trim()?.charAt(0)?.toUpperCase() || '?';
+
   if (avatar) {
     return (
       <img
         src={avatar}
-        alt={name || 'Avatar'}
+        alt={name ? `Foto de ${name}` : 'Avatar'}
         width={size}
         height={size}
-        className={`rounded-full object-cover border border-gray-200 ${className}`}
+        className={`rounded-full object-cover ring-2 ring-white bg-sand-100 ${className}`}
         style={{ width: size, height: size }}
       />
     );
@@ -23,10 +25,11 @@ export function UserAvatar({ name, avatar, size = 40, className = '' }: Props) {
 
   return (
     <div
-      className={`rounded-full bg-gradient-to-br from-primary-400 to-primary-600 text-white font-bold flex items-center justify-center ${className}`}
-      style={{ width: size, height: size }}
+      className={`rounded-full bg-primary-100 text-primary-700 font-semibold flex items-center justify-center ring-2 ring-white ${className}`}
+      style={{ width: size, height: size, fontSize: Math.max(12, size * 0.38) }}
+      aria-label={name ? `Avatar de ${name}` : 'Avatar'}
     >
-      {name?.charAt(0)?.toUpperCase() || '?'}
+      {initial}
     </div>
   );
 }

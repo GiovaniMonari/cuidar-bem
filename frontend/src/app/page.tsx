@@ -18,7 +18,6 @@ import {
   Accessibility,
   HeartIcon,
   Award,
-  Loader2,
   ChevronRight,
   LayoutDashboard,
   CalendarCheck,
@@ -41,376 +40,188 @@ import {
   Smartphone,
   Download,
   WifiOff,
+  MapPin,
+  HeartHandshake,
+  Shield,
+  Calendar,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { UserAvatar } from '@/components/UserAvatar';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { buttonVariants } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
 import { CaregiverCard } from '@/components/CaregiverCard';
 import { useFavorites } from './hooks/useFavorites';
 
 const SERVICES = [
   {
     icon: HeartIcon,
-    title: 'Cuidado de Idosos',
-    desc: 'Acompanhamento diário, auxílio em atividades e companhia para idosos.',
-    color: 'from-blue-500 to-blue-600',
+    title: 'Cuidado de idosos',
+    desc: 'Acompanhamento diário, apoio nas rotinas e companhia com carinho.',
     specialty: 'cuidado_idosos',
+    tint: 'bg-primary-50 text-primary-700 border-primary-100',
   },
   {
     icon: Accessibility,
     title: 'Cuidado PcD',
-    desc: 'Suporte especializado para pessoas com deficiência física ou intelectual.',
-    color: 'from-purple-500 to-purple-600',
+    desc: 'Suporte respeitoso e especializado para pessoas com deficiência.',
     specialty: 'cuidado_deficiencia',
+    tint: 'bg-accent-50 text-accent-700 border-accent-100',
   },
   {
     icon: Stethoscope,
     title: 'Enfermagem',
-    desc: 'Profissionais de enfermagem para cuidados médicos domiciliares.',
-    color: 'from-green-500 to-green-600',
+    desc: 'Profissionais de enfermagem para cuidados domiciliares com segurança.',
     specialty: 'enfermagem',
+    tint: 'bg-primary-50 text-primary-700 border-primary-100',
   },
   {
     icon: Clock,
     title: 'Acompanhamento',
-    desc: 'Companhia e acompanhamento em consultas, passeios e atividades.',
-    color: 'from-orange-500 to-orange-600',
+    desc: 'Presença em consultas, passeios e momentos importantes do dia a dia.',
     specialty: 'companhia',
+    tint: 'bg-accent-50 text-accent-600 border-accent-100',
   },
 ];
 
-// ─── Hero: visitante não autenticado ─────────────────────────────────────────
-function HeroGuest() {
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = 'center',
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: 'center' | 'left';
+}) {
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
-        <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight mb-8">
-            O cuidado que quem{' '}
-            <br className="hidden sm:block" />
-            você ama{' '}
-            <span className="relative inline-block">
-              <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-accent-300 to-accent-400">
-                merece
-              </span>
-              <svg
-                className="absolute -bottom-2 left-0 w-full"
-                viewBox="0 0 200 12"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M2 8.5C50 2.5 150 2.5 198 8.5"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  className="text-accent-400/40"
-                />
-              </svg>
-            </span>
-          </h1>
-
-          <p className="text-lg sm:text-xl text-white/60 mb-12 max-w-2xl leading-relaxed font-light">
-            Conectamos famílias a cuidadores qualificados e verificados.
-            Encontre profissionais preparados para oferecer atenção, segurança e
-            carinho — com a confiança que você precisa.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-4 mb-16">
-            <Link
-              href="/cuidadores"
-              className={cn(
-                buttonVariants({ variant: "default", size: "lg" }),
-                "!px-10 !py-7 text-lg font-bold shadow-xl shadow-primary-500/20 hover:scale-105 transition-all"
-              )}
-            >
-              <Search className="w-5 h-5 mr-2" />
-              Encontrar Cuidador
-            </Link>
-            <Link
-              href="/registro?role=caregiver"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "bg-white/5 backdrop-blur-md text-white border-white/20 !px-10 !py-7 text-lg font-bold hover:bg-white/10 hover:text-white transition-all"
-              )}
-            >
-              Quero Cuidar
-              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          <HeroTrustPillars />
-        </div>
-      </div>
-
-    </section>
-  );
-}
-
-// ─── Hero: cliente autenticado ────────────────────────────────────────────────
-function HeroClient({ user }: { user: NonNullable<ReturnType<typeof useAuth>['user']> }) {
-  const firstName = user.name?.split(' ')[0] ?? 'você';
-
-  const steps = [
-    {
-      step: '1',
-      title: 'Busque e filtre',
-      desc: 'Use os filtros de especialidade, localização e avaliação para encontrar o profissional certo.',
-      icon: Search,
-    },
-    {
-      step: '2',
-      title: 'Analise o perfil',
-      desc: 'Leia avaliações reais de outros clientes, veja certificações e experiência do cuidador.',
-      icon: Users,
-    },
-    {
-      step: '3',
-      title: 'Agende com segurança',
-      desc: 'Entre em contato pelo app e agende. Todo histórico fica registrado na sua agenda.',
-      icon: CheckCircle2,
-    },
-  ];
-
-  return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 w-full">
-        {/* Greeting row */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 mb-14">
-          <div className="flex-1 max-w-xl">
-            <div className="flex items-center gap-3 mb-6">
-              <UserAvatar
-                name={user.name}
-                avatar={user.avatar}
-                size={56}
-                className="rounded-2xl border-2 border-white/20 shadow-xl"
-              />
-              <div>
-                <div className="inline-flex items-center gap-1.5 bg-accent-500/20 border border-accent-400/30 text-accent-300 px-3 py-1 rounded-full text-xs font-semibold mb-1">
-                  <Sparkles className="w-3 h-3" />
-                  Bem-vindo de volta
-                </div>
-                <p className="text-white/50 text-sm">Cliente verificado</p>
-              </div>
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight mb-5">
-              Olá, {firstName}!
-            </h1>
-
-            <p className="text-white/60 text-lg leading-relaxed font-light">
-              Pronto para encontrar o cuidado ideal hoje? Explore nossos
-              profissionais verificados ou acompanhe seus agendamentos ativos.
-            </p>
-          </div>
-        </div>
-
-        {/* How-to steps */}
-        <div className="border-t border-white/10 pt-10">
-          <p className="text-white/50 text-sm font-semibold uppercase tracking-widest mb-6">
-            Como agendar um atendimento
-          </p>
-          <div className="grid sm:grid-cols-3 gap-4">
-            {steps.map((item, i) => (
-              <div
-                key={i}
-                className="bg-white/[0.06] border border-white/[0.1] rounded-2xl px-5 py-5 flex items-start gap-4 hover:bg-white/[0.1] transition-colors"
-              >
-                <div className="relative flex-shrink-0">
-                  <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center">
-                    <item.icon className="w-5 h-5 text-accent-300" />
-                  </div>
-                  <div className="absolute -top-1.5 -right-1.5 bg-accent-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold">
-                    {item.step}
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white text-sm mb-1">{item.title}</h3>
-                  <p className="text-white/50 text-xs leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Hero: cuidador autenticado ───────────────────────────────────────────────
-function HeroCaregiver({ user }: { user: NonNullable<ReturnType<typeof useAuth>['user']> }) {
-  const firstName = user.name?.split(' ')[0] ?? 'você';
-
-  const stats = [
-    { icon: TrendingUp, label: 'Perfil ativo', value: 'Online' },
-    { icon: BadgeCheck, label: 'Verificado', value: 'Sim' },
-    { icon: Bell, label: 'Notificações por e-mail', value: 'Ativas' },
-  ];
-
-  return (
-    <section className="relative min-h-[75vh] flex items-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 w-full">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12">
-          <div className="flex-1 max-w-xl">
-            <div className="flex items-center gap-3 mb-6">
-              <UserAvatar
-                name={user.name}
-                avatar={user.avatar}
-                size={56}
-                className="rounded-2xl border-2 border-accent-400/40 shadow-xl"
-              />
-              <div>
-                <div className="inline-flex items-center gap-1.5 bg-accent-500/25 border border-accent-400/40 text-accent-200 px-3 py-1 rounded-full text-xs font-semibold mb-1">
-                  <Heart className="w-3 h-3 fill-current" />
-                  Cuidador Profissional
-                </div>
-                <p className="text-white/50 text-sm">Perfil verificado ✓</p>
-              </div>
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight mb-5">
-              Pronto para{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-300 to-accent-400">
-                cuidar,
-              </span>
-              <br />
-              {firstName}?
-            </h1>
-
-            <p className="text-white/60 text-lg leading-relaxed mb-8 font-light">
-              Gerencie seus atendimentos, atualize sua disponibilidade e
-              fortaleça sua reputação. Seu trabalho transforma vidas.
-            </p>
-
-            <div className="flex items-center gap-4 mb-8">
-              {stats.map((stat, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-2 bg-white/[0.06] border border-white/[0.08] rounded-xl px-3 py-2"
-                >
-                  <stat.icon className="w-4 h-4 text-accent-300" />
-                  <div>
-                    <p className="text-white text-xs font-semibold leading-none">
-                      {stat.value}
-                    </p>
-                    <p className="text-white/40 text-[10px]">{stat.label}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-  );
-}
-
-function HeroTrustPillars() {
-  const pillars = [
-    {
-      icon: <Heart className="w-5 h-5" />,
-      title: 'Cuidado humanizado',
-      desc: 'Profissionais com empatia e preparo',
-    },
-    {
-      icon: <Clock className="w-5 h-5" />,
-      title: 'Flexibilidade total',
-      desc: 'Horários que se adaptam à sua rotina',
-    },
-  ];
-
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 sm:divide-x sm:divide-white/[0.08] w-full max-w-3xl">
-      {pillars.map((item, i) => (
-        <div key={i} className="flex flex-col items-center text-center px-6 py-2">
-          <div className="w-10 h-10 rounded-xl bg-accent-500/10 border border-accent-400/20 flex items-center justify-center text-accent-300 mb-3">
-            {item.icon}
-          </div>
-          <span className="text-white font-semibold text-sm mb-1">{item.title}</span>
-          <span className="text-white/40 text-xs leading-relaxed">{item.desc}</span>
-        </div>
-      ))}
+    <div className={cn('mb-12', align === 'center' ? 'text-center max-w-2xl mx-auto' : 'max-w-2xl')}>
+      {eyebrow && (
+        <span className="section-eyebrow bg-primary-50 text-primary-700 border border-primary-100 mb-4">
+          {eyebrow}
+        </span>
+      )}
+      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-foreground tracking-tight text-balance">
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-4 text-[17px] text-muted-foreground leading-relaxed text-balance">{description}</p>
+      )}
     </div>
   );
 }
 
-function PWAInfoSection() {
-  const [isInstalled, setIsInstalled] = useState(false);
-
-  useEffect(() => {
-    const isStandalone =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-
-    if (isStandalone) {
-      setIsInstalled(true);
-    }
-  }, []);
-
-  if (isInstalled) {
-    return null;
-  }
-
-  const benefits = [
-    {
-      icon: Smartphone,
-      title: 'Instale no celular',
-      desc: 'Adicione o CuidarBem à tela inicial e acesse tudo com um toque.',
-    },
-    {
-      icon: Download,
-      title: 'Experiência de app',
-      desc: 'Abra em tela cheia, com navegação mais rápida e visual próprio.',
-    },
-    {
-      icon: WifiOff,
-      title: 'Mais preparado offline',
-      desc: 'Se a conexão cair, mostramos uma tela de orientação para voltar rápido.',
-    },
-  ];
-
+/* ─── Hero: visitante ─── */
+function HeroGuest() {
   return (
-    <section className="relative z-10 -mt-10 pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-primary-100 bg-white p-6 lg:p-8 shadow-2xl shadow-primary-900/10">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 bg-accent-100 text-accent-700 px-3 py-1 rounded-full text-sm font-semibold mb-4">
-                <Sparkles className="w-4 h-4" />
-                Novidade no CuidarBem
-              </div>
-              <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-3">
-                Agora você pode instalar o site como app no celular
-              </h2>
-              <p className="text-gray-500 leading-relaxed">
-                No Android, toque em “Instalar app” quando o aviso aparecer. No iPhone,
-                abra o menu de compartilhar e escolha “Adicionar à Tela de Início”.
-              </p>
+    <section className="relative overflow-hidden bg-background">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full bg-primary-100/70 blur-3xl" />
+        <div className="absolute top-1/2 -left-32 w-[420px] h-[420px] rounded-full bg-accent-100/60 blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-[260px] h-[260px] rounded-full bg-primary-200/40 blur-2xl" />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="lg:col-span-7">
+            <span className="section-eyebrow bg-white text-primary-700 border border-primary-100 shadow-sm mb-6">
+              <HeartHandshake className="w-3.5 h-3.5" />
+              Cuidado humano, perto de você
+            </span>
+
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold text-foreground leading-[1.1] tracking-tight text-balance">
+              O cuidado que quem você ama{' '}
+              <span className="text-primary-600 relative">
+                merece
+                <svg className="absolute -bottom-1 left-0 w-full h-3 text-accent-200" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M2 9C40 4 120 2 198 8" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+                </svg>
+              </span>
+              .
+            </h1>
+
+            <p className="mt-6 text-lg sm:text-[1.15rem] text-muted-foreground leading-relaxed max-w-2xl">
+              Encontre cuidadores qualificados e verificados para idosos e pessoas com deficiência. Mais segurança para a família e mais acolhimento no dia a dia.
+            </p>
+
+            <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Link
+                href="/cuidadores"
+                className={cn(buttonVariants({ size: 'lg' }), 'h-12 px-7 text-[15px]')}
+              >
+                <Search className="w-[18px] h-[18px]" />
+                Encontrar cuidador
+              </Link>
+              <Link
+                href="/registro?role=caregiver"
+                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 px-7 text-[15px] bg-white/70')}
+              >
+                Quero oferecer cuidado
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
 
-            <div className="grid sm:grid-cols-3 lg:min-w-[560px] gap-3">
-              {benefits.map((benefit) => (
-                <div
-                  key={benefit.title}
-                  className="rounded-2xl bg-gradient-to-b from-primary-50 to-white border border-primary-100 p-4"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center mb-3">
-                    <benefit.icon className="w-5 h-5" />
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center"><ShieldCheck className="w-3.5 h-3.5" /></span>
+                Perfis verificados
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center"><Heart className="w-3.5 h-3.5" /></span>
+                Cuidado humanizado
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center"><Clock className="w-3.5 h-3.5" /></span>
+                No seu ritmo
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto max-w-[520px]">
+              <div className="absolute -inset-4 bg-white/60 rounded-[2rem] rotate-2 border border-white shadow-soft" aria-hidden="true" />
+              <div className="relative bg-white rounded-[1.75rem] border border-sand-200 shadow-lift p-6 sm:p-8">
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <p className="text-sm font-semibold text-primary-700">Comece com tranquilidade</p>
+                    <p className="text-xs text-muted-foreground mt-1">Três passos simples para encontrar apoio</p>
                   </div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1">{benefit.title}</h3>
-                  <p className="text-gray-500 text-xs leading-relaxed">{benefit.desc}</p>
+                  <div className="w-11 h-11 rounded-2xl bg-accent-50 text-accent-500 flex items-center justify-center">
+                    <Heart className="w-5 h-5 fill-accent-200" />
+                  </div>
                 </div>
-              ))}
+
+                <div className="space-y-4">
+                  {[
+                    { icon: Search, title: 'Busque por especialidade', desc: 'Filtre por cidade, avaliação e tipo de cuidado.', color: 'bg-primary-50 text-primary-700' },
+                    { icon: Users, title: 'Conheça o profissional', desc: 'Veja experiência, avaliações e perfil completo.', color: 'bg-sand-100 text-primary-800' },
+                    { icon: CalendarCheck, title: 'Agende com segurança', desc: 'Combine o atendimento e acompanhe pela agenda.', color: 'bg-accent-50 text-accent-600' },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-4 p-4 rounded-2xl bg-sand-50 border border-sand-200">
+                      <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center shrink-0', item.color)}>
+                        <item.icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="font-semibold text-foreground text-[15px]">{item.title}</p>
+                        <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-sand-200 flex items-center justify-between gap-4">
+                  <div className="flex -space-x-2">
+                    {['M', 'A', 'J', 'C'].map((letter, i) => (
+                      <div key={i} className="w-9 h-9 rounded-full bg-primary-100 text-primary-700 border-2 border-white flex items-center justify-center text-xs font-bold">
+                        {letter}
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    Famílias encontrando cuidado com <span className="font-semibold text-foreground">confiança</span>
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -419,68 +230,56 @@ function PWAInfoSection() {
   );
 }
 
-// ─── Hero dinâmico ────────────────────────────────────────────────────────────
-function DynamicHero() {
-  const { user, isAuthenticated } = useAuth();
-  if (!isAuthenticated || !user) return <HeroGuest />;
-  if (user.role === 'caregiver') return <HeroCaregiver user={user} />;
-  return <HeroClient user={user} />;
-}
-
-// ══════════════════════════════════════════════════════════════════════════════
-// SEÇÕES PARA VISITANTES / CLIENTES
-// ══════════════════════════════════════════════════════════════════════════════
-
-function ServicesSection() {
+/* ─── Hero: cliente ─── */
+function HeroClient({ user }: { user: NonNullable<ReturnType<typeof useAuth>['user']> }) {
+  const firstName = user.name?.split(' ')[0] ?? 'você';
   return (
-    <section className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Serviços Especializados
-          </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg">
-            Profissionais qualificados para diferentes necessidades de cuidado
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES.map((service, i) => (
-            <Link
-              key={i}
-              href={`/cuidadores?specialty=${service.specialty}`}
-              className="card-hover p-6 text-center group cursor-pointer"
-            >
-              <div
-                className={`bg-gradient-to-br ${service.color} w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform`}
-              >
-                <service.icon className="w-8 h-8 text-white" />
+    <section className="relative overflow-hidden bg-background border-b border-sand-200">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-20 right-0 w-[420px] h-[420px] rounded-full bg-primary-100/60 blur-3xl" />
+        <div className="absolute bottom-0 left-10 w-[260px] h-[260px] rounded-full bg-accent-100/50 blur-3xl" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-4 mb-6">
+              <UserAvatar name={user.name} avatar={user.avatar} size={60} className="rounded-2xl shadow-soft" />
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700 bg-primary-50 border border-primary-100 px-3 py-1 rounded-full">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Bem-vindo(a) de volta
+                </span>
+                <p className="text-sm text-muted-foreground mt-1.5">Que bom ter você por aqui, {firstName}.</p>
               </div>
-              <h3 className="font-bold text-lg text-gray-900 mb-2">{service.title}</h3>
-              <p className="text-gray-500 text-sm leading-relaxed mb-3">{service.desc}</p>
-              <span className="inline-flex items-center gap-1 text-primary-600 text-sm font-semibold group-hover:gap-2 transition-all">
-                Ver cuidadores
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <p className="text-gray-500 mb-4">Outras especialidades disponíveis:</p>
-          <div className="flex flex-wrap justify-center gap-2">
+            </div>
+            <h1 className="font-display text-4xl sm:text-5xl font-semibold text-foreground tracking-tight leading-[1.1] text-balance">
+              Olá, {firstName}. <span className="text-primary-600">Quem precisa de cuidado hoje?</span>
+            </h1>
+            <p className="mt-4 text-lg text-muted-foreground leading-relaxed max-w-xl">
+              Encontre um profissional de confiança ou acompanhe seus agendamentos com tranquilidade.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/cuidadores" className={cn(buttonVariants({ size: 'lg' }), 'h-12 px-6')}>
+                <Search className="w-4 h-4" /> Buscar cuidadores
+              </Link>
+              <Link href="/agenda" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 px-6 bg-white/70')}>
+                <Calendar className="w-4 h-4" /> Minha agenda
+              </Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3 w-full lg:w-auto">
             {[
-              { label: 'Fisioterapia', key: 'fisioterapia' },
-              { label: 'Medicação', key: 'medicacao' },
-              { label: 'Higiene Pessoal', key: 'higiene_pessoal' },
-              { label: 'Mobilidade', key: 'mobilidade' },
-            ].map((item) => (
-              <Link
-                key={item.key}
-                href={`/cuidadores?specialty=${item.key}`}
-                className="px-4 py-2 bg-gray-100 hover:bg-primary-100 hover:text-primary-700 rounded-full text-sm font-medium text-gray-600 transition-colors"
-              >
-                {item.label}
+              { href: '/cuidadores', icon: Search, label: 'Buscar', desc: 'Encontrar profissional' },
+              { href: '/favoritos', icon: Heart, label: 'Favoritos', desc: 'Cuidadores salvos' },
+              { href: '/chat', icon: MessageSquare, label: 'Mensagens', desc: 'Conversas ativas' },
+              { href: '/dependentes', icon: Users, label: 'Dependentes', desc: 'Pessoas assistidas' },
+            ].map((a) => (
+              <Link key={a.href} href={a.href} className="group bg-white/80 backdrop-blur-sm border border-sand-200 rounded-2xl p-4 hover:shadow-soft hover:border-primary-200 transition-all">
+                <div className="w-9 h-9 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center mb-3 group-hover:bg-primary-100 transition-colors">
+                  <a.icon className="w-[18px] h-[18px]" />
+                </div>
+                <p className="font-semibold text-foreground text-sm">{a.label}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">{a.desc}</p>
               </Link>
             ))}
           </div>
@@ -490,115 +289,226 @@ function ServicesSection() {
   );
 }
 
-function CaregiverSkeleton() {
+/* ─── Hero: cuidador ─── */
+function HeroCaregiver({ user }: { user: NonNullable<ReturnType<typeof useAuth>['user']> }) {
+  const firstName = user.name?.split(' ')[0] ?? 'você';
+  const stats = [
+    { icon: TrendingUp, label: 'Perfil ativo', value: 'Online' },
+    { icon: BadgeCheck, label: 'Verificação', value: 'Conta' },
+    { icon: Bell, label: 'Notificações', value: 'Ativas' },
+  ];
   return (
-    <div className="p-6 border border-gray-100 rounded-2xl bg-white space-y-4">
-      <div className="flex items-start gap-4">
-        <Skeleton className="w-16 h-16 rounded-2xl shrink-0" />
-        <div className="flex-1 space-y-2">
-          <Skeleton className="h-5 w-32" />
-          <Skeleton className="h-4 w-24" />
-          <div className="flex gap-2 pt-1">
-            <Skeleton className="h-6 w-12" />
-            <Skeleton className="h-6 w-16" />
+    <section className="relative overflow-hidden bg-background border-b border-sand-200">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-20 left-1/3 w-[480px] h-[480px] rounded-full bg-primary-100/60 blur-3xl" />
+        <div className="absolute bottom-0 right-10 w-[260px] h-[260px] rounded-full bg-accent-100/50 blur-3xl" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-4 mb-6">
+              <UserAvatar name={user.name} avatar={user.avatar} size={60} className="rounded-2xl shadow-soft" />
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-600 bg-accent-50 border border-accent-100 px-3 py-1 rounded-full">
+                  <Heart className="w-3.5 h-3.5 fill-accent-200" />
+                  Perfil profissional
+                </span>
+                <p className="text-sm text-muted-foreground mt-1.5">Bom ver você, {firstName}.</p>
+              </div>
+            </div>
+            <h1 className="font-display text-4xl sm:text-5xl font-semibold text-foreground tracking-tight leading-[1.1] text-balance">
+              Pronto para <span className="text-primary-600">cuidar</span> hoje, {firstName}?
+            </h1>
+            <p className="mt-4 text-lg text-muted-foreground leading-relaxed max-w-xl">
+              Gerencie sua agenda, responda famílias e mantenha seu perfil atualizado para receber mais oportunidades.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/agenda" className={cn(buttonVariants({ size: 'lg' }), 'h-12 px-6')}>
+                <CalendarCheck className="w-4 h-4" /> Ver agenda
+              </Link>
+              <Link href="/perfil/cuidador" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 px-6 bg-white/70')}>
+                <UserCheck className="w-4 h-4" /> Meu perfil
+              </Link>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {stats.map((s, i) => (
+              <div key={i} className="bg-white/80 backdrop-blur-sm border border-sand-200 rounded-2xl px-5 py-4 min-w-[140px]">
+                <s.icon className="w-5 h-5 text-primary-600 mb-3" />
+                <p className="text-lg font-semibold text-foreground leading-none">{s.value}</p>
+                <p className="text-xs text-muted-foreground mt-1.5">{s.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
-      <div className="space-y-2">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-3/4" />
-      </div>
-      <div className="pt-4 border-t border-gray-100 flex justify-between items-center">
-        <div className="flex gap-3">
-          <Skeleton className="h-4 w-12" />
-          <Skeleton className="h-4 w-12" />
+    </section>
+  );
+}
+
+/* ─── PWA info ─── */
+function PWAInfoSection() {
+  const [isInstalled, setIsInstalled] = useState(false);
+  useEffect(() => {
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (isStandalone) setIsInstalled(true);
+  }, []);
+  if (isInstalled) return null;
+
+  const benefits = [
+    { icon: Smartphone, title: 'Na tela inicial', desc: 'Acesse o CuidarBem com um toque, como um app.' },
+    { icon: Download, title: 'Rápido e prático', desc: 'Abra em tela cheia, com navegação mais fluida.' },
+    { icon: WifiOff, title: 'Mais preparado', desc: 'Mesmo com conexão instável, você recebe orientação.' },
+  ];
+
+  return (
+    <section className="py-10 bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-primary-100 bg-primary-50/40 p-6 sm:p-8">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-8">
+            <div className="max-w-xl">
+              <span className="section-eyebrow bg-white text-primary-700 border border-primary-100 mb-4">
+                <Sparkles className="w-3.5 h-3.5" /> Novidade
+              </span>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+                Instale o CuidarBem no seu celular
+              </h2>
+              <p className="mt-3 text-muted-foreground leading-relaxed">
+                Tenha o cuidado por perto quando precisar. No iPhone, toque em compartilhar e depois em "Adicionar à Tela de Início".
+              </p>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-3 flex-1">
+              {benefits.map((b) => (
+                <div key={b.title} className="bg-white rounded-2xl border border-sand-200 p-4">
+                  <div className="w-10 h-10 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center mb-3">
+                    <b.icon className="w-5 h-5" />
+                  </div>
+                  <p className="font-semibold text-foreground text-sm">{b.title}</p>
+                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{b.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-        <Skeleton className="h-5 w-16" />
+      </div>
+    </section>
+  );
+}
+
+/* ─── Services ─── */
+function ServicesSection({ showSearchHint = false }: { showSearchHint?: boolean }) {
+  return (
+    <section className="py-20 bg-background" id="servicos">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow={showSearchHint ? 'Para você' : 'Especialidades'}
+          title={showSearchHint ? 'Que tipo de cuidado você procura?' : 'Cuidado para cada necessidade'}
+          description="Profissionais preparados para diferentes momentos da vida, com respeito, paciência e atenção aos detalhes."
+        />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {SERVICES.map((service) => (
+            <Link
+              key={service.specialty}
+              href={`/cuidadores?specialty=${service.specialty}`}
+              className="group bg-white rounded-2xl border border-sand-200 p-6 hover:shadow-lift hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <div className={cn('w-13 h-13 w-12 h-12 rounded-2xl flex items-center justify-center mb-5 border', service.tint)}>
+                <service.icon className="w-6 h-6" />
+              </div>
+              <h3 className="font-display text-xl font-semibold text-foreground mb-2">{service.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-5">{service.desc}</p>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 group-hover:gap-2.5 transition-all">
+                {showSearchHint ? 'Buscar agora' : 'Ver cuidadores'}
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Top caregivers ─── */
+function CaregiverSkeleton() {
+  return (
+    <div className="bg-white rounded-2xl border border-sand-200 p-6 animate-pulse">
+      <div className="flex items-start gap-4 mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-sand-100" />
+        <div className="flex-1 space-y-2.5 pt-1">
+          <div className="h-4 bg-sand-100 rounded w-2/3" />
+          <div className="h-3 bg-sand-100 rounded w-1/2" />
+          <div className="h-3 bg-sand-100 rounded w-1/3" />
+        </div>
+      </div>
+      <div className="space-y-2 mb-4">
+        <div className="h-3 bg-sand-100 rounded" />
+        <div className="h-3 bg-sand-100 rounded w-4/5" />
+      </div>
+      <div className="flex gap-2 mb-5">
+        <div className="h-7 w-20 bg-sand-100 rounded-lg" />
+        <div className="h-7 w-24 bg-sand-100 rounded-lg" />
+      </div>
+      <div className="pt-4 border-t border-sand-200 flex justify-between">
+        <div className="h-4 w-20 bg-sand-100 rounded" />
+        <div className="h-5 w-16 bg-sand-100 rounded" />
       </div>
     </div>
   );
 }
 
-function TopCaregiversSection({
-  caregivers,
-  loading,
-}: {
-  caregivers: Caregiver[];
-  loading: boolean;
-}) {
+function TopCaregiversSection({ caregivers, loading }: { caregivers: Caregiver[]; loading: boolean }) {
   const { isFavorited, toggleFavorite } = useFavorites();
-
-  const medals: Record<number, React.ReactNode> = {
-    1: <Trophy className="w-4 h-4 text-yellow-500" />,
-    2: <Medal className="w-4 h-4 text-gray-400" />,
-    3: <Award className="w-4 h-4 text-amber-600" />,
-  };
-
   return (
-    <section className="py-20 bg-gradient-to-b from-white to-gray-50">
+    <section className="py-20 bg-sand-50 border-y border-sand-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium mb-3">
-              <Award className="w-4 h-4" />
-              Destaque
-            </div>
-
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">
-              Cuidadores Melhores Avaliados
-            </h2>
-
-            <p className="text-gray-500 text-lg">
-              Profissionais com as melhores avaliações dos nossos clientes
-            </p>
-          </div>
-
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+          <SectionHeading
+            eyebrow="Destaques"
+            title="Cuidadores bem avaliados"
+            description="Profissionais reconhecidos pelas famílias pela dedicação, responsabilidade e carinho no cuidado."
+            align="left"
+          />
           <Link
             href="/cuidadores"
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "rounded-full"
-            )}
+            className={cn(buttonVariants({ variant: 'outline' }), 'bg-white shrink-0 self-start md:self-auto mb-2')}
           >
             Ver todos
-            <ChevronRight className="w-4 h-4 ml-1" />
+            <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
         {loading ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => (
-              <CaregiverSkeleton key={i} />
-            ))}
+            {[...Array(3)].map((_, i) => <CaregiverSkeleton key={i} />)}
           </div>
         ) : caregivers.length === 0 ? (
-          <div className="text-center py-16">
-            <p className="text-gray-500 font-medium">
-              Nenhum cuidador encontrado no momento.
-            </p>
+          <div className="bg-white rounded-2xl border border-sand-200 p-12 text-center">
+            <div className="w-14 h-14 rounded-2xl bg-primary-50 text-primary-600 flex items-center justify-center mx-auto mb-4">
+              <Users className="w-6 h-6" />
+            </div>
+            <p className="text-foreground font-semibold text-lg">Ainda não há cuidadores em destaque</p>
+            <p className="text-muted-foreground mt-2">Explore a busca para encontrar profissionais disponíveis na sua região.</p>
+            <Link href="/cuidadores" className={cn(buttonVariants(), 'mt-6')}>Buscar cuidadores</Link>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {caregivers.map((caregiver, index) => {
-              const ranking = index + 1;
-
-              return (
-                <div key={caregiver._id} className="relative">
-                  {ranking <= 3 && (
-                    <div className="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-md border border-yellow-200 text-gray-800 px-3 py-1 rounded-full text-sm font-bold shadow-lg flex items-center gap-2">
-                      {medals[ranking]}
-                      <span>{ranking}° Lugar</span>
-                    </div>
-                  )}
-
-                  <CaregiverCard
-                    caregiver={caregiver}
-                    isFavorited={isFavorited(caregiver._id)}
-                    onToggleFavorite={toggleFavorite}
-                  />
-                </div>
-              );
-            })}
+            {caregivers.slice(0, 3).map((caregiver, index) => (
+              <div key={caregiver._id} className="relative">
+                {index === 0 && (
+                  <div className="absolute -top-3 left-5 z-10 inline-flex items-center gap-1.5 bg-white border border-amber-200 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold shadow-sm">
+                    <Trophy className="w-3.5 h-3.5" /> Mais bem avaliado
+                  </div>
+                )}
+                <CaregiverCard
+                  caregiver={caregiver}
+                  isFavorited={isFavorited(caregiver._id)}
+                  onToggleFavorite={toggleFavorite}
+                />
+              </div>
+            ))}
           </div>
         )}
       </div>
@@ -606,49 +516,32 @@ function TopCaregiversSection({
   );
 }
 
+/* ─── How it works ─── */
 function HowItWorksSection() {
+  const steps = [
+    { step: '01', title: 'Busque com calma', desc: 'Pesquise por especialidade, cidade e avaliações para encontrar o perfil ideal.', icon: Search },
+    { step: '02', title: 'Conheça de perto', desc: 'Veja experiência, certificações e a história de cada profissional antes de decidir.', icon: Users },
+    { step: '03', title: 'Agende com segurança', desc: 'Combine o atendimento pelo app e acompanhe tudo em um só lugar.', icon: CheckCircle2 },
+  ];
   return (
-    <section className="pb-20 bg-gradient-to-b from-gray-50 to-white">
+    <section className="py-20 bg-background" id="como-funciona">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Como Funciona
-          </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg">
-            Em poucos passos, encontre o cuidador ideal
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              step: '1',
-              title: 'Busque',
-              desc: 'Pesquise por cuidadores na sua região, filtre por especialidade, experiência e avaliações.',
-              icon: Search,
-            },
-            {
-              step: '2',
-              title: 'Escolha',
-              desc: 'Analise perfis, leia avaliações de outros clientes e escolha o cuidador ideal.',
-              icon: Users,
-            },
-            {
-              step: '3',
-              title: 'Agende',
-              desc: 'Entre em contato, agende o atendimento e tenha tranquilidade no cuidado.',
-              icon: CheckCircle2,
-            },
-          ].map((item, i) => (
-            <div key={i} className="text-center relative">
-              <div className="bg-primary-100 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 relative">
-                <item.icon className="w-9 h-9 text-primary-600" />
-                <div className="absolute -top-2 -right-2 bg-primary-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">
-                  {item.step}
+        <SectionHeading
+          eyebrow="Como funciona"
+          title="Cuidado de qualidade em poucos passos"
+          description="Um processo simples, pensado para trazer tranquilidade para você e sua família."
+        />
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+          {steps.map((item, i) => (
+            <div key={i} className="relative bg-white rounded-2xl border border-sand-200 p-7">
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="w-12 h-12 rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center border border-primary-100">
+                  <item.icon className="w-5 h-5" />
                 </div>
+                <span className="font-display text-3xl font-semibold text-primary-100">{item.step}</span>
               </div>
-              <h3 className="font-bold text-xl text-gray-900 mb-2">{item.title}</h3>
-              <p className="text-gray-500 leading-relaxed">{item.desc}</p>
+              <h3 className="font-display text-xl font-semibold text-foreground mb-2">{item.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -657,55 +550,39 @@ function HowItWorksSection() {
   );
 }
 
+/* ─── Trust ─── */
 function TrustAndSafetySection() {
   const pillars = [
-    {
-      icon: ShieldCheck,
-      title: 'Verificação Rigorosa',
-      desc: 'Checagem de antecedentes criminais, documentos pessoais e validação de qualificações de todos os cuidadores.',
-      color: 'bg-blue-50 text-blue-600 border-blue-100',
-    },
-    {
-      icon: Lock,
-      title: 'Pagamento Seguro',
-      desc: 'Transações protegidas de ponta a ponta com garantia de liberação financeira apenas após a realização do serviço.',
-      color: 'bg-purple-50 text-purple-600 border-purple-100',
-    },
-    {
-      icon: Headphones,
-      title: 'Suporte & Acompanhamento',
-      desc: 'Equipe dedicada para auxiliar famílias e cuidadores antes, durante e após o atendimento.',
-      color: 'bg-green-50 text-green-600 border-green-100',
-    },
+    { icon: ShieldCheck, title: 'Perfis verificados', desc: 'Validação de documentos e informações para mais segurança na hora de escolher.' },
+    { icon: Lock, title: 'Pagamento protegido', desc: 'Transações seguras e transparentes, com acompanhamento em cada etapa.' },
+    { icon: Headphones, title: 'Suporte humano', desc: 'Acompanhamento antes, durante e depois do atendimento, quando você precisar.' },
   ];
-
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm font-semibold mb-3">
-            <ShieldCheck className="w-4 h-4" />
-            Tranquilidade Garantida
-          </div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Por que a CuidarBem é Confiável?
+    <section className="py-20 bg-primary-900 text-white overflow-hidden relative">
+      <div className="absolute inset-0 pointer-events-none opacity-20">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary-400 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-accent-400 rounded-full blur-3xl" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-12">
+          <span className="section-eyebrow bg-white/10 text-primary-100 border border-white/10 mb-4">
+            <Shield className="w-3.5 h-3.5" /> Confiança em primeiro lugar
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-balance">
+            Segurança para sua família, tranquilidade para você
           </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg">
-            Nossos pilares de segurança e qualidade para você cuidar de quem ama com total paz de espírito.
+          <p className="mt-4 text-primary-100/80 text-[17px] leading-relaxed">
+            Cuidar de quem amamos pede confiança. Por isso, criamos uma experiência transparente do começo ao fim.
           </p>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {pillars.map((item, i) => (
-            <div
-              key={i}
-              className="p-8 rounded-3xl border border-gray-100 bg-gray-50/50 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 border ${item.color}`}>
-                <item.icon className="w-7 h-7" />
+        <div className="grid md:grid-cols-3 gap-5">
+          {pillars.map((item) => (
+            <div key={item.title} className="bg-white/[0.06] backdrop-blur-sm border border-white/10 rounded-2xl p-6">
+              <div className="w-12 h-12 rounded-2xl bg-white/10 text-primary-100 flex items-center justify-center mb-5">
+                <item.icon className="w-6 h-6" />
               </div>
-              <h3 className="font-bold text-xl text-gray-900 mb-3">{item.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
+              <h3 className="font-semibold text-lg text-white mb-2">{item.title}</h3>
+              <p className="text-primary-100/75 leading-relaxed text-[15px]">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -714,183 +591,36 @@ function TrustAndSafetySection() {
   );
 }
 
+/* ─── CTA guest ─── */
 function GuestCTASection() {
   return (
-    <section className="py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-primary-600 to-primary-800 rounded-3xl p-10 lg:p-14 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-30" />
-          <div className="relative z-10">
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-              Pronto para encontrar o cuidador ideal?
+    <section className="py-20 bg-background">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-[2rem] bg-sand-100 border border-sand-200 p-8 sm:p-12 lg:p-14">
+          <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-primary-100/70 blur-2xl" />
+          <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-accent-100/70 blur-2xl" />
+          <div className="relative max-w-2xl">
+            <span className="section-eyebrow bg-white text-primary-700 border border-primary-100 mb-5">
+              Comece hoje
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-foreground tracking-tight text-balance">
+              Encontre o cuidado ideal para quem você ama
             </h2>
-            <p className="text-white/80 text-lg mb-8 max-w-xl mx-auto">
-              Cadastre-se gratuitamente e tenha acesso a centenas de
-              profissionais verificados na sua região.
+            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+              Cadastre-se gratuitamente e conecte-se a profissionais verificados, prontos para ajudar com carinho e responsabilidade.
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/registro" className="btn-accent !px-8 text-lg">
-                Começar Agora
-              </Link>
-              <Link
-                href="/cuidadores"
-                className="bg-white/10 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/20 transition-all border border-white/20"
-              >
-                Ver Cuidadores
-              </Link>
-            </div>
-            <p className="text-white/60 text-sm mt-6">
-              Já tem uma conta?{' '}
-              <Link href="/login" className="text-white underline hover:text-accent-300">
-                Faça login
-              </Link>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ══════════════════════════════════════════════════════════════════════════════
-// SEÇÕES EXCLUSIVAS PARA CLIENTES LOGADOS
-// ══════════════════════════════════════════════════════════════════════════════
-
-function ClientServicesSection() {
-  return (
-    <section className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm font-medium mb-3">
-            <Search className="w-4 h-4" />
-            Para você
-          </div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            O que você precisa hoje?
-          </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg">
-            Encontre profissionais qualificados para cada necessidade
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES.map((service, i) => (
-            <Link
-              key={i}
-              href={`/cuidadores?specialty=${service.specialty}`}
-              className="card-hover p-6 text-center group cursor-pointer"
-            >
-              <div
-                className={`bg-gradient-to-br ${service.color} w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform`}
-              >
-                <service.icon className="w-8 h-8 text-white" />
-              </div>
-              <h3 className="font-bold text-lg text-gray-900 mb-2">{service.title}</h3>
-              <p className="text-gray-500 text-sm leading-relaxed mb-3">{service.desc}</p>
-              <span className="inline-flex items-center gap-1 text-primary-600 text-sm font-semibold group-hover:gap-2 transition-all">
-                Buscar agora
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/registro" className={cn(buttonVariants({ size: 'lg' }), 'h-12 px-7')}>
+                Criar minha conta
                 <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-
-
-
-function ClientHowItWorksSection() {
-  return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Como agendar um atendimento
-          </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg">
-            Simples, rápido e seguro
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              step: '1',
-              title: 'Busque e filtre',
-              desc: 'Use os filtros de especialidade, localização e avaliação para encontrar o profissional certo.',
-              icon: Search,
-            },
-            {
-              step: '2',
-              title: 'Analise o perfil',
-              desc: 'Leia avaliações reais de outros clientes, veja certificações e experiência do cuidador.',
-              icon: Users,
-            },
-            {
-              step: '3',
-              title: 'Agende com segurança',
-              desc: 'Entre em contato pelo app e agende. Todo histórico fica registrado na sua agenda.',
-              icon: CheckCircle2,
-            },
-          ].map((item, i) => (
-            <div key={i} className="text-center relative">
-              <div className="bg-primary-100 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 relative">
-                <item.icon className="w-9 h-9 text-primary-600" />
-                <div className="absolute -top-2 -right-2 bg-primary-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">
-                  {item.step}
-                </div>
-              </div>
-              <h3 className="font-bold text-xl text-gray-900 mb-2">{item.title}</h3>
-              <p className="text-gray-500 leading-relaxed">{item.desc}</p>
+              </Link>
+              <Link href="/cuidadores" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 px-7 bg-white')}>
+                Ver cuidadores
+              </Link>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ClientCTASection({ user }: { user: NonNullable<ReturnType<typeof useAuth>['user']> }) {
-  return (
-    <section className="py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-primary-600 to-primary-800 rounded-3xl p-10 lg:p-14 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-30" />
-          <div className="relative z-10">
-            <div className="flex items-center justify-center mb-4">
-              <UserAvatar
-                name={user?.name}
-                avatar={user?.avatar}
-                size={48}
-                className="border-2 border-white/20"
-              />
-            </div>
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-              Continue cuidando de quem você ama
-            </h2>
-            <p className="text-white/80 text-lg mb-8 max-w-xl mx-auto">
-              Acesse seu painel para acompanhar agendamentos, conversar com
-              cuidadores e gerenciar tudo em um só lugar.
+            <p className="mt-6 text-sm text-muted-foreground">
+              Já tem conta? <Link href="/login" className="text-primary-700 font-semibold hover:underline">Entrar</Link>
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                href="/agenda"
-                className="btn-accent !px-8 text-lg flex items-center gap-2"
-              >
-                <CheckCircle2 className="w-5 h-5" />
-                Ir para Agenda
-              </Link>
-              <Link
-                href="/cuidadores"
-                className="bg-white/10 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/20 transition-all border border-white/20 flex items-center gap-2"
-              >
-                <Search className="w-5 h-5" />
-                Buscar Cuidadores
-              </Link>
-            </div>
           </div>
         </div>
       </div>
@@ -898,100 +628,49 @@ function ClientCTASection({ user }: { user: NonNullable<ReturnType<typeof useAut
   );
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// SEÇÕES EXCLUSIVAS PARA CUIDADORES LOGADOS
-// ══════════════════════════════════════════════════════════════════════════════
+/* ─── Client sections ─── */
+function ClientCTASection() {
+  return (
+    <section className="py-16 bg-background">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-primary-50/60 border border-primary-100 rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">Precisa de ajuda para escolher?</h2>
+            <p className="mt-2 text-muted-foreground leading-relaxed max-w-xl">Veja perfis, compare experiências e converse com o cuidador antes de agendar.</p>
+          </div>
+          <Link href="/cuidadores" className={cn(buttonVariants({ size: 'lg' }), 'h-12 px-7 shrink-0')}>
+            Explorar cuidadores <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
+/* ─── Caregiver sections ─── */
 function CaregiverAgendaSection() {
   const tools = [
-    {
-      href: '/agenda',
-      icon: LayoutDashboard,
-      title: 'Agenda',
-      desc: 'Veja seus atendimentos, solicitações e métricas de desempenho.',
-      color: 'from-primary-500 to-primary-600',
-      badge: null,
-    },
-    {
-      href: '/perfil/cuidador',
-      icon: UserCheck,
-      title: 'Meu Perfil',
-      desc: 'Atualize bio, especialidades, fotos e disponibilidade.',
-      color: 'from-purple-500 to-purple-600',
-      badge: null,
-    },
-    {
-      href: '/perfil/cuidador/disponibilidade',
-      icon: CalendarCheck,
-      title: 'Minha Disponibilidade',
-      desc: 'Gerencie seus horários e confirme novos agendamentos.',
-      color: 'from-green-500 to-green-600',
-      badge: 'Novo',
-    },
-    {
-      href: '/perfil/cuidador/rating',
-      icon: Star,
-      title: 'Avaliações',
-      desc: 'Acompanhe o que os clientes estão dizendo sobre você.',
-      color: 'from-yellow-500 to-orange-500',
-      badge: null,
-    },
-    {
-      href: '/agenda',
-      icon: Wallet,
-      title: 'Meus Ganhos',
-      desc: 'Histórico de pagamentos e relatório financeiro.',
-      color: 'from-emerald-500 to-teal-600',
-      badge: null,
-    },
-    {
-      href: '/chat',
-      icon: MessageSquare,
-      title: 'Mensagens',
-      desc: 'Converse com clientes e responda solicitações.',
-      color: 'from-blue-500 to-cyan-600',
-      badge: null,
-    },
+    { href: '/agenda', icon: LayoutDashboard, title: 'Agenda', desc: 'Acompanhe solicitações e atendimentos.', color: 'bg-primary-50 text-primary-700' },
+    { href: '/perfil/cuidador', icon: UserCheck, title: 'Meu perfil', desc: 'Atualize sua apresentação e especialidades.', color: 'bg-sand-100 text-primary-800' },
+    { href: '/perfil/cuidador/disponibilidade', icon: CalendarCheck, title: 'Disponibilidade', desc: 'Defina horários para receber agendamentos.', color: 'bg-primary-50 text-primary-700' },
+    { href: '/perfil/cuidador/rating', icon: Star, title: 'Avaliações', desc: 'Veja o que as famílias dizem sobre você.', color: 'bg-amber-50 text-amber-700' },
+    { href: '/agenda', icon: Wallet, title: 'Ganhos', desc: 'Acompanhe pagamentos e histórico financeiro.', color: 'bg-accent-50 text-accent-600' },
+    { href: '/chat', icon: MessageSquare, title: 'Mensagens', desc: 'Converse com clientes com agilidade.', color: 'bg-accent-50 text-accent-700' },
   ];
-
   return (
-    <section className="py-20">
+    <section className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm font-medium mb-3">
-            <LayoutDashboard className="w-4 h-4" />
-            Área do Cuidador
-          </div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Suas Ferramentas
-          </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg">
-            Tudo que você precisa para gerenciar sua carreira em um só lugar
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tools.map((tool, i) => (
-            <Link
-              key={i}
-              href={tool.href}
-              className="card-hover p-6 group cursor-pointer relative"
-            >
-              {tool.badge && (
-                <span className="absolute top-4 right-4 bg-accent-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                  {tool.badge}
-                </span>
-              )}
-              <div
-                className={`bg-gradient-to-br ${tool.color} w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}
-              >
-                <tool.icon className="w-7 h-7 text-white" />
+        <SectionHeading eyebrow="Seu espaço" title="Tudo para cuidar do seu trabalho" description="Ferramentas simples para organizar sua rotina e fortalecer sua presença na plataforma." />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {tools.map((tool) => (
+            <Link key={tool.title} href={tool.href} className="group bg-white rounded-2xl border border-sand-200 p-6 hover:shadow-lift hover:-translate-y-0.5 transition-all duration-300">
+              <div className={cn('w-12 h-12 rounded-2xl flex items-center justify-center mb-4', tool.color)}>
+                <tool.icon className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-lg text-gray-900 mb-1">{tool.title}</h3>
-              <p className="text-gray-500 text-sm leading-relaxed mb-3">{tool.desc}</p>
-              <span className="inline-flex items-center gap-1 text-primary-600 text-sm font-semibold group-hover:gap-2 transition-all">
-                Acessar
-                <ArrowRight className="w-4 h-4" />
+              <h3 className="font-display text-xl font-semibold text-foreground mb-1.5">{tool.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">{tool.desc}</p>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 group-hover:gap-2.5 transition-all">
+                Acessar <ArrowRight className="w-4 h-4" />
               </span>
             </Link>
           ))}
@@ -1003,67 +682,24 @@ function CaregiverAgendaSection() {
 
 function CaregiverTipsSection() {
   const tips = [
-    {
-      icon: FileText,
-      title: 'Perfil completo converte mais',
-      desc: 'Um perfil completo com foto, bio e certificações ajuda a transmitir confiança e clareza desde o primeiro contato.',
-      action: { label: 'Completar perfil', href: '/perfil/cuidador' },
-      color: 'bg-blue-50 border-blue-100',
-      iconColor: 'text-blue-600 bg-blue-100',
-    },
-    {
-      icon: Star,
-      title: 'Avaliações constroem confiança',
-      desc: 'Peça avaliações após cada atendimento. Uma nota alta te coloca no topo das buscas e atrai novos clientes.',
-      action: { label: 'Ver avaliações', href: '/perfil/cuidador/rating' },
-      color: 'bg-yellow-50 border-yellow-100',
-      iconColor: 'text-yellow-600 bg-yellow-100',
-    },
-    {
-      icon: BookOpen,
-      title: 'Atualize suas especialidades',
-      desc: 'Quanto mais especialidades cadastradas, mais buscas você aparece. Mantenha suas habilidades sempre atualizadas.',
-      action: { label: 'Editar perfil', href: '/perfil/cuidador' },
-      color: 'bg-green-50 border-green-100',
-      iconColor: 'text-green-600 bg-green-100',
-    },
+    { icon: FileText, title: 'Perfil completo gera confiança', desc: 'Foto, bio e certificações ajudam as famílias a conhecer você antes do primeiro contato.', action: { label: 'Completar perfil', href: '/perfil/cuidador' }, color: 'bg-primary-50 text-primary-700' },
+    { icon: Star, title: 'Avaliações fazem a diferença', desc: 'Um bom atendimento vira reputação. Peça feedback após cada serviço.', action: { label: 'Ver avaliações', href: '/perfil/cuidador/rating' }, color: 'bg-amber-50 text-amber-700' },
+    { icon: BookOpen, title: 'Mantenha tudo atualizado', desc: 'Especialidades e disponibilidade atualizadas aumentam suas chances de aparecer nas buscas.', action: { label: 'Atualizar dados', href: '/perfil/cuidador' }, color: 'bg-accent-50 text-accent-600' },
   ];
-
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <section className="py-20 bg-sand-50 border-y border-sand-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 bg-accent-100 text-accent-700 px-3 py-1 rounded-full text-sm font-medium mb-3">
-            <TrendingUp className="w-4 h-4" />
-            Dicas para crescer
-          </div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Como se destacar na plataforma
-          </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg">
-            Pequenas ações que fazem grande diferença na sua carreira
-          </p>
-        </div>
-
+        <SectionHeading eyebrow="Dicas" title="Pequenos passos, grandes resultados" description="Cuide do seu perfil com o mesmo carinho que você dedica às famílias." />
         <div className="grid md:grid-cols-3 gap-6">
-          {tips.map((tip, i) => (
-            <div
-              key={i}
-              className={`rounded-2xl border p-6 ${tip.color} flex flex-col`}
-            >
-              <div
-                className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${tip.iconColor}`}
-              >
-                <tip.icon className="w-6 h-6" />
+          {tips.map((tip) => (
+            <div key={tip.title} className="bg-white rounded-2xl border border-sand-200 p-6 flex flex-col">
+              <div className={cn('w-12 h-12 rounded-2xl flex items-center justify-center mb-4', tip.color)}>
+                <tip.icon className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-lg text-gray-900 mb-2">{tip.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed flex-1">{tip.desc}</p>
-              <Link
-                href={tip.action.href}
-                className="mt-4 inline-flex items-center gap-1.5 text-primary-600 text-sm font-semibold hover:gap-2.5 transition-all"
-              >
-                {tip.action.label}
-                <ArrowRight className="w-4 h-4" />
+              <h3 className="font-display text-xl font-semibold text-foreground mb-2">{tip.title}</h3>
+              <p className="text-muted-foreground text-[15px] leading-relaxed flex-1">{tip.desc}</p>
+              <Link href={tip.action.href} className="mt-5 inline-flex items-center gap-1.5 text-primary-700 text-sm font-semibold hover:gap-2.5 transition-all">
+                {tip.action.label} <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           ))}
@@ -1074,58 +710,43 @@ function CaregiverTipsSection() {
 }
 
 function CaregiverStatsSection() {
+  const items = [
+    { value: 'Verificado', label: 'Perfis com validação', icon: ShieldCheck },
+    { value: 'Humanizado', label: 'Atendimento acolhedor', icon: Heart },
+    { value: 'Confiável', label: 'Ambiente seguro', icon: Lock },
+    { value: 'Acessível', label: 'Suporte próximo', icon: Headphones },
+  ];
   return (
-    <section className="py-20">
+    <section className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-primary-600 to-primary-800 rounded-3xl p-10 lg:p-14 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-30" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
-            <div className="text-center lg:text-left max-w-lg">
-              <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-                A plataforma que trabalha por você
+        <div className="bg-primary-800 rounded-[2rem] p-8 sm:p-10 lg:p-12 text-white relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-72 h-72 bg-primary-600/40 rounded-full blur-3xl" />
+          <div className="relative grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-balance">
+                Uma plataforma que valoriza quem cuida
               </h2>
-              <p className="text-white/70 text-lg leading-relaxed">
-                A qualidade da conexão começa com um perfil claro, seguro e bem
-                atualizado. Isso ajuda famílias e cuidadores a se encontrarem com
-                mais confiança.
+              <p className="mt-4 text-primary-100/80 text-lg leading-relaxed">
+                Perfil claro, comunicação fácil e mais visibilidade para o seu trabalho chegar a quem precisa.
               </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/agenda" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-primary-800 font-semibold hover:bg-primary-50 transition-colors">
+                  <LayoutDashboard className="w-4 h-4" /> Ir para agenda
+                </Link>
+                <Link href="/perfil/cuidador" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/15 transition-colors">
+                  <PlusCircle className="w-4 h-4" /> Atualizar perfil
+                </Link>
+              </div>
             </div>
-
-            <div className="grid grid-cols-2 gap-4 w-full lg:w-auto">
-              {[
-                { value: 'Verificado', label: 'Perfis com validação', icon: Users },
-                { value: 'Humanizado', label: 'Atendimento acolhedor', icon: Star },
-                { value: 'Confiável', label: 'Cuidado com segurança', icon: UserCheck },
-                { value: 'Acessível', label: 'Suporte e comunicação', icon: BarChart3 },
-              ].map((stat, i) => (
-                <div
-                  key={i}
-                  className="bg-white/[0.08] border border-white/[0.1] rounded-2xl p-4 text-center"
-                >
-                  <stat.icon className="w-5 h-5 text-accent-300 mx-auto mb-2" />
-                  <div className="text-2xl font-extrabold text-white">{stat.value}</div>
-                  <div className="text-white/50 text-xs mt-0.5">{stat.label}</div>
+            <div className="grid grid-cols-2 gap-3">
+              {items.map((s) => (
+                <div key={s.label} className="bg-white/[0.07] border border-white/10 rounded-2xl p-5">
+                  <s.icon className="w-5 h-5 text-primary-200 mb-3" />
+                  <p className="font-semibold text-white">{s.value}</p>
+                  <p className="text-sm text-primary-100/70 mt-1">{s.label}</p>
                 </div>
               ))}
             </div>
-          </div>
-
-          <div className="relative z-10 mt-10 flex flex-wrap justify-center lg:justify-start gap-4">
-            <Link
-              href="/agenda"
-              className="btn-accent !px-8 flex items-center gap-2"
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              Ir para Agenda
-            </Link>
-            <Link
-              href="/perfil/cuidador"
-              className="bg-white/10 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/20 transition-all border border-white/20 flex items-center gap-2"
-            >
-              <PlusCircle className="w-4 h-4" />
-              Atualizar Perfil
-            </Link>
           </div>
         </div>
       </div>
@@ -1133,10 +754,7 @@ function CaregiverStatsSection() {
   );
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// LAYOUTS COMPOSTOS POR TIPO DE USUÁRIO
-// ══════════════════════════════════════════════════════════════════════════════
-
+/* ─── Compositions ─── */
 function GuestHome({ caregivers, loading }: { caregivers: Caregiver[]; loading: boolean }) {
   return (
     <>
@@ -1151,31 +769,19 @@ function GuestHome({ caregivers, loading }: { caregivers: Caregiver[]; loading: 
   );
 }
 
-function ClientHome({
-  user,
-  caregivers,
-  loading,
-}: {
-  user: NonNullable<ReturnType<typeof useAuth>['user']>;
-  caregivers: Caregiver[];
-  loading: boolean;
-}) {
+function ClientHome({ user, caregivers, loading }: { user: NonNullable<ReturnType<typeof useAuth>['user']>; caregivers: Caregiver[]; loading: boolean }) {
   return (
     <>
       <HeroClient user={user} />
       <PWAInfoSection />
-      <ClientServicesSection />
+      <ServicesSection showSearchHint />
       <TopCaregiversSection caregivers={caregivers} loading={loading} />
-      <ClientCTASection user={user} />
+      <ClientCTASection />
     </>
   );
 }
 
-function CaregiverHome({
-  user,
-}: {
-  user: NonNullable<ReturnType<typeof useAuth>['user']>;
-}) {
+function CaregiverHome({ user }: { user: NonNullable<ReturnType<typeof useAuth>['user']> }) {
   return (
     <>
       <HeroCaregiver user={user} />
@@ -1186,10 +792,6 @@ function CaregiverHome({
     </>
   );
 }
-
-// ══════════════════════════════════════════════════════════════════════════════
-// PÁGINA PRINCIPAL
-// ══════════════════════════════════════════════════════════════════════════════
 
 export default function HomePage() {
   const { user, isAuthenticated } = useAuth();
@@ -1232,7 +834,6 @@ export default function HomePage() {
         setLoadingCaregivers(false);
       }
     };
-
     fetchTopCaregivers();
   }, []);
 
@@ -1247,7 +848,7 @@ export default function HomePage() {
   };
 
   return (
-    <div>
+    <div className="bg-background">
       <SeoJsonLd data={organizationSchema} />
       <SeoJsonLd data={serviceSchema} />
       {renderContent()}

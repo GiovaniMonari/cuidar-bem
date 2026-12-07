@@ -40,7 +40,7 @@ function useDebounce<T>(value: T, delay: number): T {
 function CaregiverSkeleton() {
   return (
     <Card className="overflow-hidden border-none shadow-sm rounded-3xl">
-      <div className="h-48 bg-gray-100 animate-pulse" />
+      <div className="h-48 bg-sand-100 animate-pulse" />
       <CardContent className="p-6 space-y-4">
         <div className="flex justify-between items-start">
           <div className="space-y-2">
@@ -113,7 +113,7 @@ function FilterSelect({
         handleSelect(finalVal || 'todos');
       }}
     >
-      <SelectTrigger className={cn("h-14 bg-gray-50 border-transparent focus:bg-white focus:ring-primary-100 rounded-2xl font-medium", triggerClassName)}>
+      <SelectTrigger className={cn("h-14 bg-sand-50 border-transparent focus:bg-card focus:ring-primary-100 rounded-2xl font-medium", triggerClassName)}>
         <SelectValue placeholder={placeholder}>
           {selectValue === 'todos' ? allLabel : options.find((opt) => opt.value === selectValue)?.label || placeholder}
         </SelectValue>
@@ -225,14 +225,14 @@ function CaregiverListContent() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50/50">
+    <div className="min-h-screen flex flex-col bg-background">
       {/* Header */}
       <div className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900 relative overflow-hidden pb-12">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl animate-pulse" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-card/5 rounded-full -mr-32 -mt-32 blur-3xl animate-pulse" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary-400/10 rounded-full -ml-32 -mb-32 blur-3xl" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 mb-6">
+          <div className="inline-flex items-center gap-2 bg-card/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 mb-6">
             <span className="w-2 h-2 bg-emerald-400 rounded-full animate-ping" />
             <span className="text-white text-xs font-bold uppercase tracking-widest">
               Apoiando famílias em todo o Brasil
@@ -251,7 +251,7 @@ function CaregiverListContent() {
 
         {/* Search Card */}
         <div className="max-w-6xl mx-auto px-4 relative z-10 -mb-8">
-          <Card className="border-none shadow-2xl rounded-[32px] overflow-hidden bg-white/95 backdrop-blur-sm">
+          <Card className="border-none shadow-2xl rounded-[32px] overflow-hidden bg-card/95 backdrop-blur-sm">
             <div className="p-2 sm:p-4 grid grid-cols-1 md:grid-cols-3 gap-2">
               {/* Cidade */}
               <div className="relative group">
@@ -263,12 +263,12 @@ function CaregiverListContent() {
                   onChange={(e) =>
                     setFilters((prev) => ({ ...prev, city: e.target.value, page: '1' }))
                   }
-                  className="h-14 pl-12 pr-10 bg-gray-50 border-transparent focus:bg-white focus:ring-primary-100 rounded-2xl font-medium transition-all"
+                  className="h-14 pl-12 pr-10 bg-sand-50 border-transparent focus:bg-card focus:ring-primary-100 rounded-2xl font-medium transition-all"
                 />
                 {filters.city && (
                   <button
                     onClick={() => setFilters((prev) => ({ ...prev, city: '' }))}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-primary-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary-600"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -302,10 +302,10 @@ function CaregiverListContent() {
 
             {/* Filtros Avançados */}
             {showFilters && (
-              <div className="mt-6 pt-6 border-t border-gray-100 px-4 pb-4 animate-in fade-in slide-in-from-top-4 duration-300">
+              <div className="mt-6 pt-6 border-t border-sand-200 px-4 pb-4 animate-in fade-in slide-in-from-top-4 duration-300">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                   <div className="space-y-2">
-                    <Label className="text-gray-600 font-bold text-xs uppercase tracking-wider">
+                    <Label className="text-muted-foreground font-bold text-xs uppercase tracking-wider">
                       Preço Mínimo (R$/h)
                     </Label>
                     <Input
@@ -314,12 +314,12 @@ function CaregiverListContent() {
                       onChange={(e) =>
                         setFilters((prev) => ({ ...prev, minRate: e.target.value }))
                       }
-                      className="h-12 bg-gray-50 border-transparent focus:bg-white rounded-xl"
+                      className="h-12 bg-sand-50 border-transparent focus:bg-card rounded-xl"
                       placeholder="0"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-gray-600 font-bold text-xs uppercase tracking-wider">
+                    <Label className="text-muted-foreground font-bold text-xs uppercase tracking-wider">
                       Preço Máximo (R$/h)
                     </Label>
                     <Input
@@ -328,12 +328,12 @@ function CaregiverListContent() {
                       onChange={(e) =>
                         setFilters((prev) => ({ ...prev, maxRate: e.target.value }))
                       }
-                      className="h-12 bg-gray-50 border-transparent focus:bg-white rounded-xl"
+                      className="h-12 bg-sand-50 border-transparent focus:bg-card rounded-xl"
                       placeholder="200"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-gray-600 font-bold text-xs uppercase tracking-wider">
+                    <Label className="text-muted-foreground font-bold text-xs uppercase tracking-wider">
                       Avaliação Mínima
                     </Label>
                     <FilterSelect
@@ -356,14 +356,14 @@ function CaregiverListContent() {
               <Button
                 variant="ghost"
                 onClick={() => setShowFilters(!showFilters)}
-                className="text-xs font-bold text-gray-500 hover:text-primary-600 gap-1.5 h-auto py-2 px-3 rounded-xl"
+                className="text-xs font-bold text-muted-foreground hover:text-primary-600 gap-1.5 h-auto py-2 px-3 rounded-xl"
               >
                 {showFilters ? 'Ocultar filtros avançados' : 'Filtros avançados'}
               </Button>
 
               {hasActiveFilters && (
                 <div className="flex flex-wrap items-center gap-2 mt-3">
-                  <span className="text-xs font-black text-gray-400 uppercase tracking-widest mr-2">
+                  <span className="text-xs font-black text-muted-foreground uppercase tracking-widest mr-2">
                     Filtros:
                   </span>
                   {filters.city && (
@@ -435,7 +435,7 @@ function CaregiverListContent() {
                   <Button
                     variant="link"
                     onClick={clearFilters}
-                    className="text-xs font-bold text-gray-500 hover:text-primary-600 h-auto p-0"
+                    className="text-xs font-bold text-muted-foreground hover:text-primary-600 h-auto p-0"
                   >
                     Limpar tudo
                   </Button>
@@ -447,7 +447,7 @@ function CaregiverListContent() {
       </div>
 
       {/* Conteúdo Principal */}
-      <div className="flex-1 bg-gray-50/50">
+      <div className="flex-1 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -456,15 +456,15 @@ function CaregiverListContent() {
               ))}
             </div>
           ) : caregivers.length === 0 ? (
-            <Card className="border-none shadow-sm rounded-[32px] p-16 text-center bg-white/50 border-2 border-dashed border-gray-200">
+            <Card className="border-none shadow-sm rounded-[32px] p-16 text-center bg-card/60 border-2 border-dashed border-border">
               <div className="max-w-md mx-auto space-y-6">
-                <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Search className="w-10 h-10 text-gray-300" />
+                <div className="w-24 h-24 bg-sand-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Search className="w-10 h-10 text-muted-foreground/40" />
                 </div>
-                <h3 className="text-3xl font-black text-gray-900 tracking-tight">
+                <h3 className="text-3xl font-black text-foreground tracking-tight">
                   Nenhum cuidador encontrado
                 </h3>
-                <p className="text-gray-500 font-medium leading-relaxed">
+                <p className="text-muted-foreground font-medium leading-relaxed">
                   Não encontramos cuidadores com os filtros selecionados. Tente ajustar sua busca.
                 </p>
                 {hasActiveFilters && (
@@ -482,12 +482,12 @@ function CaregiverListContent() {
             <>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-4">
                 <div>
-                  <h2 className="text-2xl font-black text-gray-900 tracking-tight">
+                  <h2 className="text-2xl font-black text-foreground tracking-tight">
                     {caregivers.length} Profissiona
                     {caregivers.length !== 1 ? 'is' : 'l'} encontrado
                     {caregivers.length !== 1 ? 's' : ''}
                   </h2>
-                  <p className="text-gray-400 font-bold text-xs uppercase tracking-widest mt-1">
+                  <p className="text-muted-foreground font-bold text-xs uppercase tracking-widest mt-1">
                     Página {currentPage} de {totalPages}
                   </p>
                 </div>
@@ -514,7 +514,7 @@ function CaregiverListContent() {
                       onClick={() =>
                         setFilters((prev) => ({ ...prev, page: String(currentPage - 1) }))
                       }
-                      className="h-12 w-12 rounded-2xl border-gray-200 hover:border-primary-500 transition-all"
+                      className="h-12 w-12 rounded-2xl border-border hover:border-primary-400 transition-all"
                     >
                       <ChevronLeft className="w-5 h-5" />
                     </Button>
@@ -539,7 +539,7 @@ function CaregiverListContent() {
                               'h-12 w-12 rounded-2xl font-black transition-all',
                               currentPage === pageNum
                                 ? 'shadow-lg shadow-primary-500/20 scale-110'
-                                : 'border-gray-200'
+                                : 'border-border'
                             )}
                           >
                             {pageNum}
@@ -555,7 +555,7 @@ function CaregiverListContent() {
                       onClick={() =>
                         setFilters((prev) => ({ ...prev, page: String(currentPage + 1) }))
                       }
-                      className="h-12 w-12 rounded-2xl border-gray-200 hover:border-primary-500 transition-all"
+                      className="h-12 w-12 rounded-2xl border-border hover:border-primary-400 transition-all"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </Button>
@@ -576,9 +576,9 @@ export default function CaregiverListPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center gap-4">
+        <div className="min-h-screen bg-sand-50 flex flex-col items-center justify-center gap-4">
           <Loader2 className="w-10 h-10 text-primary-600 animate-spin" />
-          <p className="text-gray-500 font-black uppercase tracking-widest animate-pulse">
+          <p className="text-muted-foreground font-black uppercase tracking-widest animate-pulse">
             Carregando Cuidadores...
           </p>
         </div>

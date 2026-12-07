@@ -156,12 +156,12 @@ export function CityAutocomplete({ value, onChange }: Props) {
 
   return (
     <div className="relative">
-      <label className="text-sm font-medium text-gray-700 mb-1 block">
+      <label className="text-sm font-medium text-foreground/80 mb-1 block">
         Cidade *
       </label>
 
       <div className="relative">
-        <MapPin className="absolute left-3.5 top-3.5 w-4 h-4 text-gray-400" />
+        <MapPin className="absolute left-3.5 top-3.5 w-4 h-4 text-muted-foreground" />
 
         <input
           type="text"
@@ -180,16 +180,16 @@ export function CityAutocomplete({ value, onChange }: Props) {
       </div>
 
       {suggestions.length > 0 && (
-        <div className="absolute z-20 w-full mt-1 bg-white border rounded-xl shadow-lg max-h-60 overflow-y-auto">
+        <div className="absolute z-20 w-full mt-1 bg-card border rounded-xl shadow-lg max-h-60 overflow-y-auto">
           {suggestions.map((item, i) => (
             <button
               key={i}
               type="button"
               onClick={() => handleSelect(item)}
-              className="w-full text-left px-4 py-3 hover:bg-gray-50 text-sm"
+              className="w-full text-left px-4 py-3 hover:bg-sand-50 text-sm"
             >
               <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-gray-400" />
+                <MapPin className="w-4 h-4 text-muted-foreground" />
                 <span>{formatLabel(item)}</span>
               </div>
             </button>

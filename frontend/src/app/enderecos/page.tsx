@@ -98,15 +98,15 @@ function AddressesContent() {
     router.push(returnTo || '/cuidadores');
   };
 
-  if (authLoading || loading) return <main className="min-h-screen bg-gray-50 px-4 py-12"><div className="max-w-5xl mx-auto h-40 animate-pulse rounded-2xl bg-white" /></main>;
+  if (authLoading || loading) return <main className="min-h-screen bg-sand-50 px-4 py-12"><div className="max-w-5xl mx-auto h-40 animate-pulse rounded-2xl bg-card" /></main>;
 
   return (
-    <main className="min-h-screen bg-gray-50/70 px-4 py-10 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-sand-50/70 px-4 py-10 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-8">
-        <header><div className="flex items-center gap-3 text-primary-700 mb-2"><MapPin className="w-6 h-6" /><span className="text-sm font-semibold uppercase tracking-wide">Perfil do cliente</span></div><h1 className="text-3xl font-bold text-gray-900">Meus endereços</h1><p className="text-gray-600 mt-2">Salve endereços validados para agilizar seus próximos atendimentos.</p></header>
+        <header><div className="flex items-center gap-3 text-primary-700 mb-2"><MapPin className="w-6 h-6" /><span className="text-sm font-semibold uppercase tracking-wide">Perfil do cliente</span></div><h1 className="text-3xl font-bold text-foreground">Meus endereços</h1><p className="text-muted-foreground mt-2">Salve endereços validados para agilizar seus próximos atendimentos.</p></header>
         <div className="grid gap-6 lg:grid-cols-[1fr_380px] items-start">
           <Card className="shadow-sm"><CardHeader><CardTitle>Endereços salvos</CardTitle></CardHeader><CardContent className="space-y-3">
-            {addresses.length === 0 ? <div className="border border-dashed border-gray-300 rounded-xl p-8 text-center text-gray-500">Nenhum endereço salvo ainda.</div> : addresses.map((address) => <div key={address._id} className="rounded-xl border border-gray-200 p-4 space-y-3"><div className="flex items-start justify-between gap-3"><div><p className="font-semibold text-gray-900">{address.label}</p><p className="text-sm text-gray-600">{address.address}</p>{address.cep && <p className="text-xs text-gray-500 mt-1">CEP {address.cep}</p>}</div><div className="flex gap-1"><Button type="button" variant="ghost" size="icon" title="Editar endereço" onClick={() => editAddress(address)}><Pencil /></Button><Button type="button" variant="ghost" size="icon" title="Excluir endereço" onClick={() => removeAddress(address)}><Trash2 className="text-red-500" /></Button></div></div><Button type="button" variant="outline" className="w-full" onClick={() => useAddress(address)}>Usar neste pedido</Button></div>)}
+            {addresses.length === 0 ? <div className="border border-dashed border-input rounded-xl p-8 text-center text-muted-foreground">Nenhum endereço salvo ainda.</div> : addresses.map((address) => <div key={address._id} className="rounded-xl border border-border p-4 space-y-3"><div className="flex items-start justify-between gap-3"><div><p className="font-semibold text-foreground">{address.label}</p><p className="text-sm text-muted-foreground">{address.address}</p>{address.cep && <p className="text-xs text-muted-foreground mt-1">CEP {address.cep}</p>}</div><div className="flex gap-1"><Button type="button" variant="ghost" size="icon" title="Editar endereço" onClick={() => editAddress(address)}><Pencil /></Button><Button type="button" variant="ghost" size="icon" title="Excluir endereço" onClick={() => removeAddress(address)}><Trash2 className="text-red-500" /></Button></div></div><Button type="button" variant="outline" className="w-full" onClick={() => useAddress(address)}>Usar neste pedido</Button></div>)}
           </CardContent></Card>
           <Card className="shadow-sm"><CardHeader><CardTitle>{editingId ? 'Editar endereço' : 'Adicionar endereço'}</CardTitle></CardHeader><CardContent><form onSubmit={handleSave} className="space-y-4"><div><Label htmlFor="address-label">Identificação</Label><Input id="address-label" value={form.label} onChange={(event) => updateAddress({ label: event.target.value })} placeholder="Ex.: Casa, trabalho" /></div><AddressAutocomplete value={form.baseAddress || form.address} cep={form.cep || ''} number={form.number || ''} complement={form.complement || ''} lat={form.lat || ''} lon={form.lon || ''} isValidated={validated} onChange={updateAddress} onValidationChange={setValidated} /><div><Label htmlFor="address-notes">Observações</Label><Textarea id="address-notes" value={form.complement || ''} onChange={(event) => updateAddress({ complement: event.target.value })} placeholder="Complemento ou referência" rows={2} /></div><div className="flex gap-2"><Button type="submit" disabled={saving || !validated}><Save className="w-4 h-4" />{saving ? 'Salvando...' : 'Salvar endereço'}</Button>{editingId && <Button type="button" variant="outline" onClick={resetForm}><Plus className="w-4 h-4" />Novo</Button>}</div></form></CardContent></Card>
         </div>
@@ -117,7 +117,7 @@ function AddressesContent() {
 
 export default function AddressesPage() {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-gray-50 px-4 py-12"><div className="max-w-5xl mx-auto h-40 animate-pulse rounded-2xl bg-white" /></main>}>
+    <Suspense fallback={<main className="min-h-screen bg-sand-50 px-4 py-12"><div className="max-w-5xl mx-auto h-40 animate-pulse rounded-2xl bg-card" /></main>}>
       <AddressesContent />
     </Suspense>
   );

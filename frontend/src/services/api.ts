@@ -307,6 +307,13 @@ class ApiService {
     });
   }
 
+  async ensurePaymentByBooking(bookingId: string) {
+    return this.request<any>(`/payments/booking/${bookingId}`, {
+      method: 'POST',
+      headers: this.headers(true),
+    });
+  }
+
   async getMyPayments() {
     return this.request<any>('/payments/my', {
       headers: this.headers(true),

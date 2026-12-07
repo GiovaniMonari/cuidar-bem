@@ -36,7 +36,7 @@ const COOKIE_TYPES = [
 
 export default function CookiesPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-sand-50">
       <div className="bg-gradient-to-r from-primary-600 to-primary-800 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-4">
@@ -53,7 +53,7 @@ export default function CookiesPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="card p-8 lg:p-12 space-y-8">
           <section>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed">
               Esta Política de Cookies explica o que são cookies, como utilizamos e como você pode 
               gerenciar suas preferências. Ao continuar usando a CuidarBem, você concorda com o uso 
               de cookies conforme descrito abaixo.
@@ -61,8 +61,8 @@ export default function CookiesPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">O que são Cookies?</h2>
-            <p className="text-gray-600 leading-relaxed">
+            <h2 className="text-xl font-bold text-foreground mb-3">O que são Cookies?</h2>
+            <p className="text-muted-foreground leading-relaxed">
               Cookies são pequenos arquivos de texto armazenados no seu dispositivo quando você 
               visita um site. Eles ajudam a lembrar suas preferências, melhorar sua experiência e 
               fornecer informações aos proprietários do site.
@@ -70,17 +70,17 @@ export default function CookiesPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Tipos de Cookies que Usamos</h2>
+            <h2 className="text-xl font-bold text-foreground mb-4">Tipos de Cookies que Usamos</h2>
             <div className="space-y-4">
               {COOKIE_TYPES.map((type, i) => (
-                <div key={i} className="border border-gray-200 rounded-xl p-5">
+                <div key={i} className="border border-border rounded-xl p-5">
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div className="flex items-center gap-2">
                       <type.icon className="w-5 h-5 text-primary-600" />
-                      <h3 className="font-semibold text-gray-900">{type.name}</h3>
+                      <h3 className="font-semibold text-foreground">{type.name}</h3>
                     </div>
                     {type.required ? (
-                      <span className="bg-gray-100 text-gray-600 px-2.5 py-1 rounded-lg text-xs font-medium">
+                      <span className="bg-sand-100 text-muted-foreground px-2.5 py-1 rounded-lg text-xs font-medium">
                         Obrigatório
                       </span>
                     ) : (
@@ -90,8 +90,8 @@ export default function CookiesPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-gray-600 text-sm mb-2">{type.description}</p>
-                  <p className="text-gray-400 text-xs">
+                  <p className="text-muted-foreground text-sm mb-2">{type.description}</p>
+                  <p className="text-muted-foreground text-xs">
                     <strong>Exemplos:</strong> {type.examples}
                   </p>
                 </div>
@@ -100,21 +100,21 @@ export default function CookiesPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-3">Como Gerenciar Cookies</h2>
-            <div className="space-y-3 text-gray-600">
+            <h2 className="text-xl font-bold text-foreground mb-3">Como Gerenciar Cookies</h2>
+            <div className="space-y-3 text-muted-foreground">
               <p>Você pode gerenciar suas preferências de cookies de diferentes formas:</p>
               <div className="grid sm:grid-cols-3 gap-3">
                 <div className="bg-primary-50 p-4 rounded-xl text-center">
                   <p className="font-semibold text-primary-700 text-sm mb-1">Banner de Cookies</p>
-                  <p className="text-xs text-gray-500">Ao usar a plataforma pela primeira vez</p>
+                  <p className="text-xs text-muted-foreground">Ao usar a plataforma pela primeira vez</p>
                 </div>
                 <div className="bg-primary-50 p-4 rounded-xl text-center">
                   <p className="font-semibold text-primary-700 text-sm mb-1">Configurações do Navegador</p>
-                  <p className="text-xs text-gray-500">Bloquear ou excluir cookies nas configurações</p>
+                  <p className="text-xs text-muted-foreground">Bloquear ou excluir cookies nas configurações</p>
                 </div>
                 <div className="bg-primary-50 p-4 rounded-xl text-center">
                   <p className="font-semibold text-primary-700 text-sm mb-1">Fale Conosco</p>
-                  <p className="text-xs text-gray-500">contato@cuidarbem.services</p>
+                  <p className="text-xs text-muted-foreground">contato@cuidarbem.services</p>
                 </div>
               </div>
               <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm text-yellow-800">
@@ -125,8 +125,8 @@ export default function CookiesPage() {
           </section>
 
           <section className="bg-primary-50 rounded-xl p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-2">Dúvidas sobre cookies?</h2>
-            <p className="text-gray-600 text-sm">
+            <h2 className="text-lg font-bold text-foreground mb-2">Dúvidas sobre cookies?</h2>
+            <p className="text-muted-foreground text-sm">
               Entre em contato pelo e-mail da plataforma:<br />
               <strong>E-mail:</strong> contato@cuidarbem.services
             </p>

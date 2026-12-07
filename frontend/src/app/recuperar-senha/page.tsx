@@ -48,8 +48,8 @@ export default function ForgotPasswordPage() {
               className="w-32 h-32 object-contain hover:scale-105 transition-transform"
             />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Esqueceu sua senha?</h1>
-          <p className="text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-foreground">Esqueceu sua senha?</h1>
+          <p className="text-muted-foreground mt-1">
             Digite seu e-mail cadastrado para receber um link de redefinição de senha.
           </p>
         </div>
@@ -96,11 +96,11 @@ export default function ForgotPasswordPage() {
 
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label className="block text-sm font-medium text-foreground/80 mb-1.5">
                     E-mail
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                     <input
                       type="email"
                       {...register('email')}

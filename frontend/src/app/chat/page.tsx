@@ -208,7 +208,7 @@ function ChatContent() {
   // ⬇️ NOVO: Tela quando não há conversas
   if (conversations.length === 0) {
     return (
-      <div className="min-h-[calc(100vh-64px)] bg-gray-50 flex items-center justify-center p-4">
+      <div className="min-h-[calc(100vh-64px)] bg-sand-50 flex items-center justify-center p-4">
         <div className="max-w-md w-full">
           <div className="card p-8 text-center">
             {/* Ícone */}
@@ -217,12 +217,12 @@ function ChatContent() {
             </div>
 
             {/* Título */}
-            <h2 className="text-xl font-bold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-foreground mb-2">
               Nenhuma conversa ainda
             </h2>
 
             {/* Descrição */}
-            <p className="text-gray-500 mb-6 leading-relaxed">
+            <p className="text-muted-foreground mb-6 leading-relaxed">
               {user?.role === 'caregiver' ? (
                 <>
                   Você ainda não possui conversas com clientes. Quando um cliente
@@ -239,8 +239,8 @@ function ChatContent() {
 
             {/* Passos */}
             {user?.role !== 'caregiver' && (
-              <div className="bg-gray-50 rounded-xl p-4 mb-6 text-left">
-                <p className="text-sm font-medium text-gray-700 mb-3">
+              <div className="bg-sand-50 rounded-xl p-4 mb-6 text-left">
+                <p className="text-sm font-medium text-foreground/80 mb-3">
                   Como funciona:
                 </p>
                 <div className="space-y-3">
@@ -248,7 +248,7 @@ function ChatContent() {
                     <div className="w-6 h-6 bg-primary-600 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">
                       1
                     </div>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-muted-foreground">
                       Encontre um cuidador que atenda às suas necessidades
                     </p>
                   </div>
@@ -256,7 +256,7 @@ function ChatContent() {
                     <div className="w-6 h-6 bg-primary-600 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">
                       2
                     </div>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-muted-foreground">
                       Solicite um atendimento informando data e local
                     </p>
                   </div>
@@ -264,7 +264,7 @@ function ChatContent() {
                     <div className="w-6 h-6 bg-primary-600 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">
                       3
                     </div>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-muted-foreground">
                       Após a solicitação, o chat será liberado automaticamente!
                     </p>
                   </div>
@@ -292,7 +292,7 @@ function ChatContent() {
             )}
 
             {/* Mensagem de incentivo */}
-            <p className="text-xs text-gray-400 mt-4 flex items-center justify-center gap-1">
+            <p className="text-xs text-muted-foreground mt-4 flex items-center justify-center gap-1">
               <Heart className="w-3 h-3 text-red-400" />
               Cuidar de quem amamos é um ato de amor
             </p>
@@ -303,13 +303,13 @@ function ChatContent() {
   }
 
   return (
-    <div className="h-[calc(100dvh-64px)] min-h-0 bg-gray-50">
+    <div className="h-[calc(100dvh-64px)] min-h-0 bg-sand-50">
       <div className="max-w-7xl mx-auto h-full px-0 py-0 sm:px-4 sm:py-6">
         <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-0 lg:gap-6 h-full">
           {/* Lista de conversas */}
           <div className={`card overflow-hidden h-full flex-col ${selectedConversation ? 'hidden lg:flex' : 'flex'}`}>
-            <div className="p-4 sm:p-5 border-b border-gray-100">
-              <h1 className="font-bold text-lg text-gray-900 flex items-center gap-2">
+            <div className="p-4 sm:p-5 border-b border-sand-200">
+              <h1 className="font-bold text-lg text-foreground flex items-center gap-2">
                 <MessageCircle className="w-5 h-5 text-primary-600" />
                 Conversas
               </h1>
@@ -323,7 +323,7 @@ function ChatContent() {
                   <button
                     key={conversation._id}
                     onClick={() => openConversation(conversation)}
-                    className={`w-full text-left p-3.5 sm:p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors ${
+                    className={`w-full text-left p-3.5 sm:p-4 border-b border-sand-200 hover:bg-sand-50 transition-colors ${
                       selectedConversation?._id === conversation._id
                         ? 'bg-primary-50'
                         : ''
@@ -338,7 +338,7 @@ function ChatContent() {
 
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="font-medium text-gray-900 truncate">
+                          <p className="font-medium text-foreground truncate">
                             {otherUser?.name || 'Usuário'}
                           </p>
 
@@ -349,7 +349,7 @@ function ChatContent() {
                           )}
                         </div>
 
-                        <p className="text-xs text-gray-500 truncate mt-1">
+                        <p className="text-xs text-muted-foreground truncate mt-1">
                           {conversation.lastMessage || 'Sem mensagens'}
                         </p>
                       </div>
@@ -363,9 +363,9 @@ function ChatContent() {
           {/* Área do chat */}
           <div className={`card h-full flex-col overflow-hidden ${selectedConversation ? 'flex' : 'hidden lg:flex'}`}>
             {!selectedConversation ? (
-              <div className="flex-1 flex items-center justify-center text-gray-400 text-center px-6">
+              <div className="flex-1 flex items-center justify-center text-muted-foreground text-center px-6">
                 <div>
-                  <MessageCircle className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+                  <MessageCircle className="w-12 h-12 text-muted-foreground/50 mx-auto mb-3" />
                   <p className="font-medium">Selecione uma conversa</p>
                   <p className="text-sm mt-1">
                     Escolha uma conversa ao lado para começar
@@ -374,7 +374,7 @@ function ChatContent() {
               </div>
             ) : (
               <>
-                <div className="p-3 sm:p-4 border-b border-gray-100 bg-white">
+                <div className="p-3 sm:p-4 border-b border-sand-200 bg-card">
                   <div className="flex items-center justify-between gap-2 sm:gap-4">
                     <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                       <button
@@ -383,7 +383,7 @@ function ChatContent() {
                           setSelectedConversation(null);
                           setMessages([]);
                         }}
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 lg:hidden"
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-sand-100 hover:text-foreground lg:hidden"
                         aria-label="Voltar para conversas"
                       >
                         <ArrowLeft className="h-5 w-5" />
@@ -394,10 +394,10 @@ function ChatContent() {
                         size={44}
                       />
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-gray-900">
+                        <p className="truncate font-semibold text-foreground">
                           {getOtherUser(selectedConversation)?.name || 'Usuário'}
                         </p>
-                        <p className="hidden text-xs text-gray-500 sm:block">
+                        <p className="hidden text-xs text-muted-foreground sm:block">
                           Conversa com este profissional
                         </p>
                       </div>
@@ -414,13 +414,13 @@ function ChatContent() {
                   </div>
                 </div>
 
-                <div className="flex-1 min-h-0 space-y-3 overflow-y-auto bg-gray-50 p-3 sm:p-4">
+                <div className="flex-1 min-h-0 space-y-3 overflow-y-auto bg-sand-50 p-3 sm:p-4">
                   {loadingMessages ? (
                     <div className="flex items-center justify-center h-full">
                       <Loader2 className="w-6 h-6 text-primary-600 animate-spin" />
                     </div>
                   ) : messages.length === 0 ? (
-                    <div className="text-center text-gray-400 text-sm py-10">
+                    <div className="text-center text-muted-foreground text-sm py-10">
                       Nenhuma mensagem ainda. Envie a primeira!
                     </div>
                   ) : (
@@ -439,13 +439,13 @@ function ChatContent() {
                             className={`max-w-[88%] px-3.5 py-2.5 text-sm shadow-sm sm:max-w-[75%] sm:px-4 sm:py-3 ${
                               isMine
                                 ? 'bg-primary-600 text-white rounded-br-md'
-                                : 'bg-white text-gray-800 border border-gray-200 rounded-bl-md'
+                                : 'bg-card text-foreground border border-border rounded-bl-md'
                             }`}
                           >
                             <p>{msg.content}</p>
                             <p
                               className={`text-[10px] mt-1 ${
-                                isMine ? 'text-white/70' : 'text-gray-400'
+                                isMine ? 'text-white/70' : 'text-muted-foreground'
                               }`}
                             >
                               {msg.createdAt
@@ -467,7 +467,7 @@ function ChatContent() {
                   <div ref={messagesEndRef} />
                 </div>
 
-                <div className="flex gap-2 border-t border-gray-100 bg-white p-3 sm:gap-3 sm:p-4">
+                <div className="flex gap-2 border-t border-sand-200 bg-card p-3 sm:gap-3 sm:p-4">
                   <input
                     type="text"
                     value={message}

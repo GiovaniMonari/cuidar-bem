@@ -48,8 +48,12 @@ export class BookingsController {
   @Get(':id')
   @ApiOperation({ summary: 'Buscar um agendamento por ID' })
   @ApiParam({ name: 'id', description: 'ID do agendamento' })
-  findOne(@Param('id') id: string) {
-    return this.bookingsService.findOne(id);
+  findOne(@Param('id') id: string, @Request() req) {
+    return this.bookingsService.findOneForUser(
+      id,
+      req.user.userId,
+      req.user.role,
+    );
   }
 
   @Post(':id/check-in')

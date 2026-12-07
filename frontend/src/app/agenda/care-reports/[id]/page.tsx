@@ -154,10 +154,10 @@ export default function CareReportDetailPage() {
 
   if (authLoading || loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-sand-50 flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-8 h-8 text-blue-600 animate-spin mx-auto" />
-          <p className="text-sm text-gray-500 mt-2">Carregando relatório...</p>
+          <Loader2 className="w-8 h-8 text-primary-600 animate-spin mx-auto" />
+          <p className="text-sm text-muted-foreground mt-2">Carregando relatório...</p>
         </div>
       </div>
     );
@@ -165,11 +165,11 @@ export default function CareReportDetailPage() {
 
   if (error || !report) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-sand-50">
         <div className="max-w-2xl mx-auto px-4 py-8">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6"
+            className="flex items-center gap-2 text-primary-600 hover:text-primary-700 mb-6"
           >
             <ChevronLeft className="w-4 h-4" />
             Voltar
@@ -192,25 +192,25 @@ export default function CareReportDetailPage() {
   const isCaregiver = user?.role === 'caregiver';
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="min-h-screen bg-sand-50 pb-20">
       <div className="max-w-3xl mx-auto px-4 py-6">
         {/* Header */}
         <div className="mb-4">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-1 text-blue-600 hover:text-blue-700 mb-4"
+            className="flex items-center gap-1 text-primary-600 hover:text-primary-700 mb-4"
           >
             <ChevronLeft className="w-4 h-4" />
             Voltar
           </button>
 
-          <h1 className="text-xl font-bold text-gray-900">Relatório de Cuidados</h1>
+          <h1 className="text-xl font-bold text-foreground">Relatório de Cuidados</h1>
         </div>
 
         {/* Card Principal */}
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm mb-4">
+        <div className="bg-card rounded-xl border border-border overflow-hidden shadow-sm mb-4">
           {/* Header do Card */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3">
+          <div className="bg-gradient-to-r from-primary-700 to-primary-800 px-4 py-3">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
@@ -250,10 +250,10 @@ export default function CareReportDetailPage() {
           </div>
 
           {/* Metadados */}
-          <div className="px-4 py-3 bg-gray-50 border-b border-gray-200">
+          <div className="px-4 py-3 bg-sand-50 border-b border-border">
             <div className="grid grid-cols-2 gap-3 text-sm">
-              <div className="flex items-center gap-2 text-gray-600">
-                <Calendar className="w-4 h-4 text-blue-600" />
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Calendar className="w-4 h-4 text-primary-600" />
                 <span>
                   {new Date(report.createdAt).toLocaleDateString('pt-BR', {
                     day: '2-digit',
@@ -262,8 +262,8 @@ export default function CareReportDetailPage() {
                   })}
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-gray-600">
-                <Clock className="w-4 h-4 text-blue-600" />
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Clock className="w-4 h-4 text-primary-600" />
                 <span>
                   {new Date(report.createdAt).toLocaleTimeString('pt-BR', {
                     hour: '2-digit',
@@ -275,10 +275,10 @@ export default function CareReportDetailPage() {
 
             {/* Serviço */}
             {report.bookingId && (
-              <div className="mt-3 pt-3 border-t border-gray-200">
-                <p className="text-xs text-gray-500 mb-1">Serviço</p>
-                <p className="font-medium text-gray-900">{report.bookingId.serviceName}</p>
-                <p className="text-xs text-gray-500 mt-1">
+              <div className="mt-3 pt-3 border-t border-border">
+                <p className="text-xs text-muted-foreground mb-1">Serviço</p>
+                <p className="font-medium text-foreground">{report.bookingId.serviceName}</p>
+                <p className="text-xs text-muted-foreground mt-1">
                   {new Date(report.bookingId.startDate).toLocaleDateString('pt-BR')} - {' '}
                   {new Date(report.bookingId.endDate).toLocaleDateString('pt-BR')}
                 </p>
@@ -290,13 +290,13 @@ export default function CareReportDetailPage() {
           <div className="p-4 space-y-4">
             {/* Estado Emocional */}
             {moodConfig && (
-              <div className={`${moodConfig.bg} rounded-xl p-4 border border-gray-200`}>
+              <div className={`${moodConfig.bg} rounded-xl p-4 border border-border`}>
                 <div className="flex items-center gap-3">
                   <div className={`w-12 h-12 ${moodConfig.bg} rounded-full flex items-center justify-center ring-2 ring-offset-2 ${moodConfig.color.replace('text-', 'ring-')}`}>
                     <moodConfig.icon className={`w-7 h-7 ${moodConfig.color}`} />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-600 font-medium">Estado Emocional</p>
+                    <p className="text-xs text-muted-foreground font-medium">Estado Emocional</p>
                     <p className={`text-lg font-semibold ${moodConfig.color}`}>
                       {moodConfig.label}
                     </p>
@@ -307,25 +307,25 @@ export default function CareReportDetailPage() {
 
             {/* Resumo */}
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                <Stethoscope className="w-4 h-4 text-blue-600" />
+              <h3 className="font-semibold text-foreground mb-2 flex items-center gap-2">
+                <Stethoscope className="w-4 h-4 text-primary-600" />
                 Resumo do Atendimento
               </h3>
-              <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
+              <p className="text-foreground/80 leading-relaxed whitespace-pre-wrap">
                 {report.content}
               </p>
             </div>
 
             {/* Nível de Dor */}
             {report.painLevel !== undefined && report.painLevel > 0 && (
-              <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+              <div className="bg-sand-50 rounded-xl p-4 border border-border">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Heart className={`w-5 h-5 ${
                       report.painLevel <= 3 ? 'text-yellow-500' :
                       report.painLevel <= 6 ? 'text-orange-500' : 'text-red-500'
                     }`} />
-                    <span className="font-medium text-gray-900">Nível de Dor</span>
+                    <span className="font-medium text-foreground">Nível de Dor</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`text-2xl font-bold ${
@@ -334,10 +334,10 @@ export default function CareReportDetailPage() {
                     }`}>
                       {report.painLevel}
                     </span>
-                    <span className="text-gray-500">/10</span>
+                    <span className="text-muted-foreground">/10</span>
                   </div>
                 </div>
-                <div className="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div className="mt-2 h-2 bg-sand-200 rounded-full overflow-hidden">
                   <div 
                     className={`h-full rounded-full ${
                       report.painLevel <= 3 ? 'bg-yellow-500' :
@@ -352,7 +352,7 @@ export default function CareReportDetailPage() {
             {/* Atividades Realizadas */}
             {report.careActivities && report.careActivities.length > 0 && (
               <div>
-                <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                <h3 className="font-semibold text-foreground mb-2 flex items-center gap-2">
                   <Check className="w-4 h-4 text-green-600" />
                   Atividades Realizadas
                 </h3>
@@ -389,8 +389,8 @@ export default function CareReportDetailPage() {
             {/* Fotos */}
             {report.photos && report.photos.length > 0 && (
               <div>
-                <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <ImageIcon className="w-4 h-4 text-blue-600" />
+                <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
+                  <ImageIcon className="w-4 h-4 text-primary-600" />
                   Registros Fotográficos ({report.photos.length})
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -398,14 +398,14 @@ export default function CareReportDetailPage() {
                     <button
                       key={idx}
                       onClick={() => setSelectedPhoto(photo)}
-                      className="relative aspect-square rounded-xl overflow-hidden border-2 border-gray-200 hover:border-blue-500 transition group"
+                      className="relative aspect-square rounded-xl overflow-hidden border-2 border-border hover:border-primary-500 transition group"
                     >
                       <img
                         src={photo}
                         alt={`Foto ${idx + 1}`}
                         className="w-full h-full object-cover group-hover:scale-105 transition"
                       />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center">
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-primary-900/10 transition flex items-center justify-center">
                         <ImageIcon className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition" />
                       </div>
                     </button>
@@ -417,7 +417,7 @@ export default function CareReportDetailPage() {
 
           {/* Footer - REMOVIDO O ID */}
           {report.updatedAt && report.updatedAt !== report.createdAt && (
-            <div className="px-4 py-3 bg-gray-50 border-t border-gray-200 text-xs text-gray-500">
+            <div className="px-4 py-3 bg-sand-50 border-t border-border text-xs text-muted-foreground">
               <p>
                 Última atualização: {new Date(report.updatedAt).toLocaleDateString('pt-BR', {
                   day: '2-digit',
@@ -568,8 +568,8 @@ function DetailedChecklist({ report }: { report: CareReport }) {
 
   return (
     <div>
-      <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-        <Check className="w-4 h-4 text-blue-600" />
+      <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
+        <Check className="w-4 h-4 text-primary-600" />
         Avaliação Detalhada
       </h3>
       <div className="space-y-3">
@@ -592,7 +592,7 @@ function DetailedChecklist({ report }: { report: CareReport }) {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-medium text-gray-900">{item.label}</span>
+                  <span className="font-medium text-foreground">{item.label}</span>
                   {typeof item.value === 'boolean' ? (
                     item.value ? (
                       <Check className="w-5 h-5 text-green-600" />
@@ -608,7 +608,7 @@ function DetailedChecklist({ report }: { report: CareReport }) {
                   )}
                 </div>
                 {item.details && (
-                  <p className="text-sm text-gray-700 mt-1">{item.details}</p>
+                  <p className="text-sm text-foreground/80 mt-1">{item.details}</p>
                 )}
               </div>
             </div>

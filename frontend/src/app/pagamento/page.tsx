@@ -15,13 +15,13 @@ function SuccessContent() {
         <div className="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-10 h-10 text-green-600" />
         </div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">
+        <h1 className="text-2xl font-bold text-foreground mb-2">
           Pagamento Confirmado!
         </h1>
-        <p className="text-gray-500 mb-2">
+        <p className="text-muted-foreground mb-2">
           Seu pagamento foi processado com sucesso.
         </p>
-        <p className="text-sm text-blue-600 bg-blue-50 rounded-lg p-3 mb-6">
+        <p className="text-sm text-primary-600 bg-primary-50 rounded-lg p-3 mb-6">
           🔒 O valor ficará retido na plataforma até a conclusão do serviço,
           garantindo a segurança da transação.
         </p>

@@ -1,4 +1,4 @@
-import { Controller, Post, Body, HttpCode, HttpStatus, Logger, UseGuards, Get, Param, Req, Res } from '@nestjs/common';
+import { Controller, Post, Body, HttpCode, HttpStatus, Logger, UseGuards, Get, Param, Req, Res, Headers } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { Response } from 'express';
 import { InjectQueue } from '@nestjs/bullmq';
@@ -33,12 +33,16 @@ export class PaymentsController {
       const paymentId = String(body.data.id);
 
       try {
-        // ENFILEIRAMENTO COM IDEMPOTÊNCIA: Define o 'jobId' igual ao ID do pagamento.
-        // O Redis descarta na hora qualquer tentativa duplicada enviada em paralelo (0.1.4, 0.1.6)
+        // Deduplica apenas a MESMA notificação (mesmo body.id). Notificações
+        // diferentes do mesmo pagamento (pending -> approved) precisam entrar.
+        const notificationId = String(body.id || Date.now()).replace(
+          /[^a-zA-Z0-9_-]/g,
+          '',
+        );
         await this.paymentsQueue.add(
           'process-payment-update',
           { paymentId },
-          { jobId: `mp:${paymentId}` } 
+          { jobId: `mp-${paymentId}-${notificationId}` },
         );
 
         this.logger.log(`🚀 Webhook do pagamento ${paymentId} enviado para a fila.`);
@@ -56,10 +60,28 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @Get('booking/:bookingId')
-  @ApiOperation({ summary: 'Buscar pagamentos de um agendamento' })
+  @ApiOperation({ summary: 'Buscar pagamento de um agendamento (somente leitura)' })
   @ApiParam({ name: 'bookingId', description: 'ID do agendamento' })
-  findByBooking(@Param('bookingId') bookingId: string) {
-    return this.paymentsService.findByBooking(bookingId);
+  findByBooking(@Param('bookingId') bookingId: string, @Req() req) {
+    return this.paymentsService.findByBookingForUser(
+      bookingId,
+      req.user.userId,
+      req.user.role,
+    );
+  }
+
+  // Cria (ou reutiliza) a cobrança do agendamento de forma explícita
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @Post('booking/:bookingId')
+  @ApiOperation({ summary: 'Criar cobrança de um agendamento' })
+  @ApiParam({ name: 'bookingId', description: 'ID do agendamento' })
+  ensurePayment(@Param('bookingId') bookingId: string, @Req() req) {
+    return this.paymentsService.ensurePaymentForUser(
+      bookingId,
+      req.user.userId,
+      req.user.role,
+    );
   }
 
   // Listar meus pagamentos
@@ -77,8 +99,12 @@ export class PaymentsController {
   @Post('pix/:bookingId')
   @ApiOperation({ summary: 'Gerar pagamento PIX para um agendamento' })
   @ApiParam({ name: 'bookingId', description: 'ID do agendamento' })
-  generatePix(@Param('bookingId') bookingId: string) {
-    return this.paymentsService.generatePixPayment(bookingId);
+  generatePix(@Param('bookingId') bookingId: string, @Req() req) {
+    return this.paymentsService.generatePixPayment(
+      bookingId,
+      req.user.userId,
+      req.user.role,
+    );
   }
 
   // Simular pagamento (para testes)
@@ -87,8 +113,12 @@ export class PaymentsController {
   @Post('simulate/:bookingId')
   @ApiOperation({ summary: 'Simular pagamento de um agendamento (testes)' })
   @ApiParam({ name: 'bookingId', description: 'ID do agendamento' })
-  simulatePayment(@Param('bookingId') bookingId: string) {
-    return this.paymentsService.simulatePayment(bookingId);
+  simulatePayment(@Param('bookingId') bookingId: string, @Req() req) {
+    return this.paymentsService.simulatePayment(
+      bookingId,
+      req.user.userId,
+      req.user.role,
+    );
   }
 
   @UseGuards(JwtAuthGuard)
@@ -96,8 +126,16 @@ export class PaymentsController {
   @Post('withdraw')
   @ApiOperation({ summary: 'Solicitar saque do saldo disponível' })
   @ApiBody({ type: CreateWithdrawalDto })
-  requestWithdrawal(@Req() req, @Body() dto: CreateWithdrawalDto) {
-    return this.paymentsService.requestWithdrawal(req.user.userId, dto.amount);
+  requestWithdrawal(
+    @Req() req,
+    @Body() dto: CreateWithdrawalDto,
+    @Headers('idempotency-key') idempotencyKey?: string,
+  ) {
+    return this.paymentsService.requestWithdrawal(
+      req.user.userId,
+      dto.amount,
+      dto.idempotencyKey || idempotencyKey,
+    );
   }
 
   @UseGuards(JwtAuthGuard)

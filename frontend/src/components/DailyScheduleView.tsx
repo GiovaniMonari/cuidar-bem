@@ -114,8 +114,8 @@ export function DailyScheduleView({
     <div className="space-y-3">
       <div className="flex flex-col gap-2 px-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
-          <Clock className="w-4 h-4 text-gray-500" />
-          <span className="text-sm font-medium text-gray-700">
+          <Clock className="w-4 h-4 text-muted-foreground" />
+          <span className="text-sm font-medium text-foreground/80">
             {new Date(date + 'T00:00:00').toLocaleDateString('pt-BR', {
               weekday: 'long',
               day: '2-digit',
@@ -123,7 +123,7 @@ export function DailyScheduleView({
             })}
           </span>
         </div>
-        <div className="flex items-center gap-3 text-xs text-gray-600 flex-wrap">
+        <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
           <span>
             {availableSlots.length} período{availableSlots.length !== 1 ? 's' : ''} disponível{availableSlots.length !== 1 ? 'is' : ''}
           </span>
@@ -137,9 +137,9 @@ export function DailyScheduleView({
 
       <div className="md:hidden space-y-2">
         {allSlots.length === 0 ? (
-          <div className="rounded-xl border border-gray-200 bg-white p-6 text-center">
-            <Clock className="w-10 h-10 text-gray-300 mx-auto mb-2" />
-            <p className="text-sm text-gray-500">Nenhum horário disponível</p>
+          <div className="rounded-xl border border-border bg-card p-6 text-center">
+            <Clock className="w-10 h-10 text-muted-foreground/50 mx-auto mb-2" />
+            <p className="text-sm text-muted-foreground">Nenhum horário disponível</p>
           </div>
         ) : (
           allSlots.map((slot, idx) => (
@@ -159,7 +159,7 @@ export function DailyScheduleView({
                 >
                   {slot.type === 'available' ? 'Disponível' : 'Indisponível'}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-muted-foreground">
                   {Math.max(
                     1,
                     Math.round(
@@ -183,35 +183,35 @@ export function DailyScheduleView({
         )}
       </div>
 
-      <div className="hidden md:block bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <div className="flex border-b border-gray-100 bg-gray-50">
-          <div className="w-16 flex-shrink-0 border-r border-gray-100 px-3 py-2 text-center">
-            <p className="text-xs font-semibold text-gray-500">Hora</p>
+      <div className="hidden md:block bg-card rounded-xl border border-border overflow-hidden">
+        <div className="flex border-b border-sand-200 bg-sand-50">
+          <div className="w-16 flex-shrink-0 border-r border-sand-200 px-3 py-2 text-center">
+            <p className="text-xs font-semibold text-muted-foreground">Hora</p>
           </div>
           <div className="flex-1 px-4 py-2">
-            <p className="text-xs font-semibold text-gray-500">Agenda do dia</p>
+            <p className="text-xs font-semibold text-muted-foreground">Agenda do dia</p>
           </div>
         </div>
 
         <div className="overflow-x-auto">
           <div className="flex min-w-[620px]">
-            <div className="w-14 sm:w-16 flex-shrink-0 border-r border-gray-100 bg-gray-50">
+            <div className="w-14 sm:w-16 flex-shrink-0 border-r border-sand-200 bg-sand-50">
               {hours.map((hour, idx) => (
                 <div
                   key={`hour-${hour}`}
-                  className="h-[60px] border-b border-gray-100 px-2 text-xs text-gray-500 font-semibold flex items-start justify-center pt-1.5"
+                  className="h-[60px] border-b border-sand-200 px-2 text-xs text-muted-foreground font-semibold flex items-start justify-center pt-1.5"
                 >
                   {String(hour).padStart(2, '0')}:00
                 </div>
               ))}
             </div>
 
-            <div className="flex-1 relative bg-white" style={{ minHeight: '900px' }}>
+            <div className="flex-1 relative bg-card" style={{ minHeight: '900px' }}>
               <div className="absolute inset-0 pointer-events-none">
                 {hours.map((hour, idx) => (
                   <div
                     key={`line-${hour}`}
-                    className={`h-[60px] ${idx < hours.length - 1 ? 'border-b border-gray-100' : ''}`}
+                    className={`h-[60px] ${idx < hours.length - 1 ? 'border-b border-sand-200' : ''}`}
                   />
                 ))}
               </div>
@@ -265,8 +265,8 @@ export function DailyScheduleView({
                 {allSlots.length === 0 && (
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center">
-                      <Clock className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                      <p className="text-sm text-gray-500">Nenhum horário disponível</p>
+                      <Clock className="w-12 h-12 text-muted-foreground/50 mx-auto mb-3" />
+                      <p className="text-sm text-muted-foreground">Nenhum horário disponível</p>
                     </div>
                   </div>
                 )}
@@ -277,7 +277,7 @@ export function DailyScheduleView({
       </div>
 
       {/* Legenda */}
-      <div className="flex items-center gap-4 text-xs text-gray-600 px-2 flex-wrap">
+      <div className="flex items-center gap-4 text-xs text-muted-foreground px-2 flex-wrap">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded bg-green-50 border border-green-300"></div>
           <span>Disponível</span>

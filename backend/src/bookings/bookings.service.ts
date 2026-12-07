@@ -19,6 +19,7 @@ import {
   normalizeAvailabilityCalendar,
 } from '../common/utils/availability';
 import { EmailProducer } from 'src/queue/email.producer';
+import { ServicesService } from '../services/services.service';
 
 const SERVICE_CONSENT_VERSION = '2026-09-15';
 const SERVICE_CONSENT_TEXT =
@@ -49,12 +50,20 @@ export class BookingsService {
     'semanal_noite',
     'mensal_noite',
   ];
+  private readonly allowedStatusTransitions: Record<string, string[]> = {
+    pending: ['confirmed', 'cancelled'],
+    confirmed: ['cancelled'],
+    in_progress: ['completed', 'cancelled'],
+    completed: [],
+    cancelled: [],
+  };
 
   constructor(
     @InjectModel(Booking.name) private bookingModel: Model<BookingDocument>,
     private emailProducer: EmailProducer,
     @Inject(forwardRef(() => ChatService))
     private chatService: ChatService,
+    private servicesService: ServicesService,
   ) {}
 
   setPaymentsService(paymentsService: any) {
@@ -220,6 +229,27 @@ export class BookingsService {
       );
     }
 
+    // O preço é sempre calculado no servidor a partir do catálogo de serviços.
+    // Valores enviados pelo cliente (totalAmount/discount) são ignorados.
+    let pricing: Awaited<ReturnType<ServicesService['calculatePrice']>>;
+    try {
+      pricing = await this.servicesService.calculatePrice(
+        dto.serviceType,
+        dto.durationKey,
+        Number(selectedService.pricePerHour),
+      );
+    } catch {
+      throw new BadRequestException(
+        'Serviço ou duração inválidos para este agendamento.',
+      );
+    }
+
+    if (Number(dto.durationHours) !== Number(pricing.duration.hours)) {
+      throw new ForbiddenException(
+        'A duração informada não corresponde à duração do serviço.',
+      );
+    }
+
     const normalizedAvailability = normalizeAvailabilityCalendar(
       caregiver.availabilityCalendar || [],
     );
@@ -264,6 +294,12 @@ export class BookingsService {
 
     const booking = new this.bookingModel({
       ...dto,
+      pricePerHour: pricing.pricePerHour,
+      durationHours: pricing.duration.hours,
+      durationLabel: dto.durationLabel || pricing.duration.label,
+      discount: pricing.discount,
+      totalAmount: pricing.totalAmount,
+      serviceName: dto.serviceName || pricing.service.name,
       clientId,
       serviceConsentVersion: SERVICE_CONSENT_VERSION,
       serviceConsentText: SERVICE_CONSENT_TEXT,
@@ -303,7 +339,7 @@ export class BookingsService {
         durationLabel: dto.durationLabel || `${dto.durationHours}h`,
         startDate: new Date(dto.startDate).toLocaleString('pt-BR'),
         address: dto.address || '',
-        totalAmount: dto.totalAmount,
+        totalAmount: saved.totalAmount,
         notes: dto.notes,
       }).catch(err => this.logger.error(`Erro ao enfileirar email do cuidador: ${err.message}`));
       
@@ -322,8 +358,8 @@ export class BookingsService {
         caregiverName: caregiverUser?.name || 'Cuidador',
         serviceName: dto.serviceName || dto.serviceType || 'Atendimento',
         startDate: new Date(dto.startDate).toLocaleString('pt-BR'),
-        totalAmount: dto.totalAmount,
-        durationLabel: dto.durationLabel || `${dto.durationHours}`
+        totalAmount: saved.totalAmount,
+        durationLabel: saved.durationLabel || `${saved.durationHours}`
       }).catch(err => this.logger.error(`Erro ao enfileirar email do cliente: ${err.message}`));
       
       emailPromises.push(promise);
@@ -504,6 +540,13 @@ export class BookingsService {
       return booking;
     }
 
+    const allowedTransitions = this.allowedStatusTransitions[previousStatus] || [];
+    if (!allowedTransitions.includes(status)) {
+      throw new ForbiddenException(
+        `Não é possível alterar um agendamento ${previousStatus} para ${status}.`,
+      );
+    }
+
     if (status === 'in_progress') {
       throw new ForbiddenException(
         'Use a ação de check-in para iniciar o atendimento.',
@@ -600,9 +643,10 @@ export class BookingsService {
     caregiverUser: any,
   ) {
     try {
-      // Reembolso
+      // Reembolso (consulta somente leitura: não cria cobrança no cancelamento)
       if (this.paymentsService) {
-        const payment = await this.paymentsService.findByBooking(bookingId);
+        const payment =
+          await this.paymentsService.findExistingByBooking(bookingId);
         if (payment && ['held', 'paid'].includes(payment.status)) {
           await this.paymentsService.refundPayment(bookingId);
           this.logger.log(`💸 Reembolso processado para booking ${bookingId}`);
@@ -806,6 +850,26 @@ export class BookingsService {
         path: 'caregiverId',
         populate: { path: 'userId', select: 'name email phone avatar role' },
       });
+  }
+
+  async findOneForUser(id: string, userId: string, role: string) {
+    const booking = await this.findOne(id);
+    if (!booking) {
+      throw new NotFoundException('Agendamento não encontrado');
+    }
+
+    const client = booking.clientId as any;
+    const caregiverUser = (booking.caregiverId as any)?.userId;
+    const isClient = client?._id?.toString() === userId;
+    const isCaregiver = caregiverUser?._id?.toString() === userId;
+
+    if (role !== 'admin' && !isClient && !isCaregiver) {
+      throw new ForbiddenException(
+        'Sem permissão para acessar este agendamento.',
+      );
+    }
+
+    return booking;
   }
 
   async canReview(

@@ -203,7 +203,7 @@ export function ServiceSelector({
     <div className="space-y-6">
       {/* Step 1 */}
       <div>
-        <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+        <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
           <span className="bg-primary-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
             1
           </span>
@@ -217,7 +217,7 @@ export function ServiceSelector({
 
             return (
               <div key={category}>
-                <h4 className="text-sm font-medium text-gray-500 mb-2 flex items-center gap-1.5">
+                <h4 className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-1.5">
                   <CatIcon className="w-4 h-4" />
                   {catInfo.label}
                 </h4>
@@ -236,25 +236,25 @@ export function ServiceSelector({
                         className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
                           isSelected
                             ? 'border-primary-500 bg-primary-50 shadow-md'
-                            : 'border-gray-200 hover:border-gray-300 bg-white hover:shadow-sm'
+                            : 'border-border hover:border-input bg-card hover:shadow-sm'
                         }`}
                       >
                         <div className="flex items-start gap-3">
                           <div
                             className={`p-2.5 rounded-xl flex-shrink-0 ${
-                              isSelected ? 'bg-primary-100' : 'bg-gray-100'
+                              isSelected ? 'bg-primary-100' : 'bg-sand-100'
                             }`}
                           >
                             <Icon
                               className={`w-5 h-5 ${
-                                isSelected ? 'text-primary-600' : 'text-gray-500'
+                                isSelected ? 'text-primary-600' : 'text-muted-foreground'
                               }`}
                             />
                           </div>
 
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
-                              <h5 className="font-semibold text-gray-900 text-sm">
+                              <h5 className="font-semibold text-foreground text-sm">
                                 {service.name}
                               </h5>
 
@@ -263,7 +263,7 @@ export function ServiceSelector({
                               </span>
                             </div>
 
-                            <p className="text-gray-500 text-xs mt-1 line-clamp-2">
+                            <p className="text-muted-foreground text-xs mt-1 line-clamp-2">
                               {service.description}
                             </p>
                           </div>
@@ -285,27 +285,27 @@ export function ServiceSelector({
       {/* Step 2 */}
       {selectedService && (
         <div className="animate-fade-in">
-          <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+          <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
             <span className="bg-primary-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
               2
             </span>
             Duração do Atendimento
           </h3>
 
-          <div className="bg-gray-50 rounded-xl p-4 mb-4">
+          <div className="bg-sand-50 rounded-xl p-4 mb-4">
             <div className="flex items-center gap-2 mb-2">
               <Tag className="w-4 h-4 text-primary-600" />
-              <span className="font-semibold text-gray-900 text-sm">
+              <span className="font-semibold text-foreground text-sm">
                 {selectedService.name}
               </span>
             </div>
 
             {selectedService.includes?.length > 0 && (
               <div className="mt-3">
-                <p className="text-xs font-medium text-gray-500 mb-2">O que está incluído:</p>
+                <p className="text-xs font-medium text-muted-foreground mb-2">O que está incluído:</p>
                 <div className="grid grid-cols-2 gap-1.5">
                   {selectedService.includes.map((item, i) => (
-                    <div key={i} className="flex items-start gap-1.5 text-xs text-gray-600">
+                    <div key={i} className="flex items-start gap-1.5 text-xs text-muted-foreground">
                       <Check className="w-3 h-3 text-green-500 mt-0.5 flex-shrink-0" />
                       <span>{item}</span>
                     </div>
@@ -334,7 +334,7 @@ export function ServiceSelector({
                   className={`w-full p-4 rounded-xl border-2 text-left transition-all relative ${
                     isSelected
                       ? 'border-primary-500 bg-primary-50 shadow-md'
-                      : 'border-gray-200 hover:border-gray-300 bg-white hover:shadow-sm'
+                      : 'border-border hover:border-input bg-card hover:shadow-sm'
                   } ${calculating ? 'opacity-50' : ''}`}
                 >
                   {discountPercent > 0 && (
@@ -347,28 +347,28 @@ export function ServiceSelector({
                   <div className="flex items-center gap-3">
                     <div
                       className={`p-2.5 rounded-xl flex-shrink-0 ${
-                        isSelected ? 'bg-primary-100' : 'bg-gray-100'
+                        isSelected ? 'bg-primary-100' : 'bg-sand-100'
                       }`}
                     >
                       <DurationIcon
                         className={`w-5 h-5 ${
-                          isSelected ? 'text-primary-600' : 'text-gray-500'
+                          isSelected ? 'text-primary-600' : 'text-muted-foreground'
                         }`}
                       />
                     </div>
 
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-gray-900">
+                        <span className="font-semibold text-foreground">
                           {duration.label}
                         </span>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-muted-foreground">
                           ({duration.hours}h)
                         </span>
                       </div>
 
                       {duration.description && (
-                        <p className="text-xs text-gray-500 mt-0.5">
+                        <p className="text-xs text-muted-foreground mt-0.5">
                           {duration.description}
                         </p>
                       )}
@@ -376,7 +376,7 @@ export function ServiceSelector({
 
                     <div className="text-right flex-shrink-0">
                       {discountPercent > 0 && (
-                        <span className="text-xs text-gray-400 line-through block">
+                        <span className="text-xs text-muted-foreground line-through block">
                           R$ {baseTotal.toFixed(0)}
                         </span>
                       )}
@@ -399,7 +399,7 @@ export function ServiceSelector({
       {/* Step 3 - resumo */}
       {calculation && (
         <div className="animate-fade-in bg-gradient-to-br from-primary-50 to-accent-50 rounded-xl p-5 border border-primary-200">
-          <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+          <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
             <span className="bg-green-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">
               ✓
             </span>
@@ -408,23 +408,23 @@ export function ServiceSelector({
 
           <div className="space-y-3">
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Serviço</span>
-              <span className="font-medium text-gray-900">{calculation.service.name}</span>
+              <span className="text-muted-foreground">Serviço</span>
+              <span className="font-medium text-foreground">{calculation.service.name}</span>
             </div>
 
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Duração</span>
-              <span className="font-medium text-gray-900">{calculation.duration.label}</span>
+              <span className="text-muted-foreground">Duração</span>
+              <span className="font-medium text-foreground">{calculation.duration.label}</span>
             </div>
 
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Horas totais</span>
-              <span className="font-medium text-gray-900">{calculation.hours}h</span>
+              <span className="text-muted-foreground">Horas totais</span>
+              <span className="font-medium text-foreground">{calculation.hours}h</span>
             </div>
 
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Valor/hora do cuidador</span>
-              <span className="font-medium text-gray-900">
+              <span className="text-muted-foreground">Valor/hora do cuidador</span>
+              <span className="font-medium text-foreground">
                 R$ {calculation.pricePerHour.toFixed(2)}
               </span>
             </div>
@@ -432,8 +432,8 @@ export function ServiceSelector({
             {calculation.discount > 0 && (
               <>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Subtotal</span>
-                  <span className="text-gray-500">
+                  <span className="text-muted-foreground">Subtotal</span>
+                  <span className="text-muted-foreground">
                     R$ {calculation.baseTotal.toFixed(2)}
                   </span>
                 </div>
@@ -450,7 +450,7 @@ export function ServiceSelector({
 
             <div className="border-t border-primary-200 pt-3 mt-3">
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-900 text-lg">Total</span>
+                <span className="font-bold text-foreground text-lg">Total</span>
                 <span className="font-bold text-2xl text-primary-600">
                   R$ {calculation.totalAmount.toFixed(2)}
                 </span>

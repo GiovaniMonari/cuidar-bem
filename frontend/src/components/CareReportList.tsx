@@ -183,15 +183,15 @@ export function CareReportList({
   // ========== VISÃO DO CUIDADOR ==========
   if (isCaregiver) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+      <div className="bg-card rounded-xl border border-border overflow-hidden">
         {/* Header */}
-        <div className="px-3 py-2.5 border-b border-gray-100 bg-gray-50">
+        <div className="px-3 py-2.5 border-b border-sand-200 bg-sand-50">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <FileText className="w-4 h-4 text-blue-600" />
-              <h3 className="font-semibold text-gray-900 text-sm">Relatórios Enviados</h3>
+              <FileText className="w-4 h-4 text-primary-600" />
+              <h3 className="font-semibold text-foreground text-sm">Relatórios Enviados</h3>
             </div>
-            <span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-xs font-semibold">
+            <span className="bg-primary-100 text-primary-700 px-2 py-0.5 rounded-full text-xs font-semibold">
               {reports.length}
             </span>
           </div>
@@ -200,28 +200,28 @@ export function CareReportList({
         {/* Lista vazia */}
         {(!reports || reports.length === 0) ? (
           <div className="p-6 text-center">
-            <FileText className="w-8 h-8 text-gray-300 mx-auto mb-2" />
-            <p className="text-gray-500 text-sm">Nenhum relatório enviado.</p>
+            <FileText className="w-8 h-8 text-muted-foreground/50 mx-auto mb-2" />
+            <p className="text-muted-foreground text-sm">Nenhum relatório enviado.</p>
           </div>
         ) : (
           <>
             {/* Lista de relatórios */}
-            <div className="divide-y divide-gray-100">
+            <div className="divide-y divide-border/60">
               {sortedReports.slice(0, 3).map((report) => (
                 <div 
                   key={report._id} 
-                  className="px-3 py-2.5 hover:bg-gray-50 active:bg-gray-100 transition cursor-pointer group"
+                  className="px-3 py-2.5 hover:bg-sand-50 active:bg-sand-100 transition cursor-pointer group"
                   onClick={() => router.push(`/agenda/care-reports/${report._id}`)}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1 flex-wrap">
                         {isMultiDay && report.dayNumber && (
-                          <span className="px-1.5 py-0.5 bg-blue-100 text-blue-700 text-xs rounded font-medium">
+                          <span className="px-1.5 py-0.5 bg-primary-100 text-primary-700 text-xs rounded font-medium">
                             Dia {report.dayNumber}
                           </span>
                         )}
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-muted-foreground">
                           {new Date(report.createdAt).toLocaleDateString('pt-BR', {
                             day: '2-digit',
                             month: 'short',
@@ -235,7 +235,7 @@ export function CareReportList({
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-gray-700 line-clamp-2 group-hover:text-blue-600 transition">
+                      <p className="text-sm text-foreground/80 line-clamp-2 group-hover:text-primary-600 transition">
                         {report.content}
                       </p>
                     </div>
@@ -251,7 +251,7 @@ export function CareReportList({
             {reports.length > 3 && bookingId && (
               <Link
                 href={`/agenda/care-reports/history?booking=${bookingId}`}
-                className="flex items-center justify-center gap-1 py-2.5 text-sm text-blue-600 hover:bg-blue-50 active:bg-blue-100 transition border-t border-gray-100 font-medium"
+                className="flex items-center justify-center gap-1 py-2.5 text-sm text-primary-600 hover:bg-primary-50 active:bg-primary-100 transition border-t border-sand-200 font-medium"
               >
                 Ver todos ({reports.length})
                 <ChevronRight className="w-4 h-4" />
@@ -267,12 +267,12 @@ export function CareReportList({
   
   if (!reports || reports.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 p-6 text-center">
-        <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
-          <FileText className="w-6 h-6 text-gray-400" />
+      <div className="bg-card rounded-xl border border-border p-6 text-center">
+        <div className="w-12 h-12 bg-sand-100 rounded-full flex items-center justify-center mx-auto mb-3">
+          <FileText className="w-6 h-6 text-muted-foreground" />
         </div>
-        <h3 className="font-semibold text-gray-900 mb-1 text-sm">Nenhum relatório</h3>
-        <p className="text-gray-500 text-xs">Aguardando relatório do cuidador.</p>
+        <h3 className="font-semibold text-foreground mb-1 text-sm">Nenhum relatório</h3>
+        <p className="text-muted-foreground text-xs">Aguardando relatório do cuidador.</p>
       </div>
     );
   }
@@ -286,19 +286,19 @@ export function CareReportList({
     <div className="space-y-3">
       {/* Progresso para serviços multidia */}
       {isMultiDay && totalDays > 1 && (
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-3">
+        <div className="bg-primary-50 border border-primary-200 rounded-xl p-3">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-blue-900 flex items-center gap-1.5">
+            <span className="text-sm font-medium text-primary-900 flex items-center gap-1.5">
               <Calendar className="w-4 h-4" />
               Relatórios Recebidos
             </span>
-            <span className="text-blue-700 font-semibold text-sm">
+            <span className="text-primary-700 font-semibold text-sm">
               {reports.length}/{totalDays}
             </span>
           </div>
-          <div className="bg-blue-200 rounded-full h-1.5 overflow-hidden">
+          <div className="bg-primary-200 rounded-full h-1.5 overflow-hidden">
             <div 
-              className="bg-blue-600 h-full rounded-full transition-all"
+              className="bg-primary-600 h-full rounded-full transition-all"
               style={{ width: `${Math.min((reports.length / totalDays) * 100, 100)}%` }}
             />
           </div>
@@ -319,9 +319,9 @@ export function CareReportList({
       {reports.length > 3 && bookingId && (
         <Link
           href={`/agenda/care-reports/history?booking=${bookingId}`}
-          className="block bg-white rounded-xl border border-gray-200 p-3 text-center hover:bg-gray-50 active:bg-gray-100 transition"
+          className="block bg-card rounded-xl border border-border p-3 text-center hover:bg-sand-50 active:bg-sand-100 transition"
         >
-          <div className="flex items-center justify-center gap-2 text-blue-600 font-medium text-sm">
+          <div className="flex items-center justify-center gap-2 text-primary-600 font-medium text-sm">
             <Eye className="w-4 h-4" />
             Ver histórico completo ({reports.length} relatórios)
           </div>
@@ -348,11 +348,11 @@ function ClientReportCard({
 
   return (
     <div 
-      className="bg-white rounded-xl border border-gray-200 overflow-hidden cursor-pointer hover:shadow-lg hover:border-blue-300 transition-all"
+      className="bg-card rounded-xl border border-border overflow-hidden cursor-pointer hover:shadow-lg hover:border-primary-300 transition-all"
       onClick={() => router.push(`/agenda/care-reports/${report._id}`)}
     >
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-3 py-2">
+      <div className="bg-gradient-to-r from-primary-700 to-primary-800 px-3 py-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
@@ -408,7 +408,7 @@ function ClientReportCard({
               <moodConfig.icon className="w-5 h-5" />
             </div>
           )}
-          <p className="text-sm text-gray-700 leading-relaxed flex-1">
+          <p className="text-sm text-foreground/80 leading-relaxed flex-1">
             {report.content}
           </p>
         </div>
@@ -437,7 +437,7 @@ function ClientReportCard({
               report.painLevel <= 3 ? 'text-yellow-500' :
               report.painLevel <= 6 ? 'text-orange-500' : 'text-red-500'
             }`} />
-            <span className="text-gray-600">
+            <span className="text-muted-foreground">
               Dor: <strong>{report.painLevel}/10</strong>
             </span>
           </div>

@@ -1,8 +1,20 @@
-import { Injectable, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  NotFoundException,
+  BadRequestException,
+  ForbiddenException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { MercadoPagoConfig, Preference, Payment as MPPayment } from 'mercadopago';
+import {
+  MercadoPagoConfig,
+  Preference,
+  Payment as MPPayment,
+  PaymentRefund,
+} from 'mercadopago';
 import { v4 as uuidv4 } from 'uuid';
 import { Payment, PaymentDocument } from './schemas/payment.schema';
 import { Withdrawal, WithdrawalDocument } from './schemas/withdrawal.schema';
@@ -13,6 +25,7 @@ import { UsersService } from '../users/users.service';
 import { EmailService } from '../email/email.service';
 import { EmailProducer } from 'src/queue/email.producer';
 import { JwtBlacklistService } from '../redis/jwt-blacklist.service';
+import { RedisLockService } from '../redis/redis-lock.service';
 
 const PLATFORM_FEE_PERCENT = 10;
 
@@ -30,6 +43,7 @@ export class PaymentsService {
     private usersService: UsersService,
     private emailProducer: EmailProducer,
     private jwtBlacklistService: JwtBlacklistService,
+    private redisLockService: RedisLockService,
   ) {
     this.mpClient = new MercadoPagoConfig({
       accessToken: process.env.MP_ACCESS_TOKEN || '',
@@ -265,7 +279,15 @@ export class PaymentsService {
         return;
       }
 
-      // 3. IDEMPOTÊNCIA EM NÍVEL DE BANCO: Se o pagamento já foi aprovado e processado, ignora (0.1.4)
+      // 3. IDEMPOTÊNCIA EM NÍVEL DE BANCO: estados finais não podem ser sobrescritos
+      // por notificações atrasadas (ex.: aprovação chegando depois de um estorno).
+      if (['refunded', 'cancelled', 'released'].includes(payment.status)) {
+        this.logger.log(
+          `✨ [Worker] O pagamento ${payment.transactionId} já está em estado final (${payment.status}). Abortando.`,
+        );
+        return;
+      }
+
       if (payment.status === 'held' && mpPayment.status === 'approved') {
         this.logger.log(`✨ [Worker] O pagamento ${payment.transactionId} já estava marcado como aprovado/retido. Abortando.`);
         return;
@@ -317,6 +339,18 @@ export class PaymentsService {
           description: 'Pagamento pendente de confirmação',
         });
       }
+      else if (['refunded', 'charged_back'].includes(String(mpPayment.status))) {
+        payment.status = 'refunded';
+        payment.refundedAt = payment.refundedAt || new Date();
+        payment.history.push({
+          status: 'refunded',
+          date: new Date(),
+          description:
+            mpPayment.status === 'charged_back'
+              ? 'Pagamento estornado por chargeback no Mercado Pago'
+              : 'Pagamento estornado no Mercado Pago',
+        });
+      }
 
       // Salva as alterações no banco com segurança
       await payment.save();
@@ -340,7 +374,75 @@ export class PaymentsService {
     return payment;
   }
 
-  async generatePixPayment(bookingId: string): Promise<PaymentDocument> {
+  async findExistingByBooking(
+    bookingId: string,
+  ): Promise<PaymentDocument | null> {
+    return this.paymentModel.findOne({ bookingId });
+  }
+
+  async findByBookingForUser(
+    bookingId: string,
+    userId: string,
+    role: string,
+  ): Promise<PaymentDocument | null> {
+    const booking = await this.bookingsService.findOne(bookingId);
+    if (!booking) throw new NotFoundException('Agendamento não encontrado');
+
+    this.assertBookingParticipant(booking, userId, role);
+    return this.paymentModel.findOne({ bookingId });
+  }
+
+  async ensurePaymentForUser(
+    bookingId: string,
+    userId: string,
+    role: string,
+  ): Promise<PaymentDocument> {
+    const booking = await this.bookingsService.findOne(bookingId);
+    if (!booking) throw new NotFoundException('Agendamento não encontrado');
+
+    this.assertCanCreatePayment(booking, userId, role);
+    return this.createPayment(bookingId);
+  }
+
+  private assertBookingParticipant(
+    booking: any,
+    userId: string,
+    role: string,
+  ) {
+    const client = booking?.clientId as any;
+    const caregiverUser = (booking?.caregiverId as any)?.userId;
+    const clientId = client?._id?.toString() || client?.toString?.();
+    const caregiverUserId = caregiverUser?._id?.toString();
+
+    if (role === 'admin' || clientId === userId || caregiverUserId === userId) {
+      return;
+    }
+
+    throw new ForbiddenException(
+      'Sem permissão para acessar este pagamento.',
+    );
+  }
+
+  private assertCanCreatePayment(booking: any, userId: string, role: string) {
+    const client = booking?.clientId as any;
+    const clientId = client?._id?.toString() || client?.toString?.();
+
+    if (role === 'admin' || clientId === userId) return;
+
+    throw new ForbiddenException(
+      'Sem permissão para gerar cobrança deste agendamento.',
+    );
+  }
+
+  async generatePixPayment(
+    bookingId: string,
+    userId: string,
+    role: string,
+  ): Promise<PaymentDocument> {
+    const bookingForAuth = await this.bookingsService.findOne(bookingId);
+    if (!bookingForAuth) throw new NotFoundException('Agendamento não encontrado');
+    this.assertCanCreatePayment(bookingForAuth, userId, role);
+
     const payment: any = await this.findByBooking(bookingId);
     if (!payment) throw new NotFoundException('Pagamento não encontrado');
 
@@ -417,38 +519,87 @@ export class PaymentsService {
       .sort({ createdAt: -1 });
   }
 
-  async requestWithdrawal(caregiverId: string, requestedAmount: number) {
-    const balance = await this.getWithdrawalBalance(caregiverId);
-    const caregiver = balance.caregiver;
-    const payoutAccount = caregiver.payoutAccount;
-    if (!payoutAccount) {
-      throw new BadRequestException('Configure um método de saque antes de solicitar um saque.');
-    }
-    if (payoutAccount.method === 'mercado_pago' && !caregiver.mercadoPago?.userId) {
-      throw new BadRequestException('Conecte sua conta Mercado Pago antes de solicitar um saque.');
-    }
-    if (payoutAccount.method === 'pix' && (!payoutAccount.pixKeyType || !payoutAccount.pixKey)) {
-      throw new BadRequestException('Informe sua chave Pix antes de solicitar um saque.');
-    }
-
-    const available = balance.available;
+  async requestWithdrawal(
+    caregiverId: string,
+    requestedAmount: number,
+    idempotencyKey?: string,
+  ) {
     const amount = Math.round(Number(requestedAmount) * 100) / 100;
-    if (amount > available) {
-      throw new BadRequestException(`Saldo disponível para saque: R$ ${available.toFixed(2)}.`);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      throw new BadRequestException('Valor de saque inválido.');
     }
 
-    const withdrawal = new this.withdrawalModel({
-      caregiverId: caregiver.userId,
-      amount,
-      method: payoutAccount.method,
-      payoutAccount: {
+    // O lock serializa saques do mesmo cuidador entre requisições e instâncias.
+    // Sem ele, duas requisições simultâneas passariam pelo mesmo saldo.
+    const lockResource = `withdrawal:${caregiverId}`;
+    let lockValue: string;
+    try {
+      lockValue = await this.redisLockService.acquireWithRetry(
+        lockResource,
+        15000,
+      );
+    } catch {
+      throw new ServiceUnavailableException(
+        'Não foi possível processar o saque agora. Tente novamente em instantes.',
+      );
+    }
+
+    try {
+      if (idempotencyKey) {
+        const existing = await this.withdrawalModel.findOne({
+          caregiverId,
+          idempotencyKey,
+        });
+        if (existing) return existing;
+      }
+
+      const balance = await this.getWithdrawalBalance(caregiverId);
+      const caregiver = balance.caregiver;
+      const payoutAccount = caregiver.payoutAccount;
+      if (!payoutAccount) {
+        throw new BadRequestException('Configure um método de saque antes de solicitar um saque.');
+      }
+      if (payoutAccount.method === 'mercado_pago' && !caregiver.mercadoPago?.userId) {
+        throw new BadRequestException('Conecte sua conta Mercado Pago antes de solicitar um saque.');
+      }
+      if (payoutAccount.method === 'pix' && (!payoutAccount.pixKeyType || !payoutAccount.pixKey)) {
+        throw new BadRequestException('Informe sua chave Pix antes de solicitar um saque.');
+      }
+
+      const available = balance.available;
+      if (amount > available) {
+        throw new BadRequestException(`Saldo disponível para saque: R$ ${available.toFixed(2)}.`);
+      }
+
+      const withdrawal = new this.withdrawalModel({
+        caregiverId: caregiver.userId,
+        amount,
         method: payoutAccount.method,
-        pixKeyType: payoutAccount.pixKeyType,
-        pixKey: payoutAccount.pixKey,
-      },
-      status: 'pending',
-    });
-    return withdrawal.save();
+        payoutAccount: {
+          method: payoutAccount.method,
+          pixKeyType: payoutAccount.pixKeyType,
+          pixKey: payoutAccount.pixKey,
+        },
+        status: 'pending',
+        ...(idempotencyKey ? { idempotencyKey } : {}),
+      });
+
+      try {
+        return await withdrawal.save();
+      } catch (error: any) {
+        // Corrida entre instâncias com a mesma chave: devolve o saque já criado.
+        if (error?.code === 11000 && idempotencyKey) {
+          const existing = await this.withdrawalModel.findOne({
+            caregiverId,
+            idempotencyKey,
+          });
+          if (existing) return existing;
+        }
+        throw error;
+      }
+    } finally {
+      await this.redisLockService.release(lockResource, lockValue);
+    }
   }
 
   async getWithdrawalBalance(caregiverId: string) {
@@ -483,11 +634,21 @@ export class PaymentsService {
     };
   }
 
-  async simulatePayment(bookingId: string): Promise<PaymentDocument> {
-    let payment: any = await this.findByBooking(bookingId);
-    if (!payment) throw new NotFoundException('Pagamento não encontrado');
+  async simulatePayment(
+    bookingId: string,
+    userId: string,
+    role: string,
+  ): Promise<PaymentDocument> {
+    if (process.env.NODE_ENV === 'production') {
+      throw new NotFoundException('Simulação de pagamento desabilitada.');
+    }
 
     const booking = await this.bookingsService.findOne(bookingId);
+    if (!booking) throw new NotFoundException('Agendamento não encontrado');
+    this.assertCanCreatePayment(booking, userId, role);
+
+    let payment: any = await this.findByBooking(bookingId);
+    if (!payment) throw new NotFoundException('Pagamento não encontrado');
 
     payment.status = 'held';
     payment.paidAt = new Date();
@@ -539,19 +700,49 @@ export class PaymentsService {
   }
 
   async refundPayment(bookingId: string): Promise<PaymentDocument | null> {
-    const payment = await this.paymentModel.findOne({ bookingId });
-    if (!payment) return null;
+    // O lock evita dois estornos simultâneos para o mesmo agendamento.
+    return this.redisLockService.withLock(
+      `refund:${bookingId}`,
+      async () => {
+        const payment = await this.paymentModel.findOne({ bookingId });
+        if (!payment) return null;
+        if (payment.status === 'refunded') return payment;
+        if (!['pending', 'paid', 'held'].includes(payment.status)) {
+          return payment;
+        }
 
-    if (['pending', 'paid', 'held'].includes(payment.status)) {
-      payment.status = 'refunded';
-      payment.refundedAt = new Date();
-      payment.history.push({
-        status: 'refunded',
-        date: new Date(),
-        description: 'Pagamento reembolsado ao cliente',
-      });
-      return await payment.save();
-    }
-    return payment;
+        const mpPaymentId = String(payment.mpPaymentId || '');
+        const shouldRefundOnMp =
+          ['paid', 'held'].includes(payment.status) &&
+          mpPaymentId.length > 0 &&
+          !mpPaymentId.startsWith('SIM-');
+
+        if (shouldRefundOnMp) {
+          try {
+            const refund = new PaymentRefund(this.mpClient);
+            await refund.total({ payment_id: Number(mpPaymentId) });
+          } catch (error: any) {
+            this.logger.error(
+              `❌ Estorno no Mercado Pago falhou para ${payment.transactionId}: ${error?.message || error}`,
+            );
+            throw new BadRequestException(
+              'Não foi possível estornar o pagamento no Mercado Pago. Tente novamente em instantes.',
+            );
+          }
+        }
+
+        payment.status = 'refunded';
+        payment.refundedAt = new Date();
+        payment.history.push({
+          status: 'refunded',
+          date: new Date(),
+          description: shouldRefundOnMp
+            ? 'Pagamento estornado no Mercado Pago e devolvido ao cliente'
+            : 'Pagamento cancelado sem cobrança efetivada no Mercado Pago',
+        });
+        return await payment.save();
+      },
+      15000,
+    );
   }
 }

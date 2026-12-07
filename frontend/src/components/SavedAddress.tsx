@@ -36,8 +36,8 @@ export function SavedAddresses({ onSelect, addresses: providedAddresses, onRemov
   if (visibleAddresses.length === 0) return null;
 
   return (
-    <div className="bg-gray-50 rounded-xl p-4">
-      <h4 className="text-sm font-medium text-gray-700 mb-3">
+    <div className="bg-sand-50 rounded-xl p-4">
+      <h4 className="text-sm font-medium text-foreground/80 mb-3">
         Endereços frequentes
       </h4>
 
@@ -45,7 +45,7 @@ export function SavedAddresses({ onSelect, addresses: providedAddresses, onRemov
         {visibleAddresses.map((item) => (
           <div
             key={item.address}
-            className="flex items-center justify-between bg-white border border-gray-200 rounded-xl px-3 py-3"
+            className="flex items-center justify-between bg-card border border-border rounded-xl px-3 py-3"
           >
             <button
               type="button"
@@ -54,11 +54,11 @@ export function SavedAddresses({ onSelect, addresses: providedAddresses, onRemov
             >
               <MapPin className="w-4 h-4 text-primary-600 mt-0.5 flex-shrink-0" />
               <div>
-                <p className="text-sm font-medium text-gray-900">
+                <p className="text-sm font-medium text-foreground">
                   {item.label || 'Endereço salvo'}
                 </p>
                 {item.baseAddress && item.baseAddress !== item.address && (
-                  <p className="text-xs text-gray-700">
+                  <p className="text-xs text-foreground/80">
                     {item.number
                       ? `${item.baseAddress}, ${item.number}`
                       : item.baseAddress}
@@ -71,7 +71,7 @@ export function SavedAddresses({ onSelect, addresses: providedAddresses, onRemov
             <button
               type="button"
               onClick={() => handleRemove(item.address)}
-              className="p-2 hover:bg-red-50 rounded-lg text-gray-400 hover:text-red-500 transition-colors"
+              className="p-2 hover:bg-red-50 rounded-lg text-muted-foreground hover:text-red-500 transition-colors"
             >
               <Trash2 className="w-4 h-4" />
             </button>

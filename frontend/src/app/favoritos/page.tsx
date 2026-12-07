@@ -1,31 +1,26 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { api } from '@/services/api';
 import { CaregiverCard } from '@/components/CaregiverCard';
 import { Footer } from '@/components/Footer';
-import {
-  Heart,
-  Loader2,
-  RefreshCcw,
-} from 'lucide-react';
+import { Heart, Loader2, Search, ArrowRight } from 'lucide-react';
 import { useFavorites } from '../hooks/useFavorites';
+import { Button } from '@/components/ui/button';
 
 export default function FavoritosPage() {
   const [caregivers, setCaregivers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
   const { removeFavorite, refresh } = useFavorites();
 
   const fetchFavorites = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
-
       const data = await api.getFavoriteCaregivers();
       const validCaregivers = data.filter((item: any) => item && item._id);
-
       setCaregivers(validCaregivers);
     } catch (err) {
       console.error('Erro ao buscar favoritos:', err);
@@ -35,15 +30,12 @@ export default function FavoritosPage() {
     }
   }, []);
 
-  // Atualiza a lista quando o hook de favoritos mudar (remoção)
   useEffect(() => {
     fetchFavorites();
   }, [fetchFavorites]);
 
   const handleRemoveFavorite = async (caregiverId: string) => {
     await removeFavorite(caregiverId);
-    
-    // Remove imediatamente da UI (melhor UX)
     setCaregivers((prev) => prev.filter((c) => c._id !== caregiverId));
   };
 
@@ -52,86 +44,81 @@ export default function FavoritosPage() {
     fetchFavorites();
   };
 
-  // Loading State
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
-        <Loader2 className="w-12 h-12 text-primary-600 animate-spin mb-4" />
-        <p className="text-gray-600">Carregando seus favoritos...</p>
+      <div className="min-h-[calc(100vh-72px)] flex flex-col items-center justify-center bg-background gap-4">
+        <div className="w-12 h-12 rounded-2xl bg-primary-50 text-primary-600 flex items-center justify-center">
+          <Loader2 className="w-6 h-6 animate-spin" />
+        </div>
+        <p className="text-muted-foreground font-medium">Carregando seus favoritos...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Header com Gradiente */}
-      <div className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
-          <div className="flex flex-col items-center text-center">
-            <div className="flex items-center justify-center gap-4 mb-4">
-              <h1 className="text-5xl font-bold text-white tracking-tight">
-                Meus Favoritos
+    <div className="min-h-screen flex flex-col bg-background">
+      <div className="bg-sand-50/60 border-b border-sand-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+          <span className="section-eyebrow bg-white text-primary-700 border border-primary-100 mb-5">
+            <Heart className="w-3.5 h-3.5" /> Sua lista
+          </span>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+            <div>
+              <h1 className="font-display text-4xl sm:text-5xl font-semibold text-foreground tracking-tight">
+                Cuidadores favoritos
               </h1>
+              <p className="mt-3 text-lg text-muted-foreground max-w-2xl leading-relaxed">
+                Profissionais que você salvou para encontrar com facilidade quando precisar.
+              </p>
             </div>
-            <p className="text-rose-100 text-xl max-w-md">
-              Os cuidadores que você mais gostou, sempre à mão
-            </p>
+            {caregivers.length > 0 && (
+              <p className="text-sm font-medium text-muted-foreground bg-white border border-sand-200 px-4 py-2 rounded-xl self-start">
+                {caregivers.length} {caregivers.length === 1 ? 'profissional salvo' : 'profissionais salvos'}
+              </p>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Conteúdo Principal */}
-      <div className="flex-1 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="flex-1">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           {error ? (
-            <div className="text-center py-20 bg-white rounded-3xl shadow-sm">
-              <p className="text-red-600 mb-6 text-lg">{error}</p>
-              <button
-                onClick={fetchFavorites}
-                className="px-8 py-3.5 bg-primary-600 text-white rounded-2xl hover:bg-primary-700 transition-all font-medium"
-              >
-                Tentar novamente
-              </button>
+            <div className="bg-white rounded-2xl border border-sand-200 p-10 text-center max-w-lg mx-auto">
+              <p className="text-foreground font-semibold mb-2">Algo não saiu como esperado</p>
+              <p className="text-muted-foreground mb-6">{error}</p>
+              <Button onClick={fetchFavorites} className="rounded-xl">Tentar novamente</Button>
             </div>
           ) : caregivers.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-3xl shadow-sm border border-gray-100">
-              <div className="max-w-md mx-auto">
-                <Heart className="w-24 h-24 text-gray-200 mx-auto mb-8" />
-                <h3 className="text-3xl font-bold text-gray-800 mb-3">
-                  Nenhum favorito ainda
-                </h3>
-                <p className="text-gray-500 text-lg mb-10">
-                  Quando você favoritar cuidadores durante sua busca, 
-                  eles aparecerão aqui para facilitar seu acesso.
-                </p>
-                <a
-                  href="/cuidadores"
-                  className="inline-flex items-center gap-2 px-10 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-2xl transition-all hover:scale-105 active:scale-95 shadow-lg"
-                >
-                  Explorar Cuidadores
-                </a>
+            <div className="bg-white rounded-3xl border border-sand-200 p-10 sm:p-14 text-center max-w-2xl mx-auto">
+              <div className="w-16 h-16 rounded-2xl bg-primary-50 text-primary-600 flex items-center justify-center mx-auto mb-6">
+                <Heart className="w-7 h-7" />
               </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+                Você ainda não salvou nenhum cuidador
+              </h2>
+              <p className="text-muted-foreground mt-3 leading-relaxed max-w-md mx-auto">
+                Ao encontrar um profissional que transmita confiança, toque no coração para guardá-lo aqui.
+              </p>
+              <Link
+                href="/cuidadores"
+                className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-xl bg-primary-600 text-white font-semibold hover:bg-primary-700 transition-colors"
+              >
+                <Search className="w-4 h-4" />
+                Encontrar cuidadores
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           ) : (
-            <>
-
-              {/* Grid de Cuidadores */}
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {caregivers.map((caregiver) => (
-                  <CaregiverCard
-                    key={caregiver._id}
-                    caregiver={caregiver}
-                    isFavorited={true}
-                    onToggleFavorite={handleRemoveFavorite}
-                  />
-                ))}
-              </div>
-            </>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {caregivers.map((caregiver) => (
+                <CaregiverCard
+                  key={caregiver._id}
+                  caregiver={caregiver}
+                  isFavorited={true}
+                  onToggleFavorite={handleRemoveFavorite}
+                />
+              ))}
+            </div>
           )}
         </div>
       </div>

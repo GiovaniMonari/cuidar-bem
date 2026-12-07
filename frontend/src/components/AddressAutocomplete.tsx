@@ -553,7 +553,7 @@ export function AddressAutocomplete({
     <div className="space-y-4">
       {/* CEP */}
       <div>
-        <label className="text-sm font-medium text-gray-700 mb-1 block">
+        <label className="text-sm font-medium text-foreground/80 mb-1 block">
           CEP
         </label>
         <input
@@ -579,11 +579,11 @@ export function AddressAutocomplete({
             Endereço validado com sucesso.
           </p>
         ) : addressValidationLoading ? (
-          <p className="text-xs text-blue-600 mt-2">
+          <p className="text-xs text-primary-600 mt-2">
             Validando o endereço completo para confirmar a localização do atendimento...
           </p>
         ) : cepLoading ? (
-          <p className="text-xs text-blue-600 mt-2">
+          <p className="text-xs text-primary-600 mt-2">
             Validando o CEP automaticamente...
           </p>
         ) : cepLookupState === 'not-found' ? (
@@ -607,11 +607,11 @@ export function AddressAutocomplete({
 
       {/* Busca por endereço */}
       <div className="relative">
-        <label className="text-sm font-medium text-gray-700 mb-1 block">
+        <label className="text-sm font-medium text-foreground/80 mb-1 block">
           Endereço *
         </label>
         <div className="relative">
-          <MapPin className="absolute left-3.5 top-3.5 w-4 h-4 text-gray-400" />
+          <MapPin className="absolute left-3.5 top-3.5 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
             value={value}
@@ -628,13 +628,13 @@ export function AddressAutocomplete({
 
         {/* Sugestões */}
         {suggestions.length > 0 && (
-          <div className="absolute z-20 w-full mt-1 border border-gray-200 rounded-xl bg-white shadow-lg overflow-hidden max-h-64 overflow-y-auto">
+          <div className="absolute z-20 w-full mt-1 border border-border rounded-xl bg-card shadow-lg overflow-hidden max-h-64 overflow-y-auto">
             {suggestions.map((item, index) => (
               <button
                 key={index}
                 type="button"
                 onClick={() => handleSelectSuggestion(item)}
-                className="w-full text-left px-4 py-3 hover:bg-gray-50 border-b border-gray-100 last:border-0 text-sm text-gray-700 transition-colors"
+                className="w-full text-left px-4 py-3 hover:bg-sand-50 border-b border-sand-200 last:border-0 text-sm text-foreground/80 transition-colors"
               >
                 <div className="flex items-start gap-2">
                   <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
@@ -647,7 +647,7 @@ export function AddressAutocomplete({
 
         {/* Nenhum resultado */}
         {!searchLoading && value.length >= 4 && suggestions.length === 0 && (
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Digite mais detalhes do endereço para encontrar sugestões. Se editar algo depois, valide o endereço novamente.
           </p>
         )}
@@ -657,11 +657,11 @@ export function AddressAutocomplete({
       <div className="grid grid-cols-2 gap-4">
         {/* Número */}
         <div>
-          <label className="text-sm font-medium text-gray-700 mb-1 block">
+          <label className="text-sm font-medium text-foreground/80 mb-1 block">
             Número *
           </label>
           <div className="relative">
-            <Home className="absolute left-3.5 top-3.5 w-4 h-4 text-gray-400" />
+            <Home className="absolute left-3.5 top-3.5 w-4 h-4 text-muted-foreground" />
             <input
               type="text"
               value={localNumber}
@@ -675,11 +675,11 @@ export function AddressAutocomplete({
 
         {/* Complemento */}
         <div>
-          <label className="text-sm font-medium text-gray-700 mb-1 block">
+          <label className="text-sm font-medium text-foreground/80 mb-1 block">
             Complemento
           </label>
           <div className="relative">
-            <Building className="absolute left-3.5 top-3.5 w-4 h-4 text-gray-400" />
+            <Building className="absolute left-3.5 top-3.5 w-4 h-4 text-muted-foreground" />
             <input
               type="text"
               value={localComplement}
@@ -693,11 +693,11 @@ export function AddressAutocomplete({
 
       {/* Endereço completo (preview) */}
       {value && localNumber && (
-        <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-          <label className="text-xs font-medium text-gray-500 mb-1 block">
+        <div className="bg-sand-50 rounded-xl p-4 border border-border">
+          <label className="text-xs font-medium text-muted-foreground mb-1 block">
             Endereço completo
           </label>
-          <p className="text-sm text-gray-800">
+          <p className="text-sm text-foreground">
             {buildFullAddress(value, localNumber, localComplement)}
           </p>
         </div>
@@ -719,7 +719,7 @@ export function AddressAutocomplete({
             'Validar endereço'
           )}
         </button>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-muted-foreground">
           Use este botão depois de revisar CEP, endereço, número e complemento.
         </p>
       </div>
@@ -727,11 +727,11 @@ export function AddressAutocomplete({
       {/* Mapa */}
       {mapUrl && (
         <div>
-          <label className="text-sm font-medium text-gray-700 mb-2 block flex items-center gap-2">
+          <label className="text-sm font-medium text-foreground/80 mb-2 block flex items-center gap-2">
             <CheckCircle className="w-4 h-4 text-green-500" />
             Localização confirmada
           </label>
-          <div className="rounded-xl overflow-hidden border border-gray-200 h-48">
+          <div className="rounded-xl overflow-hidden border border-border h-48">
             <iframe
               title="Mapa do endereço"
               src={mapUrl}

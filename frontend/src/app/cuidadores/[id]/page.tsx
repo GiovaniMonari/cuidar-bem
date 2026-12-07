@@ -348,7 +348,7 @@ function CaregiverDetailContent() {
   // Loading / Not found
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-sand-50">
         <div className="bg-gradient-to-r from-primary-600 to-primary-800 py-12 animate-pulse">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row items-start gap-6">
@@ -380,11 +380,11 @@ function CaregiverDetailContent() {
 
   if (!caregiver) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
-        <div className="bg-white p-8 rounded-3xl shadow-sm text-center border border-gray-100 max-w-sm">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-sand-50 p-4">
+        <div className="bg-card p-8 rounded-3xl shadow-sm text-center border border-sand-200 max-w-sm">
           <AlertCircle className="w-12 h-12 text-amber-500 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-gray-900">Cuidador não encontrado</h2>
-          <p className="text-gray-500 mt-2">O perfil que você está procurando pode ter sido removido ou o link está incorreto.</p>
+          <h2 className="text-xl font-bold text-foreground">Cuidador não encontrado</h2>
+          <p className="text-muted-foreground mt-2">O perfil que você está procurando pode ter sido removido ou o link está incorreto.</p>
           <Button onClick={() => router.push('/cuidadores')} className="mt-6 w-full">
             Voltar para a busca
           </Button>
@@ -396,11 +396,11 @@ function CaregiverDetailContent() {
   const caregiverUser = caregiver.userId;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-sand-50">
       {/* Header */}
       <div className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900 py-12 relative overflow-hidden">
         {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-card/5 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary-400/10 rounded-full -ml-32 -mb-32 blur-2xl" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -476,23 +476,23 @@ function CaregiverDetailContent() {
         >
           <DialogContent className="sm:max-w-6xl w-[95vw] p-0 overflow-hidden rounded-3xl border-none shadow-2xl">
             <form onSubmit={handleSubmit(handleBookingSubmit)} className="flex flex-col max-h-[90vh]">
-              <DialogHeader className="p-6 border-b border-gray-100 bg-white flex-shrink-0">
+              <DialogHeader className="p-6 border-b border-sand-200 bg-card flex-shrink-0">
                 <div className="flex items-center justify-between">
                   <div>
-                    <DialogTitle className="text-2xl font-black text-gray-900 tracking-tight">Solicitar Atendimento</DialogTitle>
-                    <DialogDescription className="text-sm text-gray-500 font-medium mt-1">
+                    <DialogTitle className="text-2xl font-black text-foreground tracking-tight">Solicitar Atendimento</DialogTitle>
+                    <DialogDescription className="text-sm text-muted-foreground font-medium mt-1">
                       Agendamento com <span className="text-primary-600 font-bold">{caregiverUser?.name}</span>
                     </DialogDescription>
                   </div>
                 </div>
               </DialogHeader>
               
-              <div className="flex-1 overflow-y-auto p-8 bg-white">
+              <div className="flex-1 overflow-y-auto p-8 bg-card">
                 <div className="max-w-5xl mx-auto">
                 {availabilityLoading && (
-                  <div className="mb-5 bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />
-                    <p className="text-sm text-blue-800">
+                  <div className="mb-5 bg-primary-50 border border-primary-200 rounded-xl p-3 flex items-center gap-2">
+                    <Loader2 className="w-4 h-4 text-primary-600 animate-spin" />
+                    <p className="text-sm text-primary-800">
                       Carregando disponibilidade do cuidador...
                     </p>
                   </div>
@@ -534,7 +534,7 @@ function CaregiverDetailContent() {
                   <div className="space-y-4">
                     {bookingData.serviceType ? (
                       <>
-                        <h3 className="font-semibold text-gray-900 flex items-center gap-2">
+                        <h3 className="font-semibold text-foreground flex items-center gap-2">
                           <span className="bg-primary-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
                             3
                           </span>
@@ -542,15 +542,15 @@ function CaregiverDetailContent() {
                         </h3>
 
                         {/* Dados do solicitante */}
-                        <div className="bg-gray-50 rounded-xl p-4">
-                          <h4 className="text-sm font-medium text-gray-700 mb-2">
+                        <div className="bg-sand-50 rounded-xl p-4">
+                          <h4 className="text-sm font-medium text-foreground/80 mb-2">
                             Dados do Solicitante
                           </h4>
                           <div className="space-y-1 text-sm">
-                            <p className="text-gray-900">
+                            <p className="text-foreground">
                               <strong>Nome:</strong> {user?.name || 'Não informado'}
                             </p>
-                            <p className="text-gray-900">
+                            <p className="text-foreground">
                               <strong>Telefone:</strong> {user?.phone || 'Não informado'}
                             </p>
                           </div>
@@ -560,10 +560,10 @@ function CaregiverDetailContent() {
                         {isHourlyDuration(bookingData.durationKey) ? (
                           <div className="space-y-4">
                             <div>
-                              <label className="text-sm font-medium text-gray-700 mb-2 block">
+                              <label className="text-sm font-medium text-foreground/80 mb-2 block">
                                 Escolha o dia do atendimento *
                               </label>
-                              <div className="rounded-xl border border-gray-200 overflow-hidden">
+                              <div className="rounded-xl border border-border overflow-hidden">
                                 <AvailabilityCalendar
                                   selectedDates={hourlyDateOptions}
                                   bookedDates={bookedDates}
@@ -581,11 +581,11 @@ function CaregiverDetailContent() {
                             </div>
 
                             {bookingForm.startDate && (
-                              <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
-                                <label className="text-sm font-medium text-gray-700 mb-2 block">
+                              <div className="rounded-xl border border-border bg-sand-50 p-3">
+                                <label className="text-sm font-medium text-foreground/80 mb-2 block">
                                   Escolha o horário de início *
                                 </label>
-                                <p className="text-xs text-gray-500 mb-2">
+                                <p className="text-xs text-muted-foreground mb-2">
                                   Entre atendimentos existe um intervalo de 1 hora para deslocamento.
                                 </p>
                                 <div className="flex flex-wrap gap-2">
@@ -597,7 +597,7 @@ function CaregiverDetailContent() {
                                       className={`px-3 py-1.5 rounded-lg border text-sm transition-colors ${
                                         bookingForm.startTime === time
                                           ? 'bg-primary-600 text-white border-primary-600'
-                                          : 'bg-white text-gray-700 border-gray-200 hover:border-primary-300'
+                                          : 'bg-card text-foreground/80 border-border hover:border-primary-300'
                                       }`}
                                     >
                                       {time}
@@ -608,13 +608,13 @@ function CaregiverDetailContent() {
                             )}
 
                             <div>
-                              <label className="text-sm font-medium text-gray-700 mb-1 block">
+                              <label className="text-sm font-medium text-foreground/80 mb-1 block">
                                 Horário de fim
                               </label>
                               <input
                                 type="text"
                                 value={bookingForm.endTime ?? ''}
-                                className="input-field bg-gray-100"
+                                className="input-field bg-sand-100"
                                 readOnly
                               />
                             </div>
@@ -650,14 +650,14 @@ function CaregiverDetailContent() {
                               </div>
                             )}
 
-                            <p className="text-xs text-gray-500">
+                            <p className="text-xs text-muted-foreground">
                               Duração selecionada: {bookingData.durationLabel}
                             </p>
                           </div>
                         ) : (
                           <div className="space-y-4">
                             <div>
-                              <label className="text-sm font-medium text-gray-700 mb-1 block">
+                              <label className="text-sm font-medium text-foreground/80 mb-1 block">
                                 Data de início *
                               </label>
                               <select
@@ -705,13 +705,13 @@ function CaregiverDetailContent() {
                             </div>
 
                             <div>
-                              <label className="text-sm font-medium text-gray-700 mb-1 block">
+                              <label className="text-sm font-medium text-foreground/80 mb-1 block">
                                 Data de término
                               </label>
                               <input
                                 type="date"
                                 value={bookingForm.endDate ?? ''}
-                                className="input-field bg-gray-100"
+                                className="input-field bg-sand-100"
                                 readOnly
                               />
                             </div>
@@ -749,12 +749,12 @@ function CaregiverDetailContent() {
                           <div className={`rounded-xl border p-4 space-y-3 transition-colors ${
                             selectedAddressId === ((savedAddresses[0] as SavedAddress & { _id?: string })._id || savedAddresses[0].address)
                               ? 'border-emerald-200 bg-emerald-50/60'
-                              : 'border-gray-200 bg-gray-50/70'
+                              : 'border-border bg-sand-50/70'
                           }`}>
                             <div className="flex items-start justify-between gap-3">
                               <div>
-                              <h4 className="text-sm font-semibold text-gray-800">Endereço principal</h4>
-                              <p className="text-xs text-gray-600 mt-1">{savedAddresses[0].label}: {savedAddresses[0].address}</p>
+                              <h4 className="text-sm font-semibold text-foreground">Endereço principal</h4>
+                              <p className="text-xs text-muted-foreground mt-1">{savedAddresses[0].label}: {savedAddresses[0].address}</p>
                               </div>
                               {selectedAddressId === ((savedAddresses[0] as SavedAddress & { _id?: string })._id || savedAddresses[0].address) && (
                                 <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-700">
@@ -785,15 +785,15 @@ function CaregiverDetailContent() {
                         )}
 
                         {/* Paciente */}
-                        <div className="bg-gray-50 rounded-xl p-4 space-y-3">
+                        <div className="bg-sand-50 rounded-xl p-4 space-y-3">
                           <div>
-                            <h4 className="text-sm font-medium text-gray-700">Quem receberá o atendimento?</h4>
-                            <p className="text-xs text-gray-500 mt-1">Escolha você mesmo ou um dependente cadastrado.</p>
+                            <h4 className="text-sm font-medium text-foreground/80">Quem receberá o atendimento?</h4>
+                            <p className="text-xs text-muted-foreground mt-1">Escolha você mesmo ou um dependente cadastrado.</p>
                           </div>
                           <select
                             value={selectedPatient}
                             onChange={(event) => selectPatient(event.target.value)}
-                            className="input-field bg-white"
+                            className="input-field bg-card"
                           >
                             <option value="">Selecione uma pessoa</option>
                             <option value="self">Marcar para mim mesmo</option>
@@ -821,10 +821,10 @@ function CaregiverDetailContent() {
                             />
                           )}
                           {selectedPatient && bookingForm.patientName && (
-                            <div className="rounded-lg border border-primary-100 bg-white px-3 py-2 text-sm">
-                              <span className="font-medium text-gray-800">{bookingForm.patientName}</span>
-                              <span className="text-gray-500"> • {bookingForm.patientAge} anos</span>
-                              {bookingForm.patientCondition && <span className="text-gray-500"> • {bookingForm.patientCondition}</span>}
+                            <div className="rounded-lg border border-primary-100 bg-card px-3 py-2 text-sm">
+                              <span className="font-medium text-foreground">{bookingForm.patientName}</span>
+                              <span className="text-muted-foreground"> • {bookingForm.patientAge} anos</span>
+                              {bookingForm.patientCondition && <span className="text-muted-foreground"> • {bookingForm.patientCondition}</span>}
                             </div>
                           )}
                           {dependents.length === 0 && (
@@ -850,8 +850,8 @@ function CaregiverDetailContent() {
                         <div className="bg-gradient-to-br from-primary-50 to-accent-50 rounded-xl p-4 border border-primary-200">
                           <div className="flex justify-between items-center">
                             <div>
-                              <span className="font-medium text-gray-700 block">Total a pagar</span>
-                              <span className="text-xs text-gray-500">
+                              <span className="font-medium text-foreground/80 block">Total a pagar</span>
+                              <span className="text-xs text-muted-foreground">
                                 {bookingData.serviceName} • {bookingData.durationLabel}
                               </span>
                             </div>
@@ -893,11 +893,11 @@ function CaregiverDetailContent() {
                     ) : (
                       <div className="flex items-center justify-center h-full text-center py-12">
                         <div>
-                          <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                          <p className="text-gray-500 font-medium">
+                          <Calendar className="w-12 h-12 text-muted-foreground/50 mx-auto mb-3" />
+                          <p className="text-muted-foreground font-medium">
                             Selecione o serviço e duração
                           </p>
-                          <p className="text-gray-400 text-sm mt-1">
+                          <p className="text-muted-foreground text-sm mt-1">
                             para preencher os dados do agendamento
                           </p>
                         </div>
@@ -910,15 +910,15 @@ function CaregiverDetailContent() {
                 </div>
 
               {/* Footer Fixo */}
-              <div className="p-6 border-t border-gray-100 bg-gray-50/80 backdrop-blur-md flex items-center justify-between gap-4 flex-shrink-0">
+              <div className="p-6 border-t border-sand-200 bg-sand-50/80 backdrop-blur-md flex items-center justify-between gap-4 flex-shrink-0">
                 <div className="hidden sm:block">
                   {bookingData.serviceType && (
                     <div className="flex items-center gap-3 text-sm">
                       <div className="bg-primary-100 text-primary-700 px-3 py-1 rounded-full font-bold">
                         {bookingData.serviceName}
                       </div>
-                      <div className="text-gray-500 font-medium">
-                        Total: <span className="text-gray-900 font-black">R$ {bookingData.totalAmount.toFixed(2)}</span>
+                      <div className="text-muted-foreground font-medium">
+                        Total: <span className="text-foreground font-black">R$ {bookingData.totalAmount.toFixed(2)}</span>
                       </div>
                     </div>
                   )}
@@ -930,7 +930,7 @@ function CaregiverDetailContent() {
                     variant="ghost"
                     onClick={() => setShowBooking(false)}
                     disabled={bookingLoading}
-                    className="flex-1 sm:flex-none font-bold text-gray-500"
+                    className="flex-1 sm:flex-none font-bold text-muted-foreground"
                   >
                     Cancelar
                   </Button>
@@ -963,21 +963,21 @@ function CaregiverDetailContent() {
           <div className="lg:col-span-2 space-y-8">
             {/* Sobre */}
             <Card className="border-none shadow-sm rounded-3xl overflow-hidden">
-              <CardHeader className="bg-gray-50/50 border-b border-gray-100/50">
-                <CardTitle className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <CardHeader className="bg-background border-b border-sand-200">
+                <CardTitle className="text-xl font-bold text-foreground flex items-center gap-2">
                   <User className="w-5 h-5 text-primary-600" />
                   Sobre o Cuidador
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-8">
-                <p className="text-gray-600 leading-relaxed text-lg italic font-serif">"{caregiver.bio}"</p>
+                <p className="text-muted-foreground leading-relaxed text-lg italic font-serif">"{caregiver.bio}"</p>
               </CardContent>
             </Card>
 
             {/* Especialidades */}
             <Card className="border-none shadow-sm rounded-3xl overflow-hidden">
-              <CardHeader className="bg-gray-50/50 border-b border-gray-100/50">
-                <CardTitle className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <CardHeader className="bg-background border-b border-sand-200">
+                <CardTitle className="text-xl font-bold text-foreground flex items-center gap-2">
                   <Award className="w-5 h-5 text-primary-600" />
                   Especialidades e Foco
                 </CardTitle>
@@ -1000,8 +1000,8 @@ function CaregiverDetailContent() {
             {/* Certificações */}
             {caregiver.certifications?.length > 0 && (
               <Card className="border-none shadow-sm rounded-3xl overflow-hidden">
-                <CardHeader className="bg-gray-50/50 border-b border-gray-100/50">
-                  <CardTitle className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                <CardHeader className="bg-background border-b border-sand-200">
+                  <CardTitle className="text-xl font-bold text-foreground flex items-center gap-2">
                     <CheckCircle className="w-5 h-5 text-primary-600" />
                     Certificações e Cursos
                   </CardTitle>
@@ -1009,11 +1009,11 @@ function CaregiverDetailContent() {
                 <CardContent className="p-8">
                   <div className="grid sm:grid-cols-2 gap-4">
                     {caregiver.certifications.map((cert, i) => (
-                      <div key={i} className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-100 group hover:border-primary-200 transition-colors">
-                        <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm text-primary-600 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                      <div key={i} className="flex items-center gap-3 p-4 bg-sand-50 rounded-2xl border border-sand-200 group hover:border-primary-200 transition-colors">
+                        <div className="w-10 h-10 bg-card rounded-xl flex items-center justify-center shadow-sm text-primary-600 group-hover:bg-primary-600 group-hover:text-white transition-colors">
                           <Award className="w-5 h-5" />
                         </div>
-                        <span className="font-semibold text-gray-700">{cert}</span>
+                        <span className="font-semibold text-foreground/80">{cert}</span>
                       </div>
                     ))}
                   </div>
@@ -1023,8 +1023,8 @@ function CaregiverDetailContent() {
 
             {/* Avaliações */}
             <Card className="border-none shadow-sm rounded-3xl overflow-hidden">
-              <CardHeader className="bg-gray-50/50 border-b border-gray-100/50 flex flex-row items-center justify-between">
-                <CardTitle className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <CardHeader className="bg-background border-b border-sand-200 flex flex-row items-center justify-between">
+                <CardTitle className="text-xl font-bold text-foreground flex items-center gap-2">
                   <MessageSquare className="w-5 h-5 text-primary-600" />
                   Avaliações de Clientes
                 </CardTitle>
@@ -1052,11 +1052,11 @@ function CaregiverDetailContent() {
 
                 {/* Não pode avaliar */}
                 {isAuthenticated && user?.role === 'client' && !canReview && (
-                  <Alert className="bg-blue-50 border-blue-100 text-blue-900 mb-8 rounded-2xl">
-                    <AlertCircle className="h-5 w-5 text-blue-600" />
+                  <Alert className="bg-primary-50 border-primary-100 text-primary-900 mb-8 rounded-2xl">
+                    <AlertCircle className="h-5 w-5 text-primary-600" />
                     <div className="ml-2">
                       <AlertTitle className="font-bold">Como avaliar?</AlertTitle>
-                      <AlertDescription className="mt-1 text-blue-700">
+                      <AlertDescription className="mt-1 text-primary-700">
                         Você poderá avaliar este cuidador após completar seu primeiro atendimento com ele.
                       </AlertDescription>
                     </div>
@@ -1071,7 +1071,7 @@ function CaregiverDetailContent() {
                 >
                   {reviewableBookings.length > 1 && (
                     <div>
-                      <label className="text-sm font-medium text-gray-700 mb-2 block">
+                      <label className="text-sm font-medium text-foreground/80 mb-2 block">
                         Qual atendimento você deseja avaliar?
                       </label>
                       <div className="space-y-2 max-h-48 overflow-y-auto">
@@ -1081,7 +1081,7 @@ function CaregiverDetailContent() {
                             className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                               selectedBookingForReview === booking._id
                                 ? 'border-primary-500 bg-primary-50 shadow-sm'
-                                : 'border-gray-200 hover:border-gray-300 bg-white'
+                                : 'border-border hover:border-input bg-card'
                             }`}
                           >
                             <input
@@ -1093,10 +1093,10 @@ function CaregiverDetailContent() {
                               className="w-4 h-4 text-primary-600"
                             />
                             <div className="flex-1 min-w-0">
-                              <p className="font-medium text-gray-900 text-sm truncate">
+                              <p className="font-medium text-foreground text-sm truncate">
                                 {booking.serviceName}
                               </p>
-                              <p className="text-xs text-gray-500">
+                              <p className="text-xs text-muted-foreground">
                                 {new Date(booking.startDate).toLocaleDateString('pt-BR')}
                                 {booking.durationLabel && ` • ${booking.durationLabel}`}
                                 {booking.totalAmount &&
@@ -1110,12 +1110,12 @@ function CaregiverDetailContent() {
                   )}
 
                   {reviewableBookings.length === 1 && (
-                    <div className="bg-white rounded-xl p-3 border border-gray-200">
-                      <p className="text-xs text-gray-500 mb-1">Avaliando o atendimento:</p>
-                      <p className="text-sm font-medium text-gray-900">
+                    <div className="bg-card rounded-xl p-3 border border-border">
+                      <p className="text-xs text-muted-foreground mb-1">Avaliando o atendimento:</p>
+                      <p className="text-sm font-medium text-foreground">
                         {reviewableBookings[0].serviceName}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-muted-foreground">
                         {new Date(reviewableBookings[0].startDate).toLocaleDateString('pt-BR')}
                         {reviewableBookings[0].durationLabel &&
                           ` • ${reviewableBookings[0].durationLabel}`}
@@ -1136,7 +1136,7 @@ function CaregiverDetailContent() {
                         interactive
                         onChange={(r) => setValueReview('rating', r, { shouldValidate: true })}
                       />
-                      <span className="text-lg font-bold text-gray-700">
+                      <span className="text-lg font-bold text-foreground/80">
                         {reviewForm.rating}/5
                       </span>
                     </div>
@@ -1199,10 +1199,10 @@ function CaregiverDetailContent() {
                   <Skeleton className="h-24 w-full rounded-2xl" />
                 </div>
               ) : reviews.length === 0 ? (
-                <div className="text-center py-16 bg-gray-50/50 rounded-3xl border border-dashed border-gray-200">
-                  <MessageSquare className="w-16 h-16 text-gray-200 mx-auto mb-4" />
-                  <p className="text-gray-500 font-bold text-lg">Nenhuma avaliação ainda</p>
-                  <p className="text-gray-400 text-sm mt-2 max-w-xs mx-auto">
+                <div className="text-center py-16 bg-background rounded-3xl border border-dashed border-border">
+                  <MessageSquare className="w-16 h-16 text-muted-foreground/30 mx-auto mb-4" />
+                  <p className="text-muted-foreground font-bold text-lg">Nenhuma avaliação ainda</p>
+                  <p className="text-muted-foreground text-sm mt-2 max-w-xs mx-auto">
                     Este cuidador aguarda seu primeiro feedback. Seja o primeiro a avaliar após um atendimento!
                   </p>
                 </div>
@@ -1218,14 +1218,14 @@ function CaregiverDetailContent() {
                           name={(review.clientId as any)?.name}
                           avatar={(review.clientId as any)?.avatar}
                           size={56}
-                          className="rounded-2xl shadow-sm border border-gray-100"
+                          className="rounded-2xl shadow-sm border border-sand-200"
                         />
                         <div className="flex-1 space-y-2">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                            <h4 className="font-bold text-gray-900">
+                            <h4 className="font-bold text-foreground">
                               {(review.clientId as any)?.name || 'Cliente Verificado'}
                             </h4>
-                            <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
+                            <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
                               {new Date(review.createdAt).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })}
                             </span>
                           </div>
@@ -1233,7 +1233,7 @@ function CaregiverDetailContent() {
                             <StarRating rating={review.rating} size={16} />
                             <Badge variant="secondary" className="text-[10px] bg-primary-50 text-primary-700 border-none font-black uppercase">Excelente</Badge>
                           </div>
-                          <p className="text-gray-600 leading-relaxed text-sm bg-gray-50/50 p-4 rounded-2xl border border-gray-100/50">
+                          <p className="text-muted-foreground leading-relaxed text-sm bg-background p-4 rounded-2xl border border-sand-200">
                             {review.comment}
                           </p>
                         </div>
@@ -1251,7 +1251,7 @@ function CaregiverDetailContent() {
         <div className="space-y-6">
           <Card className="border-none shadow-xl rounded-3xl sticky top-24 overflow-hidden">
             <CardContent className="p-4">
-              <h3 className="font-black text-xl text-gray-900 mb-6 tracking-tight">Solicitar Atendimento</h3>
+              <h3 className="font-black text-xl text-foreground mb-6 tracking-tight">Solicitar Atendimento</h3>
 
               {isAuthenticated && user?.role === 'client' ? (
                 <div className="space-y-4">
@@ -1276,7 +1276,7 @@ function CaregiverDetailContent() {
                           onClick={handleStartChat}
                           disabled={chatLoading}
                           variant="secondary"
-                          className="w-full gap-2 h-12 font-bold rounded-2xl bg-white border-2 border-gray-100 hover:bg-gray-50 text-gray-900"
+                          className="w-full gap-2 h-12 font-bold rounded-2xl bg-card border-2 border-sand-200 hover:bg-sand-50 text-foreground"
                         >
                           {chatLoading ? (
                             <>
@@ -1303,9 +1303,9 @@ function CaregiverDetailContent() {
                 </div>
               ) : !isAuthenticated ? (
                 <div className="text-center space-y-6 py-4">
-                  <div className="bg-gray-50 rounded-2xl p-6 border border-dashed border-gray-200">
-                    <Lock className="w-8 h-8 text-gray-300 mx-auto mb-3" />
-                    <p className="text-gray-500 text-sm font-medium leading-relaxed">
+                  <div className="bg-sand-50 rounded-2xl p-6 border border-dashed border-border">
+                    <Lock className="w-8 h-8 text-muted-foreground/50 mx-auto mb-3" />
+                    <p className="text-muted-foreground text-sm font-medium leading-relaxed">
                       Faça login para solicitar atendimento e conversar com o cuidador.
                     </p>
                   </div>
@@ -1317,26 +1317,26 @@ function CaregiverDetailContent() {
                   </Link>
                 </div>
               ) : (
-                <Alert className="bg-gray-50 border-gray-100 rounded-2xl">
-                  <AlertDescription className="text-center font-bold text-gray-500">
+                <Alert className="bg-sand-50 border-sand-200 rounded-2xl">
+                  <AlertDescription className="text-center font-bold text-muted-foreground">
                     Apenas clientes podem solicitar atendimento.
                   </AlertDescription>
                 </Alert>
               )}
 
-              <div className="mt-8 pt-8 border-t border-gray-100 space-y-4">
+              <div className="mt-8 pt-8 border-t border-sand-200 space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-400 font-bold text-xs uppercase tracking-widest">Valor Base</span>
+                  <span className="text-muted-foreground font-bold text-xs uppercase tracking-widest">Valor Base</span>
                   <span className="font-black text-xl text-primary-600">R$ {caregiver.hourlyRate}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-400 font-bold text-xs uppercase tracking-widest">Experiência</span>
-                  <span className="font-black text-gray-900">
+                  <span className="text-muted-foreground font-bold text-xs uppercase tracking-widest">Experiência</span>
+                  <span className="font-black text-foreground">
                     {caregiver.experienceYears} anos
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-400 font-bold text-xs uppercase tracking-widest">Avaliação</span>
+                  <span className="text-muted-foreground font-bold text-xs uppercase tracking-widest">Avaliação</span>
                   <div className="flex items-center gap-1.5 bg-yellow-50 px-3 py-1 rounded-full border border-yellow-100">
                     <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                     <span className="font-black text-yellow-700">

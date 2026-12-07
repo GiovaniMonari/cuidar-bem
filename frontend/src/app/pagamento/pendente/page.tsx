@@ -11,10 +11,10 @@ function PendingContent() {
         <div className="bg-yellow-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
           <Clock className="w-10 h-10 text-yellow-600" />
         </div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">
+        <h1 className="text-2xl font-bold text-foreground mb-2">
           Pagamento Pendente
         </h1>
-        <p className="text-gray-500 mb-6">
+        <p className="text-muted-foreground mb-6">
           Seu pagamento está sendo processado. Você receberá um email quando for confirmado.
         </p>
         <Link

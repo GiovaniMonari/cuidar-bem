@@ -15,6 +15,7 @@ import { PAYMENTS_QUEUE } from '../queue/queue.constants'; // 👈 Importe a con
 import { QueueModule } from '../queue/queue.module'; // 👈 Importe o módulo de filas
 import { RedisModule } from '../redis/redis.module';
 import { MercadoPagoOAuthService } from './mercado-pago-oauth.service';
+import { PaymentsWorker } from '../queue/payments.worker';
 
 @Module({
   imports: [
@@ -37,7 +38,7 @@ import { MercadoPagoOAuthService } from './mercado-pago-oauth.service';
     forwardRef(() => QueueModule), 
   ],
   controllers: [PaymentsController],
-  providers: [PaymentsService, MercadoPagoOAuthService],
+  providers: [PaymentsService, MercadoPagoOAuthService, PaymentsWorker],
   exports: [PaymentsService],
 })
 export class PaymentsModule {}

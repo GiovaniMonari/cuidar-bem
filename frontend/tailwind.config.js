@@ -8,6 +8,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
       colors: {
         border: "var(--border)",
         input: "var(--input)",
@@ -17,16 +21,16 @@ module.exports = {
         primary: {
           DEFAULT: "var(--primary)",
           foreground: "var(--primary-foreground)",
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+          50: '#f2faf8',
+          100: '#ddf2ec',
+          200: '#bce5d9',
+          300: '#8fd2bf',
+          400: '#5db79f',
+          500: '#3a9a83',
+          600: '#2a7d6a',
+          700: '#246557',
+          800: '#215148',
+          900: '#1e443d',
         },
         secondary: {
           DEFAULT: "var(--secondary)",
@@ -43,13 +47,19 @@ module.exports = {
         accent: {
           DEFAULT: "var(--accent)",
           foreground: "var(--accent-foreground)",
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
+          50: '#fff7f3',
+          100: '#fdeee6',
+          200: '#fbd9c8',
+          300: '#f7bc9f',
+          400: '#f1936a',
+          500: '#e97545',
+          600: '#d85c2c',
+        },
+        sand: {
+          50: '#fbfaf7',
+          100: '#f5f3ee',
+          200: '#ebe7de',
+          300: '#ddd6c8',
         },
         popover: {
           DEFAULT: "var(--popover)",
@@ -64,6 +74,10 @@ module.exports = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        soft: "0 2px 8px -2px rgba(30, 68, 61, 0.06), 0 6px 20px -4px rgba(30, 68, 61, 0.08)",
+        lift: "0 8px 24px -6px rgba(30, 68, 61, 0.12), 0 16px 40px -8px rgba(30, 68, 61, 0.10)",
       },
       keyframes: {
         "accordion-down": {
